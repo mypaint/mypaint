@@ -39,7 +39,7 @@ You should now be able to run the following commands to build and
 test MyPaint from within this folder.
 
     python setup.py build --inplace
-    pytest --doctest-modules lib
+    pytest --doctest-modules src/lib
     pytest -rP
     python setup.py clean --all
 
