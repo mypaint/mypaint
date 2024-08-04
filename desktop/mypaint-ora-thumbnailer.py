@@ -1,1 +1,0 @@
-src/mypaint-ora-thumbnailer.py

@@ -249,7 +249,7 @@ between runs when you do this.
 Please run the doctests before committing new code.
 
     sudo apt-get install python3-pytest
-    pytest --doctest-modules lib
+    pytest --doctest-modules src/lib
 
 We have some heavier conformance tests for the C++ parts too. These take
 longer to run.
@@ -263,7 +263,7 @@ C++ extension or `libmypaint`.
 To cleanup between unit tests you may want to run:
 
     python setup.py clean --all
-    rm -vf lib/*_wrap.c*
+    rm -vf src/lib/*_wrap.c*
 
 ### Managed install and uninstall
 
