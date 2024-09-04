@@ -50,7 +50,7 @@ _LayerFlagUIInfo = namedtuple(
 )
 
 
-class LayerPropertiesUI(gui.mvp.BuiltUIPresenter, object):
+class LayerPropertiesUI(gui.mvp.BuiltUIPresenter):
     """Presents a widget for editing the current layer's properties.
 
     Implemented as a Pythonic MVP Presenter that observes the main
