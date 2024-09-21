@@ -99,7 +99,7 @@ def load_from_file(filename, progress=None, image_type=None):
     :rtype: GdkPixbuf.Pixbuf
     :returns: the loaded pixbuf
 
-    >>> p = load_from_file("pixmaps/mypaint_logo.png")
+    >>> p = load_from_file("data/pixmaps/mypaint_logo.png")
     >>> isinstance(p, GdkPixbuf.Pixbuf)
     True
 
@@ -128,7 +128,7 @@ def load_from_stream(fp, progress=None, image_type=None):
     :rtype: GdkPixbuf.Pixbuf
     :returns: the loaded pixbuf
 
-    >>> with open("pixmaps/mypaint_logo.png", "rb") as fp:
+    >>> with open("data/pixmaps/mypaint_logo.png", "rb") as fp:
     ...     p = load_from_stream(fp)
     >>> isinstance(p, GdkPixbuf.Pixbuf)
     True

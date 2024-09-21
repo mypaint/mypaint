@@ -281,7 +281,7 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
     accessed to get its mtime, so this method must not be called if
     the file is still open.
 
-    >>> image = "svg/thumbnail-test-input.svg"
+    >>> image = "data/svg/thumbnail-test-input.svg"
     >>> p1 = freedesktop_thumbnail(image, force=True)
     >>> isinstance(p1, GdkPixbuf.Pixbuf)
     True
@@ -388,7 +388,7 @@ def get_pixbuf(filename):
     :returns: Thumbnail puixbuf, or None.
     :rtype: GdkPixbuf.Pixbuf
 
-    >>> p = get_pixbuf("pixmaps/mypaint_logo.png")
+    >>> p = get_pixbuf("data/pixmaps/mypaint_logo.png")
     >>> isinstance(p, GdkPixbuf.Pixbuf)
     True
     >>> p = get_pixbuf("tests/bigimage.ora")
@@ -396,7 +396,7 @@ def get_pixbuf(filename):
     True
     >>> get_pixbuf("desktop/icons") is None
     True
-    >>> get_pixbuf("pixmaps/nonexistent.foo") is None
+    >>> get_pixbuf("data/pixmaps/nonexistent.foo") is None
     True
 
     """

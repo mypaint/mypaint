@@ -22,16 +22,18 @@ jobs:
                   libjson-c-dev \
                   liblcms2-dev \
                   libpng-dev \
-                  librsvg2-common \
+                  librsvg2-dev \
                   python3-dev \
                   python-gi-dev \
                   python3-gi-cairo \
+                  python3-polib \
                   python3-pytest \
                   python3-numpy \
-                  python3-setuptools \
+                  meson \
                   swig \
                   git \
-                  xvfb
+                  xvfb \
+                  jq
             - name: "Install libmypaint"
               run: |
                 git clone https://github.com/mypaint/libmypaint
@@ -57,14 +59,16 @@ jobs:
                 which python3
                 python3 -m this
                 python3 --version
-                python3 setup.py build_ext
-                python3 setup.py build
+                meson setup --wipe --buildtype release --prefix /tmp/mypaint _build
+                meson compile -C _build
+                sudo meson install -C _build
             - name: "Run tests"
               run: |
-                pytest --doctest-modules lib
+                export prefixdir=$(meson introspect _build/ --buildoptions |jq -r '.[] | select(.name == "prefix").value')
+                export libdir="${prefixdir}/"$(meson introspect _build/ --buildoptions |jq -r '.[] | select(.name == "libdir").value')"/mypaint"
+                export bindir+="${prefixdir}/"$(meson introspect _build/ --buildoptions |jq -r '.[] | select(.name == "bindir").value')
+                export PYTHONPATH="${PYTHONPATH}:${libdir}"
+                pytest --doctest-modules "${libdir}/lib"
                 pytest -rP
-                python3 setup.py clean --all
-                MYPAINT_DEBUG=1 xvfb-run -a python setup.py demo --args='--run-and-quit'
-                sudo python3 setup.py managed_install
-                sudo python3 setup.py managed_uninstall
-                bash appimage/trigger_build.sh
+                MYPAINT_DEBUG=1 xvfb-run -a "${bindir}/mypaint" --run-and-quit
+                bash build-aux/appimage/trigger_build.sh
