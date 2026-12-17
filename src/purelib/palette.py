@@ -136,7 +136,7 @@ class Palette(object):
         :param bool silent: If true, don't emit any events.
 
         >>> pal = Palette()
-        >>> with open("palettes/MyPaint_Default.gpl", "r") as fp:
+        >>> with open("data/palettes/MyPaint_Default.gpl", "r") as fp:
         ...     pal.load(fp)
         >>> len(pal) > 1
         True

@@ -78,7 +78,7 @@ export CFLAGS='-Ofast -ftree-vectorize -fopt-info-vec-optimized -march=native -m
 MyPaint has several third-party dependencies. They all need to be
 installed before you can build it.
 
-- setuptools
+- meson (>= 1.3.0)
 - pygobject
 - gtk3 (>= 3.12)
 - python (>= 3.8)
@@ -86,6 +86,7 @@ installed before you can build it.
 - numpy
 - librsvg2 (and its svg gdk-pixbuf loader)
 - pycairo (>= 1.4)
+- python-polib
 
 Some dependencies have specific versions for Python 2 and Python 3.
 Install the ones for the Python version you will use to build MyPaint.
@@ -98,17 +99,12 @@ For Debian, Mint, or Ubuntu, issue the following commands to install the
 external dependencies.
 
     sudo apt-get install -y \
-    git swig gettext g++ gir1.2-gtk-3.0 libgtk-3-dev \
+    git meson swig gettext g++ gir1.2-gtk-3.0 libgtk-3-dev \
     libpng-dev liblcms2-dev libjson-c-dev python-gi-dev \
     librsvg2-common
 
-    # For python 2
     sudo apt-get install -y \
-    python-setuptools python-dev python-numpy python-gi-cairo
-
-    # For python 3
-    sudo apt-get install -y \
-    python3-setuptools python3-dev python3-numpy python3-gi-cairo
+    python3-dev python3-numpy python3-gi-cairo python3-polib
 
 If this doesn't work, try older names for the development packages, such
 as `libjson0-dev`, or `libpng12-dev`.
@@ -118,34 +114,30 @@ as `libjson0-dev`, or `libpng12-dev`.
 For yum-enabled systems, the following should work. This has been tested
 on a minimal CentOS 7.3 install, and Fedora 30.
 
-    sudo yum install -y git swig gettext gcc-c++ libpng-devel lcms2-devel \
+    sudo yum install -y git meson swig gettext gcc-c++ libpng-devel lcms2-devel \
     json-c-devel gtk3 gtk3-devel gobject-introspection pygobject3-devel \
     librsvg2
 
-    # For python 2
-    sudo yum install -y python-setuptools python-devel numpy
-
-    # For python 3
-    sudo yum install -y python3-setuptools python3-devel python3-numpy
+    sudo yum install -y python3-devel python3-numpy python3-polib
 
 ### OpenSUSE
 
 Issue  the following commands to install the external dependencies.
 
     sudo zypper install \
-    git swig gcc-c++ gobject-introspection gtk3-devel \
+    git meson swig gcc-c++ gobject-introspection gtk3-devel \
     libpng16-devel liblcms2-devel libjson-c-devel \
     librsvg-2-2 gettext-tools
 
-    # For python3
     sudo zypper install \
-    python311-setuptools python311-devel python311-numpy-devel \
-    python311-pycairo python311-gobject-devel \
+    python3-devel python3-numpy-devel \
+    python3-pycairo python3-gobject-devel python3-polib
 
 ### Windows MSYS2
 
-Use the following commands when building in [MSYS2](http://msys2.org).
-For 32-bit targets, use "i686" in place of the "x86_64".
+(OUTDATED) Use the following commands when building in
+[MSYS2](http://msys2.org). For 32-bit targets, use "i686" in place of the
+"x86_64".
 
     pacman -S --noconfirm --needed git base-devel
     pacman -S --noconfirm --needed  \
@@ -164,7 +156,7 @@ For 32-bit targets, use "i686" in place of the "x86_64".
 
 ### OSX MacPorts
 
-To use Frameworks Python (currently 2.7.8) while satisfying the other
+(OUTDATED) To use Frameworks Python (currently 2.7.8) while satisfying the other
 dependencies from Macports, use:
 
     export PKG_CONFIG_PATH=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/pkgconfig/
@@ -173,7 +165,7 @@ dependencies from Macports, use:
     sudo port install gtk3
     sudo port install py27-numpy
     sudo port install py27-scipy
-    sudo port install py27-pyobjc-cocoa    # optional, for i18n support
+    sudo port install py27-pyobjc-cocoa # optional, for i18n support
     sudo port install py27-gobject3
     sudo port install json-c
     sudo port install lcms2
@@ -192,101 +184,36 @@ this step.
     cd path/to/where/I/develop
     git clone https://github.com/mypaint/mypaint.git
 
-## Migration from SCons
+## Running the build script
 
-We've moved the build system from SCons for portability reasons,
-and things may be a bit rough in comparison. If you have an old
-installation managed by SCons, please uninstall it before installing
-with `setup.py`.
-
-> The SCons files are no longer present in the source tree
-> as of revision `a332f03deebebaad84a4f3d5dedc987895dc5b70`.
-> To access them, you can check out an earlier revision.
->
-> For example: `git checkout a332f03deebebaad84^`
+MyPaint is a Python project linked with C++ code for performance-critical
+components. We use [meson](https://mesonbuild.com) alongside
+[SWIG](https://www.swig.org/) to compile and install files.
 
 Real Pythonistas™ might expect `pip` to work. It doesn't, not yet:
 MyPaint has way too many support files that have to be in special
 folders, so it uses a custom installation scheme.
 
-## Running the build script
-
-MyPaint is a Python project, and it uses a conventional `setup.py`
-script. However, this isn't a typical Python module, so `pip install`
-doesn't work with it yet.
-
-    # Learn how to run setup.py
     cd mypaint
-    python setup.py --help-commands   # list all commands
-    python setup.py --help build   # get options for "build"
+    meson configure # Learn our configuration options
 
-    # Some basic commands
-    python setup.py build
-	python setup.py clean --all
-
-We've added a few custom commands too, for people used to the old SCons
-way of working.
-
-    # Test without a full installation
-    python setup.py demo
-
-    # Don't use raw "install" unless you know what you're doing
-    python setup.py managed_install
-    python setup.py managed_uninstall
-
-See above if you want to install MyPaint or use `pip`. This isn't a
-conventional installation scheme.
-
-### Demo mode
-
-You can test MyPaint without installing it. The settings aren't saved
-between runs when you do this.
-
-    python setup.py demo
+    # build and install mypaint
+    meson setup --wipe --buildtype release _build
+    meson compile -C _build
+    meson install -C _build
 
 ### Unit tests
 
-Please run the doctests before committing new code.
+We use pytest for unit testing. Please run the tests below before committing new
+code, e.g.:
 
-    sudo apt-get install python3-pytest
-    pytest --doctest-modules lib
-
-We have some heavier conformance tests for the C++ parts too. These take
-longer to run.
-
+    export PYTHONPATH="${PYTHONPATH}:/usr/lib/mypaint/"
+    pytest --doctest-modules /usr/lib/mypaint/lib
     pytest -rP
 
 You should write doctests for important new Python code. Please consider
 writing tests in the `tests` folder too, if you make any changes to the
 C++ extension or `libmypaint`.
-
-To cleanup between unit tests you may want to run:
-
-    python setup.py clean --all
-    rm -vf lib/*_wrap.c*
-
-### Managed install and uninstall
-
-MyPaint has an additional custom install command, for people used to our
-old SCons recipes. It isn't compatible with SCons installs, but it
-allows you to do an uninstall later.
-
-    # For most Linux types
-    sudo python setup.py managed_install
-    sudo python setup.py managed_install --prefix=/usr
-
-The default install location is `/usr/local`. If you want to install
-without sudo, refer to [this section](#building-and-installing-locally)
-
-    # You may need to make data files world-readable if you use "sudo"
-    sudo find /usr/local -ipath '*mypaint*' -exec chmod -c a+rX {} \;
-
-    # You can uninstall at any later time
-    sudo python setup.py managed_uninstall
-    sudo python setup.py managed_uninstall --prefix=/usr
-
-Note that uninstallation doesn't get rid of all the folders that the
-managed install created.
 
 ### Building and installing locally
 
@@ -301,29 +228,26 @@ for how to do so (for most dependencies, this is **_not recommended_**).
 In this section, the shell variable `BASE_DIR` is used to refer
 to the path of a directory which will be the base of your install.
 You can set it like this (modify if you want to install somewhere else):
-```
-BASE_DIR=$HOME/.local/
-```
+
+    export BASE_DIR=$HOME/.local/
 
 If you have compatible versions of **libmypaint** and **mypaint-brushes**
-installed and configured, all you have to do is run:
-```
-python setup.py managed_install --prefix=$BASE_DIR
-```
-and jump to the [run instructions](#running-the-local-installation).
+installed and configured, all you have to do is run the ``meson setup`` command
+as before with ``--prefix=$BASE_DIR``.
+
+Now you can skip to [run instructions](#running-the-local-installation).
 If not, refer to the rest of this section.
 
 #### Installing libmypaint & mypaint-brushes locally
 
 You don't need to install libmypaint or mypaint-brushes **_locally_**
 in order to install MyPaint locally, but if you want to, use the
-`--prefix=` option to `configure` before running `make install`
+``--prefix=`` option to ``configure`` before running ``make install``
 for each of them.
 
 E.g:
-```
-./configure --prefix=$BASE_DIR && make install
-```
+
+    ./configure --prefix=$BASE_DIR && make install
 
 Refer to [libmypaint's build instructions][LIB]
 for more details on building libmypaint.
@@ -332,13 +256,11 @@ for more details on building libmypaint.
 
 If you want to use locally installed versions of **libmypaint**
 and **mypaint-brushes** you will need to make sure that pkg-config
-knows where to find them. To do this, set ```PKG_CONFIG_PATH``` before
+knows where to find them. To do this, set ``PKG_CONFIG_PATH`` before
 building. Assuming both  **libmypaint** and **mypaint-brushes** were
-installed configured with ```--prefix=$BASE_DIR``` you can do this by running:
+installed configured with ``--prefix=$BASE_DIR`` you can do this by running:
 
-```
-export PKG_CONFIG_PATH=$BASE_DIR/lib/pkgconfig/:$BASE_DIR/share/pkgconfig/
-```
+    export PKG_CONFIG_PATH=$BASE_DIR/lib/pkgconfig/:$BASE_DIR/share/pkgconfig/
 
 > The two colon-separated paths refer to the locations of package configuration
 > files for libmypaint and mypaint-brushes respectively. Replace the respective
@@ -348,70 +270,10 @@ In addition to knowing where libmypaint is installed _when building_,
 MyPaint also needs to know its location _when running_. This _can_ be
 done by setting the `LD_LIBRARY_PATH` environment variable to to the
 location of libmypaint every time MyPaint is run, but this is _not_
-recommended. The recommended way is to explicitly run the `build_ext`
-command with the `--set-rpath` flag, prior to installation.
-
-In short, you can build and install by running:
-
-```
-export PKG_CONFIG_PATH=$BASE_DIR/lib/pkgconfig/:$BASE_DIR/share/pkgconfig/
-python setup.py build_ext --set-rpath managed_install --prefix=$BASE_DIR
-```
-
-> **Note**: remember to use the same prefix if uninstalling via `managed_uninstall`
-
-If you have already run the build script without `--set-rpath`,
-you can run the following to force a rebuild:
-```
-python setup.py build_ext --set-rpath --force
-```
-
-> **alternative to `--set-rpath`**
->
-> If you want to build an older version of MyPaint that did not have this
-> option, you can instead use the built-in `--rpath=` option to `build_ext`,
-> setting the dependency path(s) manually.
->
-> E.g: `python setup.py build_ext --rpath=$BASE_DIR/lib/`
-
-#### Running the local installation
-
-The start script `mypaint` will be placed in `$BASE_DIR/bin/`, so either add
-that path to your PATH environment variable:
-
-```
-export PATH=$BASE_DIR/bin/:$PATH
-mypaint
-```
-
-or create links to the script:
-
-```
-ln -s $BASE_DIR/bin/mypaint my-local-mypaint
-./my-local-mypaint
-```
-
-## Updating to the latest source
-
-Updating to the latest source at a later date is trivial, but doing this
-can mean that you have to rebuild the compiled parts of the app:
-
-    cd path/to/mypaint
-    python setup.py clean --all
-    git pull
+recommended.
 
 ## Custom installation directory layout
 
-When running **`python setup.py install`** files will be installed in certain
-directories on your system. By default, these directories are set in the
-file **`setup.cfg`** in the **`[install]`** section. In those paths, **`$base`**
-is a placeholder that is replaced by the value set with **`--prefix`** in the
-install command (**`/usr`** by default).
-
-The installation directories can be overridden for each type by providing a flag
-to the **`install`** command equivalent to the name of one of the `install-xyz`
-variables in **`setup.cfg`**. For example:
-
-```
-python setup.py install --prefix=/usr/local --install-purelib='$base/lib64/mypaint'
-```
+When running **`meson setup`** files will be directed to install at certain
+directories on your system. These directories are described by the **``meson
+configure``** command.
