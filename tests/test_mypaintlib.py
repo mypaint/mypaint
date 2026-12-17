@@ -19,7 +19,6 @@ from lib import tiledsurface
 from lib import brush
 from lib import document
 
-
 N = mypaintlib.TILE_SIZE
 
 

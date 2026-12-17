@@ -8,7 +8,6 @@
 
 """Overlays for TDWs showing information about the TDW state."""
 
-
 ## Imports
 
 from math import pi
@@ -21,7 +20,6 @@ import cairo
 
 from lib.helpers import clamp
 import gui.style
-
 
 ## Base classes and utils
 

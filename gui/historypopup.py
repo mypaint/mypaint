@@ -13,7 +13,6 @@ import cairo
 
 from . import windowing
 
-
 """Color history popup."""
 
 

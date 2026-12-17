@@ -10,7 +10,6 @@
 
 """File opening/saving."""
 
-
 ## Imports
 
 import os

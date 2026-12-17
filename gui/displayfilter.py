@@ -9,10 +9,8 @@
 
 """Display filter effects."""
 
-
 ## Imports
 import numpy as np
-
 
 ## Constants
 

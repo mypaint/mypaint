@@ -5,8 +5,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-"""A configurable eotf value
-"""
+"""A configurable eotf value"""
 
 # Overall, this is a bit ugly, but due to the number of call chains
 # that would need to be updated with the same copy-pasted code, this

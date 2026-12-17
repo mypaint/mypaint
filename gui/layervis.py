@@ -21,7 +21,6 @@ from lib.xml import escape
 
 from lib.gibindings import Gtk
 
-
 # Module vars:
 
 logger = logging.getLogger(__name__)

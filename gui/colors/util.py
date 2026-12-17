@@ -7,8 +7,7 @@
 # (at your option) any later version.
 
 
-"""Miscellaneous helpers & drawing utility functions for Cairo.
-"""
+"""Miscellaneous helpers & drawing utility functions for Cairo."""
 
 import math
 

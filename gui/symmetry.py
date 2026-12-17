@@ -40,7 +40,6 @@ from lib.gibindings import Gdk
 from lib.gibindings import GLib
 from lib.gibindings import Gtk
 
-
 # Module settings
 
 _DEFAULT_ALPHA = 0.333

@@ -24,7 +24,6 @@ from lib.observable import event
 import gui.colortools
 from lib.pycompat import add_metaclass
 
-
 ## Module consts
 
 _DEFAULT_PREFS_ID = "default"

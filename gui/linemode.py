@@ -30,7 +30,6 @@ import gui.mode
 import gui.cursor
 from lib.pycompat import xrange
 
-
 logger = logging.getLogger(__name__)
 
 ## Module constants

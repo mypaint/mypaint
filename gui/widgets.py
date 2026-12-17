@@ -13,7 +13,6 @@ import functools
 from lib.gibindings import Gtk
 from lib.gibindings import Gdk
 
-
 # Exact icon sizes
 
 ICON_SIZE_LARGE = Gtk.IconSize.LARGE_TOOLBAR  # 24x24, the docs promise

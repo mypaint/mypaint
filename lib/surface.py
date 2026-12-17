@@ -23,7 +23,6 @@ from lib.gettext import C_
 import lib.feedback
 from lib.pycompat import xrange
 
-
 logger = logging.getLogger(__name__)
 
 N = mypaintlib.TILE_SIZE

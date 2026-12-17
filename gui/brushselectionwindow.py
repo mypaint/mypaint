@@ -416,7 +416,7 @@ class BrushGroupTool(SizedVBoxToolWidget):
             title = C_(
                 "brush group properties dialog: title",
                 # TRANSLATORS: properties dialog for the current brush group
-                "Group \u201C{group_name}\u201D",
+                "Group \u201c{group_name}\u201d",
             ).format(
                 group_name=self._group,
             )
@@ -496,7 +496,7 @@ class BrushGroupTool(SizedVBoxToolWidget):
         name = brushmanager.translate_group_name(self._group)
         msg = C_(
             "brush group delete",
-            "Really delete group \u201C{group_name}\u201D?",
+            "Really delete group \u201c{group_name}\u201d?",
         ).format(
             group_name=name,
         )
@@ -515,7 +515,7 @@ class BrushGroupTool(SizedVBoxToolWidget):
         # but the error message is very confusing in that case...
         msg = C_(
             "brush group delete",
-            "Could not delete group \u201C{group_name}\u201D.\n"
+            "Could not delete group \u201c{group_name}\u201d.\n"
             "Some special groups cannot be deleted.",
         ).format(
             group_name=name,

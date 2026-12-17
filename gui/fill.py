@@ -33,7 +33,6 @@ import lib.mypaintlib
 import lib.layer
 import lib.modes
 
-
 # Class defs
 
 

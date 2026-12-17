@@ -23,7 +23,6 @@ from lib.i18n import USER_LOCALE_PREF
 from lib.gettext import C_
 from . import windowing
 
-
 logger = getLogger(__name__)
 RESPONSE_REVERT = 1
 

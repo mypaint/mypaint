@@ -8,12 +8,10 @@
 
 """Interfaces and objects for providing UI feedback."""
 
-
 # Imports:
 
 from lib.observable import event
 import lib.helpers
-
 
 # Class defs:
 

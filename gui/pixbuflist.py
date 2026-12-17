@@ -335,8 +335,7 @@ class PixbufList(Gtk.DrawingArea):
                 assert self.selected in self.itemlist, (
                     'selection failed: the user selected %r " \
                     "by pointing at it, but after calling item_selected() " \
-                    "%r is active instead!'
-                    % (item, self.selected)
+                    "%r is active instead!' % (item, self.selected)
                 )
             self.in_potential_drag = True
 

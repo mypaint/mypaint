@@ -9,7 +9,6 @@
 
 """Utility functions for dealing with files, file URIs and filenames"""
 
-
 ## Imports
 
 import os
@@ -287,17 +286,11 @@ def safename(s, fragment=False):
 
     if not fragment:
         # Certain whole-filenames are reserved on Windows.
-        reserved = (
-            lib.helpers.casefold(
-                """
+        reserved = lib.helpers.casefold("""
             NUL CON PRN AUX
             COM1 COM2 COM3 COM4 COM5 COM6 COM7 COM8 COM9
             LPT1 LPT2 LPT3 LPT4 LPT5 LPT6 LPT7 LPT8 LPT9
-        """
-            )
-            .strip()
-            .split()
-        )
+        """).strip().split()
 
         # A blank name is invalid for all systems.
         reserved += [""]

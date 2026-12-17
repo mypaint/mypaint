@@ -18,7 +18,6 @@ from lib.color import HCYColor, HSVColor
 
 from lib.gibindings import GLib
 
-
 ## Color picking mode, with a preview rectangle overlay
 
 

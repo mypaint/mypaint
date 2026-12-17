@@ -10,7 +10,6 @@
 
 """Layers panel"""
 
-
 ## Imports
 
 from gettext import gettext as _

@@ -9,6 +9,7 @@
 """This module implements tile-based morphological operations;
 dilation, erosion and blur
 """
+
 import logging
 
 import lib.mypaintlib as myplib

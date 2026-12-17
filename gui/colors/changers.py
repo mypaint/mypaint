@@ -9,7 +9,6 @@
 
 """The old popup color changers wrapped as new-style Adjusters"""
 
-
 ## Imports
 from lib.gibindings import GdkPixbuf
 from lib.gibindings import Gdk
@@ -19,7 +18,6 @@ import gui.colors
 import gui.colors.adjbases
 from lib import mypaintlib
 from lib.helpers import gdkpixbuf2numpy
-
 
 ## Class definitions
 

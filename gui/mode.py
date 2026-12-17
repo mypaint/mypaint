@@ -7,7 +7,6 @@
 
 """Canvas input modes API: stack, and base classes for modes."""
 
-
 ## Imports
 
 import logging

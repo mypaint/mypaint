@@ -22,7 +22,6 @@ from . import widgets
 from lib.color import RGBColor
 from . import uicolor
 
-
 ## Module constants
 
 OVERWRITE_THIS = 1

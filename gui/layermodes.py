@@ -8,7 +8,6 @@
 
 """Layer mode menu"""
 
-
 ## Imports
 
 from lib.gibindings import Gtk
@@ -16,7 +15,6 @@ from lib.gibindings import Gtk
 from lib.modes import STACK_MODES
 from lib.modes import STANDARD_MODES
 from lib.modes import MODE_STRINGS
-
 
 ## Class definitions
 

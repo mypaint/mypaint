@@ -8,8 +8,7 @@
 # (at your option) any later version.
 
 
-"""Axis-aligned planar slice of an HSV color cube, and a depth slider.
-"""
+"""Axis-aligned planar slice of an HSV color cube, and a depth slider."""
 
 from gettext import gettext as _
 

@@ -9,7 +9,6 @@
 
 """Device specific settings and configuration"""
 
-
 ## Imports
 
 import logging

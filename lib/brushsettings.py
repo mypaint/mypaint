@@ -9,11 +9,9 @@
 
 """Exposes information about the settings and inputs libmypaint uses."""
 
-
 # Imports:
 
 import lib.mypaintlib as _mypaintlib
-
 
 # Public variables:
 

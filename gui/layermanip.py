@@ -18,7 +18,6 @@ import gui.mode
 import lib.command
 import gui.cursor
 
-
 ## Class defs
 
 

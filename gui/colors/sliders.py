@@ -7,8 +7,7 @@
 # (at your option) any later version.
 
 
-"""Component sliders for power users.
-"""
+"""Component sliders for power users."""
 
 from lib.gibindings import Gtk
 

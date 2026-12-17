@@ -8,7 +8,6 @@
 
 """Footer widget behaviour."""
 
-
 ## Imports
 import math
 import logging

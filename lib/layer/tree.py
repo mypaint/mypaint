@@ -10,7 +10,6 @@
 
 """Whole-tree-level layer classes and functions"""
 
-
 ## Imports
 
 import re
@@ -44,7 +43,6 @@ from . import rendering
 import lib.feedback
 import lib.naming
 from lib.pycompat import xrange
-
 
 logger = logging.getLogger(__name__)
 
@@ -772,7 +770,7 @@ class RootLayerStack(group.LayerStack):
                 dst_has_alpha = True
             elif opcode == rendering.Opcode.POP:
                 src = dst
-                (dst, dst_has_alpha) = stack.pop(-1)
+                dst, dst_has_alpha = stack.pop(-1)
                 lib.mypaintlib.tile_combine(
                     mode,
                     src,
