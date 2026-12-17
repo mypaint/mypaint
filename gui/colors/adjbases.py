@@ -7,8 +7,7 @@
 # (at your option) any later version.
 
 
-"""Manager+adjuster bases for tweaking a single color via many widgets.
-"""
+"""Manager+adjuster bases for tweaking a single color via many widgets."""
 
 import math
 from copy import deepcopy, copy

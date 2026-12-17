@@ -42,7 +42,6 @@ from .combined import CombinedAdjusterPage
 
 from lib.pycompat import unicode
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -7,8 +7,7 @@
 # (at your option) any later version.
 
 
-"""Hue, Saturation and Value wheel.
-"""
+"""Hue, Saturation and Value wheel."""
 
 from gettext import gettext as _
 

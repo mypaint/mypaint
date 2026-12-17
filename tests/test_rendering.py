@@ -15,7 +15,6 @@ from lib import mypaintlib
 from lib.document import Document
 from lib.pycompat import xrange, PY3
 
-
 TEST_BIGIMAGE = "bigimage.ora"
 
 

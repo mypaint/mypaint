@@ -273,7 +273,7 @@ class CorrectnessTests(FillTestsBase):
                 )
                 # Starting from a connected point
                 # should produce an identical result
-                (x, y) = self.center(src_bb)
+                x, y = self.center(src_bb)
                 self.fill(src, f2, init_xy=(x - 10, y - 10))
                 self.assertTrue(
                     self.layers_identical(f1, f2),

@@ -29,7 +29,6 @@ from lib.gibindings import GdkPixbuf
 from lib.pycompat import xrange
 from lib.pycompat import PY3
 
-
 ## Lightweight color objects
 
 

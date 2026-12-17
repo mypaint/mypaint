@@ -9,7 +9,6 @@
 
 """Properties UI showing the current layer."""
 
-
 # Imports:
 
 import logging
@@ -27,7 +26,6 @@ import cairo
 from lib.gibindings import Gtk
 from lib.gibindings import Gdk
 from lib.gibindings import GdkPixbuf
-
 
 # Module constants:
 

@@ -29,7 +29,6 @@ import lib.observable
 import gui.mvp
 from lib.pycompat import xrange
 
-
 ## Module constants
 
 logger = getLogger(__name__)
@@ -1304,7 +1303,7 @@ class OptionsUI(gui.mvp.BuiltUIPresenter, object):
 
     @gui.mvp.view_updater(default=False)
     def _update_ui_for_current_target(self):
-        (inkmode, cn_idx) = self.target
+        inkmode, cn_idx = self.target
         if (cn_idx is not None) and (0 <= cn_idx < len(inkmode.nodes)):
             cn = inkmode.nodes[cn_idx]
             self.view.pressure_adj.set_value(cn.pressure)

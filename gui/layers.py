@@ -8,7 +8,6 @@
 
 """Layer manipulation GUI helper code"""
 
-
 ## Imports
 
 import lib.layer
@@ -32,7 +31,6 @@ from lib.gibindings import GdkPixbuf
 
 import sys
 import logging
-
 
 ## Module vars
 

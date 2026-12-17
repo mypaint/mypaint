@@ -8,7 +8,6 @@
 
 """The application toolbar, and its specialised widgets"""
 
-
 ## Imports
 
 import os
@@ -17,7 +16,6 @@ from gettext import gettext as _
 from lib.gibindings import Gtk
 
 from . import widgets
-
 
 ## Module constants
 

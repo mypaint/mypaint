@@ -9,7 +9,6 @@
 
 """Layer group classes (stacks)"""
 
-
 ## Imports
 
 import logging

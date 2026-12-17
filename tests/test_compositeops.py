@@ -13,7 +13,6 @@ from lib.tiledsurface import N
 from lib.modes import MODE_STRINGS
 from lib.pycompat import xrange
 
-
 ALPHA_VALUES = (0.0, 0.5, 1.0)
 GREY_VALUES = (0.0, 0.25, 0.5, 0.75, 1.0)
 COLOR_COMPONENT_VALUES = (0.333, 0.666)

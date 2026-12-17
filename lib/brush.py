@@ -62,7 +62,7 @@ def brushinfo_unquote(quoted):
     True
     >>> brushinfo_unquote(f("foo%2fbar%20blah")) == u'foo/bar blah'
     True
-    >>> expected = u'Have a nice day \u263A'
+    >>> expected = u'Have a nice day \u263a'
     >>> brushinfo_unquote(f('Have%20a%20nice%20day%20%E2%98%BA')) == expected
     True
 

@@ -12,7 +12,6 @@ import lib.helpers
 import lib.mypaintlib
 import numpy
 
-
 N = lib.mypaintlib.TILE_SIZE
 
 # Constant alpha value for fully opaque pixels

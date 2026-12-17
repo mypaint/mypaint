@@ -11,7 +11,6 @@
 
 """Data layer classes"""
 
-
 ## Imports
 import zlib
 import logging
@@ -1281,8 +1280,7 @@ class FallbackDataLayer(FileBackedLayer):
     ALLOWED_SUFFIXES = [".dat", ""]
 
     #: Use a silly little icon so that the layer can be positioned
-    FALLBACK_CONTENT = (
-        """<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    FALLBACK_CONTENT = ("""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
         <svg width="64" height="64" version="1.1"
                 xmlns="http://www.w3.org/2000/svg">
         <rect width="62" height="62" x="1.5" y="1.5"
@@ -1295,8 +1293,7 @@ class FallbackDataLayer(FileBackedLayer):
             <text x="32.5" y="49.5"
                 style="{textstyle};fill:{text};stroke:{textstroke}"
                 >?</text>
-        </svg>"""
-    ).format(
+        </svg>""").format(
         rectstyle="stroke-width:1",
         shadow="#000",
         base="#eee",

@@ -29,7 +29,6 @@ from lib.gettext import C_
 import lib.meta
 from lib.xml import escape
 
-
 ## Program-related string constants
 
 COPYRIGHT_STRING = C_(

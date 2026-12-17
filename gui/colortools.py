@@ -24,7 +24,6 @@ from gui.colors.sliders import ComponentSlidersAdjusterPage
 import gui.colors.changers
 from gui.colors import ColorAdjuster
 
-
 ## Adapter classes for old-style "Page" ColorAdjuster classes
 
 

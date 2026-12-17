@@ -42,7 +42,6 @@ if not PY3:
 from gettext import gettext  # noqa: F401 E402
 from gettext import ngettext  # noqa: F401 E402
 
-
 # Newer code should use C_() even for simple cases, and provide contexts
 # for translators.
 

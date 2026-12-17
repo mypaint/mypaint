@@ -94,6 +94,7 @@ artifacts.
 .. _Semantic Versioning: http://semver.org/
 
 """
+
 #: Program name, for display.
 #: Not marked for translation, but that can change if it enhances things.
 
@@ -329,16 +330,14 @@ def _get_versions(gitprefix="gitexport"):
                 (?:-g([0-9a-f]+))?  #2 Abbr'd SHA of the git tree exported.
                 (?:-(dirty))?       #3 Highlight uncommitted changes.
                 $
-            """.rstrip().format(
-                base_version=re.escape(base_version)
-            )
+            """.rstrip().format(base_version=re.escape(base_version))
             parse_re = re.compile(parse_pattern, re.VERBOSE | re.IGNORECASE)
             match = parse_re.match(git_desc)
             objsha = None
             nrevs = 0
             dirty = None
             if match:
-                (nrevs, objsha, dirty) = match.groups()
+                nrevs, objsha, dirty = match.groups()
             else:
                 print(
                     'WARNING: Failed to parse output of "{cmd}". '

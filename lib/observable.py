@@ -632,7 +632,7 @@ class ObservableDict(dict):
         return result
 
     def popitem(self):
-        (key, old_value) = dict.popitem(self)
+        key, old_value = dict.popitem(self)
         self.modified({key: old_value})
         return (key, old_value)
 

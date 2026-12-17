@@ -8,8 +8,7 @@
 # (at your option) any later version.
 
 
-"""Hue/Relative chroma/Luma adjuster widgets, with an editable gamut mask.
-"""
+"""Hue/Relative chroma/Luma adjuster widgets, with an editable gamut mask."""
 
 import math
 from copy import deepcopy
@@ -38,7 +37,6 @@ from .paletteview import palette_save_via_dialog
 from lib.gettext import C_
 
 from lib.pycompat import xrange
-
 
 PREFS_MASK_KEY = "colors.hcywheel.mask.gamuts"
 PREFS_ACTIVE_KEY = "colors.hcywheel.mask.active"

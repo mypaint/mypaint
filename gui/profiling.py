@@ -21,7 +21,6 @@ from lib.gibindings import Gtk
 
 import lib.fileutils
 
-
 logger = logging.getLogger(__name__)
 
 

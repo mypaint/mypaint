@@ -8,7 +8,6 @@
 
 """Base classes for window types and window-related helper functions"""
 
-
 ## Imports
 
 import logging

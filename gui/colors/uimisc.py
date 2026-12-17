@@ -7,11 +7,9 @@
 # (at your option) any later version.
 
 
-"""UI miscellanea.
-"""
+"""UI miscellanea."""
 
 from lib.gibindings import Gtk
-
 
 ## Layout constants ##
 

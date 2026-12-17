@@ -9,7 +9,6 @@
 
 """Core layer classes etc."""
 
-
 ## Imports
 
 import logging

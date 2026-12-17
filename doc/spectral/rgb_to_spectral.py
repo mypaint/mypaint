@@ -24,7 +24,6 @@ from colour.colorimetry import (
 )
 from colour.utilities import to_domain_1, from_range_100
 
-
 # could use straight Meng but we can do Chromatic Adaptation via the illuminant_SPD instead
 # this is Meng modified to be more similar to Scott Allen Burns least log slope squared method
 # constrain for max refl

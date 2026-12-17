@@ -9,7 +9,6 @@
 
 """Color and brush history view widgets"""
 
-
 ## Imports
 
 from lib.gibindings import Gtk
@@ -20,7 +19,6 @@ from lib.color import RGBColor
 from .colors import ColorAdjuster
 from lib.observable import event
 from . import widgets
-
 
 ## Module constants
 

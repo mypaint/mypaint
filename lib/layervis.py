@@ -32,7 +32,6 @@ from lib.observable import event
 from lib.command import Command
 from lib.pycompat import unicode
 
-
 # Module vars:
 
 logger = logging.getLogger(__name__)
@@ -620,7 +619,7 @@ class RenameActiveLayerView(Command):
 
     def redo(self):
         assert self._old_name is None
-        (old_name, new_name) = self._lvm.rename_active_view(self._new_name)
+        old_name, new_name = self._lvm.rename_active_view(self._new_name)
         self._old_name = old_name
 
     def undo(self):

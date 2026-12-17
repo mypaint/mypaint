@@ -15,7 +15,6 @@ from lib.gibindings import Gtk
 
 import lib.xml
 
-
 ## Public functions
 
 

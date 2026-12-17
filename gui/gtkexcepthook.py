@@ -278,8 +278,7 @@ def _dialog_response_cb(dialog, resp, trace, exctyp, value):
         # TRANSLATORS: Crash report template for github, preceding a traceback.
         # TRANSLATORS: Please ask users kindly to supply at least an English
         # TRANSLATORS: title if they are able.
-        body = _(
-            """\
+        body = _("""\
             #### Description
 
             Give this report a short descriptive title.
@@ -299,8 +298,7 @@ def _dialog_response_cb(dialog, resp, trace, exctyp, value):
             that's even better.
 
             #### Traceback
-        """
-        )
+        """)
         body = "\n\n".join(
             [
                 "".join(textwrap.wrap(p, sys.maxsize))

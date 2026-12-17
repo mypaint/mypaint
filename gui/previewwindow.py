@@ -28,7 +28,6 @@ import gui.cursor
 import gui.drawutils
 import gui.style
 
-
 ## Module consts
 
 PHI = (1.0 + math.sqrt(2)) / 2.0
@@ -158,7 +157,7 @@ class VisibleAreaOverlay(overlays.Overlay):
             z=1,
             line_width=gui.style.DRAGGABLE_EDGE_WIDTH,
         )
-        (offs_left, offs_top, offs_right, offs_bottom) = offsets
+        offs_left, offs_top, offs_right, offs_bottom = offsets
         x -= offs_left
         y -= offs_top
         w += offs_right + offs_left
