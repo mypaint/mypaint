@@ -375,11 +375,6 @@ class BrushInfo:
 
         """
 
-        # Py2 is happy natively comparing unicode with str, no encode
-        # needed. For Py3, need to parse as str so that updated dict
-        # keys can be compared sensibly with stuff written by other
-        # code.
-
         if not isinstance(settings_bytes, str):
             if not isinstance(settings_bytes, bytes):
                 raise ValueError("Need either a str or a bytes object")
