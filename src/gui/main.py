@@ -18,6 +18,8 @@ import warnings
 
 from optparse import OptionParser
 
+from lib.gibindings import GLib
+
 import lib.config
 import lib.glib
 from lib.i18n import USER_LOCALE_PREF
@@ -77,10 +79,10 @@ def main(
 ):
     """Run MyPaint with `sys.argv_unicode`, called from the "mypaint" script.
 
-    :param unicode datapath: The app's read-only data location.
-    :param unicode iconspath: Extra search root for finding icons.
-    :param unicode oldstyle_confpath: Old-style merged config folder.
-    :param unicode version: full version string for the about box.
+    :param str datapath: The app's read-only data location.
+    :param str iconspath: Extra search root for finding icons.
+    :param str oldstyle_confpath: Old-style merged config folder.
+    :param str version: full version string for the about box.
     :param bool debug: whether debug functionality and logging is enabled.
 
     The ``datapath`` parameter defines where MyPaint should find its
@@ -120,9 +122,9 @@ def main(
     # XDG support for new users on POSIX platforms
     if options.config is None:
         appsubdir = "mypaint"
-        basedir = lib.glib.get_user_data_dir()
+        basedir = GLib.get_user_data_dir()
         userdatapath = os.path.join(basedir, appsubdir)
-        basedir = lib.glib.get_user_config_dir()
+        basedir = GLib.get_user_config_dir()
         userconfpath = os.path.join(basedir, appsubdir)
     else:
         userdatapath = options.config
@@ -196,8 +198,6 @@ def main(
         settings.set_property("gtk-application-prefer-dark-theme", dark)
 
         if debug and options.run_and_quit:
-            from lib.gibindings import GLib
-
             GLib.timeout_add(1000, lambda *a: Gtk.main_quit())
         else:
             from gui import gtkexcepthook
