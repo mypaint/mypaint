@@ -23,7 +23,6 @@ from lib.observable import event
 from lib.color import RGBColor
 from lib.color import YCbCrColor
 from lib.color import UIColor  # noqa
-from io import open
 
 logger = logging.getLogger(__name__)
 
