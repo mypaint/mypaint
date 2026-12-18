@@ -18,6 +18,8 @@ import warnings
 
 from optparse import OptionParser
 
+from lib.gibindings import GLib
+
 import lib.config
 import lib.glib
 from lib.i18n import USER_LOCALE_PREF
@@ -120,9 +122,9 @@ def main(
     # XDG support for new users on POSIX platforms
     if options.config is None:
         appsubdir = "mypaint"
-        basedir = lib.glib.get_user_data_dir()
+        basedir = GLib.get_user_data_dir()
         userdatapath = os.path.join(basedir, appsubdir)
-        basedir = lib.glib.get_user_config_dir()
+        basedir = GLib.get_user_config_dir()
         userconfpath = os.path.join(basedir, appsubdir)
     else:
         userdatapath = options.config
@@ -196,8 +198,6 @@ def main(
         settings.set_property("gtk-application-prefer-dark-theme", dark)
 
         if debug and options.run_and_quit:
-            from lib.gibindings import GLib
-
             GLib.timeout_add(1000, lambda *a: Gtk.main_quit())
         else:
             from gui import gtkexcepthook

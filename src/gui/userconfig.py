@@ -47,7 +47,7 @@ def default_configuration():
     A subset of these settings are platform dependent.
     """
     if sys.platform == "win32":
-        ud_docs = lib.glib.get_user_special_dir(
+        ud_docs = GLib.get_user_special_dir(
             GLib.UserDirectory.DIRECTORY_DOCUMENTS,
         )
         scrappre = os.path.join(ud_docs, "MyPaint", "scrap")
