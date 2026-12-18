@@ -1,5 +1,4 @@
 # This file is part of MyPaint.
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015 by Andrew Chadwick <a.t.chadwick@gmail.com>
 #
 # This program is free software; you can redistribute it and/or modify

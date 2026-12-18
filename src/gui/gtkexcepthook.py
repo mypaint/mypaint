@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # (c) 2003 Gustavo J A M Carneiro gjc at inescporto.pt
 #     2004-2005 Filip Van Raemdonck
 #
