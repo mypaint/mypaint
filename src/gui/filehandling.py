@@ -207,14 +207,14 @@ class _IOProgressUI:
         :rtype: str
 
         """
-        if isinstance(f, tuple) or isinstance(f, list):
+        if isinstance(f, (tuple, list)):
             nfiles = len(f)
             # TRANSLATORS: formatting for {files_summary} for multiple files.
             # TRANSLATORS: corresponding msgid for single files: "“{basename}”"
             return ngettext("{n} file", "{n} files", nfiles).format(
                 n=nfiles,
             )
-        elif isinstance(f, bytes) or isinstance(f, str):
+        elif isinstance(f, (bytes, str)):
             if isinstance(f, bytes):
                 f = f.decode("utf-8")
             return C_(
