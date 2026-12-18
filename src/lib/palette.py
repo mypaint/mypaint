@@ -74,7 +74,7 @@ class Palette:
           <Palette colors=10, columns=0, name=None>
 
         """
-        super(Palette, self).__init__()
+        super().__init__()
 
         #: Number of columns. 0 means "natural flow"
         self._columns = 0

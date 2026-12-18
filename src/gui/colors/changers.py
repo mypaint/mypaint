@@ -34,7 +34,7 @@ class _CColorChanger(gui.colors.adjbases.IconRenderableColorAdjusterWidget):
     BACKEND_CLASS = None
 
     def __init__(self):
-        super(_CColorChanger, self).__init__()
+        super().__init__()
         self._backend = self.BACKEND_CLASS()
         size = self._backend.get_size()
         self.set_size_request(size, size)

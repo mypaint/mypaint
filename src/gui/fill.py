@@ -129,7 +129,7 @@ class FloodFillMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
         return C_("Usage description of the Flood Fill mode", "Fill areas with color")
 
     def __init__(self, ignore_modifiers=False, **kwds):
-        super(FloodFillMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         opts = self.get_options_widget()
         self._current_cursor = (opts.gap_closing, self._CURSOR_FILL_NORMAL)
         from gui.application import get_app
@@ -1082,7 +1082,7 @@ class FlatLayerList(Gtk.ListStore):
     """Stores a flattened copy of the layer tree"""
 
     def __init__(self, root_stack):
-        super(FlatLayerList, self).__init__()
+        super().__init__()
 
         root_stack.layer_properties_changed += self._layer_props_changed_cb
         root_stack.layer_inserted += self._layer_inserted_cb

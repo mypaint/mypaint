@@ -214,7 +214,7 @@ class Application:
 
         """
         assert Application._INSTANCE is None
-        super(Application, self).__init__()
+        super().__init__()
         Application._INSTANCE = self
 
         self.state_dirs = state_dirs  #: Static special paths: see StateDirs
@@ -805,7 +805,7 @@ class Application:
 class PixbufDirectory:
 
     def __init__(self, dirname):
-        super(PixbufDirectory, self).__init__()
+        super().__init__()
         self.dirname = dirname
         self.cache = {}
 
@@ -832,7 +832,7 @@ class CallbackFinder:
     """
 
     def __init__(self, objects):
-        super(CallbackFinder, self).__init__()
+        super().__init__()
         self._objs = list(objects)
 
     def __getattr__(self, name):

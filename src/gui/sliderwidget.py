@@ -106,7 +106,7 @@ class InputSlider(Gtk.Bin, metaclass=ScaleDelegator):
             self._scale.set_property(name, self.get_property(name))
 
     def __init__(self, adj=None):
-        super(InputSlider, self).__init__()
+        super().__init__()
         # Set minimum height of this widget based on a spin button,
         # to avoid any layout shifting when switching input mode.
         height_ref = Gtk.SpinButton()

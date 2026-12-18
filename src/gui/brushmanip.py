@@ -24,7 +24,7 @@ class BrushSizeOverlay(gui.overlays.Overlay):
     HANDLE_RADIUS = 3
 
     def __init__(self, doc, tdw, x, y, max_radius, radius, handle_x, handle_y):
-        super(BrushSizeOverlay, self).__init__()
+        super().__init__()
         self._max_radius = max_radius
         self._tdw = tdw
         self._x = int(round(x))
@@ -173,7 +173,7 @@ class BrushResizeMode(gui.mode.OneshotDragMode):
     permitted_switch_actions = {None}
 
     def __init__(self, *args, **kwargs):
-        super(BrushResizeMode, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._prev_mode = None
         self._overlay = None
         self._radius_factor = None

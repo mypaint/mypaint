@@ -27,7 +27,7 @@ class Stroke:
 
     def __init__(self):
         """Initialize"""
-        super(Stroke, self).__init__()
+        super().__init__()
         self.finished = False
         self._SERIAL_NUMBER += 1
         self.serial_number = self._SERIAL_NUMBER

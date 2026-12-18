@@ -43,7 +43,7 @@ class Presenter:
 
     def __init__(self, app, **kwargs):
         """Initialize for the main app and its working doc."""
-        super(Presenter, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self._app = weakref.proxy(app)
         builder_xml = os.path.splitext(__file__)[0] + ".ui"
         builder = Gtk.Builder()

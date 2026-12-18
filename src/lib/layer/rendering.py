@@ -50,7 +50,7 @@ class Spec:
 
     def __init__(self, **kwargs):
         """Initialize with optional field info from **kwargs."""
-        super(Spec, self).__init__()
+        super().__init__()
 
         #: Limitation: render *only* these layers, if specified.
         #: If a child layer is present here,

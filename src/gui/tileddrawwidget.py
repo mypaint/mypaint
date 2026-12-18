@@ -123,7 +123,7 @@ class TiledDrawWidget(Gtk.EventBox):
 
     def __init__(self, idle_redraw_priority=None):
         """Instantiate a TiledDrawWidget."""
-        super(TiledDrawWidget, self).__init__()
+        super().__init__()
 
         if __name__ == "__main__":
             app = None
@@ -674,7 +674,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
     ## Method defs
 
     def __init__(self, tdw, idle_redraw_priority=None):
-        super(CanvasRenderer, self).__init__()
+        super().__init__()
         self.init_draw_cursor()
 
         self.connect("draw", self._draw_cb)

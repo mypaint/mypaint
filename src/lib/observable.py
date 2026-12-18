@@ -129,7 +129,7 @@ class observable:  # noqa: N801
 
     def __init__(self, func):
         """Initialize as a descriptor supporting the decorator protocol"""
-        super(observable, self).__init__()
+        super().__init__()
         self.func = func
         self.__doc__ = func.__doc__
         self.__name__ = func.__name__
@@ -248,7 +248,7 @@ class _MethodWithObservers:
         :param func: the function being wrapped.
 
         """
-        super(_MethodWithObservers, self).__init__()
+        super().__init__()
         self.observers = []
         self.func = func
         self.instance_weakref = weakref.ref(instance)
@@ -368,7 +368,7 @@ class event(observable):  # noqa: N801
                 pass
 
             func.__name__ = "<event>"
-        super(event, self).__init__(func)
+        super().__init__(func)
 
 
 def _wrap_observer(observer):
@@ -428,7 +428,7 @@ class _BoundObserverMethod:
 
         :param method: a bound method, or another _BoundObserverMethod to copy
         """
-        super(_BoundObserverMethod, self).__init__()
+        super().__init__()
         if isinstance(method, _BoundObserverMethod):
             obs_ref = method._observer_ref
             obs_func = method._observer_func

@@ -48,7 +48,7 @@ class ToolbarManager:
     """
 
     def __init__(self, draw_window):
-        super(ToolbarManager, self).__init__()
+        super().__init__()
         self.draw_window = draw_window
         self.app = draw_window.app
         self.toolbar1_ui_loaded = {}  # {name: merge_id, ...}

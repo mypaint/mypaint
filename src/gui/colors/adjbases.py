@@ -101,7 +101,7 @@ class ColorManager(GObject.GObject):
         :param datapath: Base path for saving palettes and masks.
 
         """
-        super(ColorManager, self).__init__()
+        super().__init__()
 
         # Defaults
         self._color = None  #: Currently edited color, a UIColor object

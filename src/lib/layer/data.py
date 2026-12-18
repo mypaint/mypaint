@@ -78,7 +78,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
         the layer will not be cleared during construction. The default is to
         instantiate and use a new, observed, `tiledsurface.Surface`.
         """
-        super(SurfaceBackedLayer, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
         # Pluggable surface implementation
         # Only connect observers if using the default tiled surface
@@ -549,7 +549,7 @@ class SurfaceBackedLayerMove:
     """
 
     def __init__(self, layer, x, y):
-        super(SurfaceBackedLayerMove, self).__init__()
+        super().__init__()
         surface_move = layer._surface.get_move(x, y)
         self._wrapped = surface_move
 
@@ -576,7 +576,7 @@ class SurfaceBackedLayerSnapshot(core.LayerBaseSnapshot):
     """
 
     def __init__(self, layer):
-        super(SurfaceBackedLayerSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.surface_sshot = layer._surface.save_snapshot()
 
     def restore_to_layer(self, layer):
@@ -607,7 +607,7 @@ class FileBackedLayer(SurfaceBackedLayer, core.ExternallyEditable):
 
     def __init__(self, x=0, y=0, **kwargs):
         """Construct, with blank internal fields"""
-        super(FileBackedLayer, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self._workfile = None
         self._x = int(round(x))
         self._y = int(round(y))
@@ -839,7 +839,7 @@ class FileBackedLayerSnapshot(SurfaceBackedLayerSnapshot):
     """Snapshot subclass for file-backed layers"""
 
     def __init__(self, layer):
-        super(FileBackedLayerSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.workfile = layer._workfile
         self.x = layer._x
         self.y = layer._y
@@ -856,7 +856,7 @@ class FileBackedLayerMove(SurfaceBackedLayerMove):
     """Move object wrapper for file-backed layers"""
 
     def __init__(self, layer, x, y):
-        super(FileBackedLayerMove, self).__init__(layer, x, y)
+        super().__init__(layer, x, y)
         self._layer = layer
         self._start_x = layer._x
         self._start_y = layer._y
@@ -909,7 +909,7 @@ class _ManagedFile:
         assert os.path.isfile(file_path)
         if dir:
             assert os.path.isdir(dir)
-        super(_ManagedFile, self).__init__()
+        super().__init__()
         file_path = self._get_file_to_manage(
             file_path,
             copy=copy,
@@ -1035,7 +1035,7 @@ class BackgroundLayer(SurfaceBackedLayer):
             surface = bg
         else:
             surface = tiledsurface.Background(bg)
-        super(BackgroundLayer, self).__init__(
+        super().__init__(
             name="background", surface=surface, **kwargs
         )
         self.locked = False
@@ -1126,7 +1126,7 @@ class BackgroundLayerSnapshot(core.LayerBaseSnapshot):
     """Snapshot of a root layer stack's state"""
 
     def __init__(self, layer):
-        super(BackgroundLayerSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.surface = layer._surface
 
     def restore_to_layer(self, layer):
@@ -1458,7 +1458,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
     ## Initializing & resetting
 
     def __init__(self, **kwargs):
-        super(StrokemappedPaintingLayer, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         #: Stroke map.
         #: List of strokemap.StrokeShape instances (not stroke.Stroke),
         #: ordered by depth.
@@ -1708,7 +1708,7 @@ class PaintingLayer(StrokemappedPaintingLayer, core.ExternallyEditable):
     """The normal paintable bitmap layer that the user sees."""
 
     def __init__(self, **kwargs):
-        super(PaintingLayer, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self._external_edit = None
 
     def new_external_edit_tempfile(self):
@@ -1785,7 +1785,7 @@ class _StrokemapFileUpdateTask:
     """Updates a strokemap file in chunked calls (for autosave)"""
 
     def __init__(self, strokes, filename, dx, dy):
-        super(_StrokemapFileUpdateTask, self).__init__()
+        super().__init__()
         tmp = tempfile.NamedTemporaryFile(
             mode="wb",
             prefix=os.path.basename(filename),
@@ -1827,7 +1827,7 @@ class StrokemappedPaintingLayerSnapshot(SurfaceBackedLayerSnapshot):
     """Snapshot subclass for painting layers with strokemaps"""
 
     def __init__(self, layer):
-        super(StrokemappedPaintingLayerSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.strokes = layer.strokes[:]
 
     def restore_to_layer(self, layer):
@@ -1840,7 +1840,7 @@ class StrokemappedPaintingLayerMove(SurfaceBackedLayerMove):
     """Move object wrapper for painting layers with strokemaps"""
 
     def __init__(self, layer, x, y):
-        super(StrokemappedPaintingLayerMove, self).__init__(layer, x, y)
+        super().__init__(layer, x, y)
         self._layer = layer
         self._final_dx = 0
         self._final_dy = 0
