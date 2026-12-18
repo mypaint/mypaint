@@ -42,10 +42,7 @@ class FactoryAction(Gtk.Action):
     MENU_ITEM_NAME_PATTERN = "MyPaint%sMenuItem"
 
     def __init__(self, *a):
-        # GtkAction's own constructor requires params which are all set up by
-        # Builder. It warns noisily, so bypass it and invoke its parent
-        # class's.
-        super(Gtk.Action, self).__init__()
+        super().__init__()
 
     def do_create_tool_item(self):
         """Returns a new ToolItem
