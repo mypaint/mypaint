@@ -14,14 +14,14 @@
 import logging
 import re
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import Pango
-from lib.gettext import gettext as _
-from lib.gettext import C_
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import Pango
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
 
-import lib.xml
-from lib.pycompat import unicode
+import purelib.xml
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -237,7 +237,7 @@ class AccelMapEditor(Gtk.Grid):
             "action_desc": action_desc,
             "accel_label": accel_label,
         }
-        markup_substs = {k: lib.xml.escape(v) for (k, v) in nonmarkup_substs.items()}
+        markup_substs = {k: purelib.xml.escape(v) for (k, v) in nonmarkup_substs.items()}
         action_markup = self._ACTION_LABEL_COLUMN_TEMPLATE.format(**markup_substs)
         action_sort = self._ACTION_LABEL_SORT_COLUMN_TEMPLATE.format(**nonmarkup_substs)
         accel_markup, accel_sort = self._fmt_accel_label(accel_label)
@@ -255,7 +255,7 @@ class AccelMapEditor(Gtk.Grid):
     def _fmt_accel_label(self, label):
         if label:
             markup = self._ACCEL_LABEL_COLUMN_TEMPLATE.format(
-                accel_label=lib.xml.escape(label),
+                accel_label=purelib.xml.escape(label),
             )
             sort = self._ACCEL_LABEL_SORT_COLUMN_TEMPLATE.format(
                 accel_label=label,
@@ -536,8 +536,8 @@ class AccelMapEditor(Gtk.Grid):
                 "The existing assignment will be replaced.</b>"
             )
             markup = markup_tmpl.format(
-                accel=lib.xml.escape(accel_label),
-                action=lib.xml.escape(clash_action_label),
+                accel=purelib.xml.escape(accel_label),
+                action=purelib.xml.escape(clash_action_label),
             )
             self._edit_dialog_set_hint(dialog, markup)
             label = "%s (replace)" % (accel_label,)

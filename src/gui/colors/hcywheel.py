@@ -15,8 +15,8 @@ from copy import deepcopy
 import re
 import os.path
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 import cairo
 
 from .adjbases import ColorManager
@@ -25,18 +25,18 @@ from .adjbases import HueSaturationWheelMixin
 from .adjbases import HueSaturationWheelAdjuster
 from .sliders import HCYLumaSlider
 from .combined import CombinedAdjusterPage
-from lib.color import RGBColor
-from lib.color import HCYColor
-from lib.color import HSVColor
+from purelib.color import RGBColor
+from purelib.color import HCYColor
+from purelib.color import HSVColor
 import gui.uicolor
 from .util import clamp
-from lib.palette import Palette
-import lib.alg as geom
+from purelib.palette import Palette
+import purelib.alg as geom
 from .paletteview import palette_load_via_dialog
 from .paletteview import palette_save_via_dialog
-from lib.gettext import C_
+from purelib.gettext import C_
 
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 PREFS_MASK_KEY = "colors.hcywheel.mask.gamuts"
 PREFS_ACTIVE_KEY = "colors.hcywheel.mask.active"

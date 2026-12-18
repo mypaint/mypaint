@@ -13,12 +13,12 @@
 from gettext import gettext as _
 
 import cairo
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 from .util import clamp
 from .util import draw_marker_circle
-from lib.color import HSVColor
-from lib.color import RGBColor
+from purelib.color import HSVColor
+from purelib.color import RGBColor
 from .adjbases import ColorAdjusterWidget
 from .adjbases import ColorAdjuster
 from .adjbases import SliderColorAdjuster
@@ -28,7 +28,7 @@ from .uimisc import borderless_button
 from .uimisc import PRIMARY_ADJUSTERS_MIN_WIDTH
 from .uimisc import PRIMARY_ADJUSTERS_MIN_HEIGHT
 
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 
 class HSVCubePage(CombinedAdjusterPage):

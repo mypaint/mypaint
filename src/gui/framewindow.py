@@ -13,21 +13,21 @@
 import math
 import functools
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 from gettext import gettext as _
 import cairo
 
 from gui.tileddrawwidget import TiledDrawWidget  # noqa
 import gui.mode
-from lib.color import RGBColor
-from lib.alg import pairwise, intersection_of_vector_and_poly, LineType
+from purelib.color import RGBColor
+from purelib.alg import pairwise, intersection_of_vector_and_poly, LineType
 from . import uicolor
 from .overlays import Overlay
-import lib.helpers
-from lib.helpers import Rect
-from lib.document import DEFAULT_RESOLUTION
+import purelib.helpers
+from purelib.helpers import Rect
+from purelib.document import DEFAULT_RESOLUTION
 import gui.cursor
 import gui.style
 
@@ -824,7 +824,7 @@ class FrameOverlay(Overlay):
 
         # Fill the frame mask. We may need the shape again.
         frame_rgba = self.app.preferences["frame.color_rgba"]
-        frame_rgba = [lib.helpers.clamp(c, 0, 1) for c in frame_rgba]
+        frame_rgba = [purelib.helpers.clamp(c, 0, 1) for c in frame_rgba]
         cr.set_source_rgba(*frame_rgba)
         cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
         cr.fill_preserve()

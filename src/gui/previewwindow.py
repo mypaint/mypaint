@@ -14,16 +14,16 @@ import bisect
 
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 import cairo
 
 import gui.mode
 from . import overlays
 from . import tileddrawwidget
 from .toolstack import SizedVBoxToolWidget, TOOL_WIDGET_NATURAL_HEIGHT_SHORT
-import lib.alg as geom
+import purelib.alg as geom
 import gui.cursor
 import gui.drawutils
 import gui.style

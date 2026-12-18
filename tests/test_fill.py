@@ -13,10 +13,10 @@ from itertools import repeat, chain, product
 
 from . import paths
 from platlib import mypaintlib
-from lib import document
-from lib import floodfill
-from lib import fill_common
-from lib import morphology
+from purelib import document
+from purelib import floodfill
+from purelib import fill_common
+from purelib import morphology
 
 N = mypaintlib.TILE_SIZE
 
@@ -25,8 +25,8 @@ def exact_bbox(layer):
     """Expensively determine the bounding box
     coordinates of the actual pixel data
     :param layer: Layer to calculate bbox of
-    :type layer: lib.layer.SimplePaintingLayer
-    :rtype: lib.helpers.Rect
+    :type layer: purelib.layer.SimplePaintingLayer
+    :rtype: purelib.helpers.Rect
     """
     bbox = layer.get_bbox().copy()
     _x, _y, w, h = bbox
@@ -129,16 +129,16 @@ class FillTestsBase(unittest.TestCase):
     ):
         """
         :param src: Outline goes here
-        :type src: lib.layer.LayerStack
+        :type src: purelib.layer.LayerStack
         :param dst: Fill goes here
-        :type dst: lib.layer.LayerStack
+        :type dst: purelib.layer.LayerStack
         :param bbox: Bounding box limiting fill (default: root stack bbox)
         :param init_xy: Starting point of fill (default: src bbox center)
         :param tol: tolerance
         :param offset: Grow/Shrink fill by this amount [-64, 64]
         :param feather: Blur fill by this amount
         :param gc: gap closing parameters
-        :type gc: lib.floodfill.GapClosingOptions
+        :type gc: purelib.floodfill.GapClosingOptions
         :param framed: To be or not to be (framed)
         :type framed: bool
         """

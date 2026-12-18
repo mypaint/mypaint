@@ -61,7 +61,7 @@ jobs:
                 python3 setup.py build
             - name: "Run tests"
               run: |
-                pytest --doctest-modules src/lib
+                pytest --doctest-modules src/purelib
                 pytest -rP
                 python3 setup.py clean --all
                 MYPAINT_DEBUG=1 xvfb-run -a python setup.py demo --args='--run-and-quit'

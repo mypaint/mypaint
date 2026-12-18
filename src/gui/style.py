@@ -16,7 +16,7 @@ See also: gui.drawutils
 
 """
 
-from lib.color import HCYColor, RGBColor
+from purelib.color import HCYColor, RGBColor
 
 ## Alpha checks (chequerboard pattern)
 

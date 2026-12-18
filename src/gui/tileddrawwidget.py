@@ -17,22 +17,22 @@ import weakref
 import contextlib
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 import cairo
 import numpy as np
 
-from lib import helpers, tiledsurface, pixbufsurface
-from lib.observable import event
-import lib.layer
+from purelib import helpers, tiledsurface, pixbufsurface
+from purelib.observable import event
+import purelib.layer
 from . import cursor
 from .drawutils import render_checks
 from .windowing import clear_focus
 import gui.style
-import lib.color
-import lib.alg
-from lib.pycompat import xrange
+import purelib.color
+import purelib.alg
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ logger = logging.getLogger(__name__)
 
 
 class TiledDrawWidget(Gtk.EventBox):
-    """Widget for showing a lib.document.Document
+    """Widget for showing a purelib.document.Document
 
     Rendering is delegated to a dedicated class: see `CanvasRenderer`.
 
@@ -94,7 +94,7 @@ class TiledDrawWidget(Gtk.EventBox):
         relative to the top-left of that TDW's window.
         It is intended for use in picker code,
         and within the kinds of device-specific pointer grabs
-        which the lib.picker presenters establish.
+        which the purelib.picker presenters establish.
         Most pointer event handling code doesn't need to call this.
 
         If no known tdw is under the device's position,
@@ -344,7 +344,7 @@ class TiledDrawWidget(Gtk.EventBox):
         :returns: Corners [TL, TR, BR, BL] as (x, y) pairs of floats.
         :rtype: list
 
-        See also lib.helpers.rotated_rectangle_bbox() if you need to
+        See also purelib.helpers.rotated_rectangle_bbox() if you need to
         turn this into a bounding box in model-space.
 
         """
@@ -497,9 +497,9 @@ class TiledDrawWidget(Gtk.EventBox):
 
         """
         if finite:
-            nearest_point = lib.alg.nearest_point_on_segment
+            nearest_point = purelib.alg.nearest_point_on_segment
         else:
-            nearest_point = lib.alg.nearest_point_on_line
+            nearest_point = purelib.alg.nearest_point_on_line
         x0, y0 = cursor_pos
         p1 = self.model_to_display(*edge_p1)
         p2 = self.model_to_display(*edge_p2)
@@ -981,7 +981,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
         :param int y: Y coord of pixel to pick (widget/device coords)
         :param int size: Size of the sampling square.
         :returns: The colour sampled.
-        :rtype: lib.color.UIColor
+        :rtype: purelib.color.UIColor
 
         This method operates by rendering part of the document using the
         current settings, then averaging the colour values of the pixels
@@ -1009,7 +1009,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
         # Extract a pixbuf, then an average color.
         # surf.write_to_png("/tmp/grab.png")
         pixbuf = Gdk.pixbuf_get_from_surface(surf, 0, 0, size, size)
-        color = lib.color.UIColor.new_from_pixbuf_average(pixbuf)
+        color = purelib.color.UIColor.new_from_pixbuf_average(pixbuf)
         return color
 
     def _new_image_surface_from_visible_area(self, x, y, w, h, use_filter=True):
@@ -1162,7 +1162,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
 
         Called when handling "draw" events.  This uses Cairo's clip
         region, which ultimately derives from the areas sent by
-        lib.document.Document.canvas_area_modified().  These can be
+        purelib.document.Document.canvas_area_modified().  These can be
         small or large if the update comes form the user drawing
         something. When panning or zooming the canvas, it's a full
         redraw, and the area corresponds to the entire display.
@@ -1172,7 +1172,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
         :returns: (clipregion, sparse)
         :rtype: tuple
 
-        The clip region return value is a lib.helpers.Rect containing
+        The clip region return value is a purelib.helpers.Rect containing
         the area to redraw in display coordinates, or None.
 
         This also determines whether the redraw is "sparse", meaning
@@ -1270,7 +1270,7 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
 
         Called when handling "draw" events. The size and shape of the
         returned pixbuf (wrapped in a tile-accessible and read/write
-        lib.pixbufsurface.Surface) is determined by the Cairo clipping
+        purelib.pixbufsurface.Surface) is determined by the Cairo clipping
         region that expresses what we've been asked to redraw, and by
         the TDW's own view transformation of the document.
 
@@ -1475,12 +1475,12 @@ class CanvasRenderer(Gtk.DrawingArea, DrawCursorMixin):
 
 
 def _make_testbed_model():
-    import lib.brush
-    import lib.document
+    import purelib.brush
+    import purelib.document
 
-    brush = lib.brush.BrushInfo()
+    brush = purelib.brush.BrushInfo()
     brush.load_defaults()
-    return lib.document.Document(brush)
+    return purelib.document.Document(brush)
 
 
 def _test():

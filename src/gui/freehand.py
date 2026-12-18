@@ -15,14 +15,14 @@ import logging
 from collections import deque
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 import numpy as np
 
 from gui.tileddrawwidget import TiledDrawWidget
 
-from lib.helpers import clamp
+from purelib.helpers import clamp
 import gui.mode
 from .drawutils import spline_4p
 from .sliderwidget import InputSlider

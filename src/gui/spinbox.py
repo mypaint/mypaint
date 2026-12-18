@@ -8,7 +8,7 @@
 
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 from .widgets import borderless_button
 

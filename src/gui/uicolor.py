@@ -10,18 +10,18 @@
 """UIColor conversion routines
 
 These are functions which convert
-our display color classes (see `lib.color.UIColor`)
+our display color classes (see `purelib.color.UIColor`)
 to and from GDK's equivalents.
-They can't be part of src/lib/ because of the GDK dependency.
+They can't be part of src/purelib/ because of the GDK dependency.
 
 """
 
 import struct
 
-from lib.gibindings import Gdk
+from purelib.gibindings import Gdk
 
-from lib.color import RGBColor
-from lib.helpers import clamp
+from purelib.color import RGBColor
+from purelib.helpers import clamp
 
 
 def from_gdk_color(gdk_color):

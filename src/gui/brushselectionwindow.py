@@ -19,12 +19,12 @@ They are responsible for ordering, loading and saving brush lists.
 
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import GLib
 
-from lib.gettext import C_
-from lib.gettext import ngettext
+from purelib.gettext import C_
+from purelib.gettext import ngettext
 
 from . import pixbuflist
 from . import dialogs

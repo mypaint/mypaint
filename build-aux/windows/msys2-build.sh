@@ -298,7 +298,7 @@ install_test(){
 
 run_doctest() {
     loginfo "Running unit tests."
-    pytest --doctest-modules src/lib
+    pytest --doctest-modules src/purelib
     logok "Unit tests done."
 }
 

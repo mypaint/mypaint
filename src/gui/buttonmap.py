@@ -11,14 +11,14 @@
 from gettext import gettext as _
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GObject
-from lib.gibindings import Pango
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GObject
+from purelib.gibindings import Pango
 
-import lib.xml
+import purelib.xml
 from . import widgets
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -607,7 +607,7 @@ class ButtonMappingEditor(Gtk.EventBox):
                     "{button} cannot be bound without modifier keys "
                     "(its meaning is fixed, sorry)"
                 ).format(
-                    button=lib.xml.escape(bp_displayname),
+                    button=purelib.xml.escape(bp_displayname),
                 ),
             )
             dialog.ok_btn.set_sensitive(False)
@@ -623,8 +623,8 @@ class ButtonMappingEditor(Gtk.EventBox):
                     "{button_combination} is already bound "
                     "to the action '{action_name}'"
                 ).format(
-                    button_combination=lib.xml.escape(str(bp_displayname)),
-                    action_name=lib.xml.escape(str(action_label)),
+                    button_combination=purelib.xml.escape(str(bp_displayname)),
+                    action_name=purelib.xml.escape(str(action_label)),
                 ),
             )
 

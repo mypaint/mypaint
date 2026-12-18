@@ -19,15 +19,15 @@ import subprocess
 
 import gui.document  # noqa
 
-from lib.gettext import gettext as _
-from lib.gettext import C_
-from lib.layer.core import LayerBase  # noqa
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
+from purelib.layer.core import LayerBase  # noqa
 
-from lib.gibindings import Gio
-from lib.gibindings import Pango
-from lib.gibindings import Gtk
+from purelib.gibindings import Gio
+from purelib.gibindings import Pango
+from purelib.gibindings import Gtk
 
-import lib.xml
+import purelib.xml
 
 import logging
 
@@ -257,8 +257,8 @@ class OpenWithDialog(Gtk.Dialog):
             markup_template = "<b>{name}</b>\n<i>({description})</i>"
             desc = _("no description")
         markup = markup_template.format(
-            name=lib.xml.escape(name),
-            description=lib.xml.escape(desc),
+            name=purelib.xml.escape(name),
+            description=purelib.xml.escape(desc),
         )
         cell.set_property("markup", markup)
 

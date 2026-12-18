@@ -22,17 +22,17 @@ import re
 import logging
 from io import open
 
-from lib.gibindings import Gdk
-from lib.gibindings import Gtk
-from lib.gibindings import GLib
+from purelib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import GLib
 import cairo
-from lib.gettext import C_
+from purelib.gettext import C_
 
 from .util import clamp
-from lib.palette import Palette
-from lib.color import RGBColor
-from lib.color import HCYColor
-from lib.color import HSVColor
+from purelib.palette import Palette
+from purelib.color import RGBColor
+from purelib.color import HCYColor
+from purelib.color import HSVColor
 import gui.uicolor
 from .adjbases import ColorAdjuster
 from .adjbases import ColorAdjusterWidget
@@ -40,7 +40,7 @@ from .adjbases import ColorManager
 from .adjbases import DATAPATH_PALETTES_SUBDIR
 from .combined import CombinedAdjusterPage
 
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -1443,7 +1443,7 @@ def _palette_render(
     :param int rows: number of rows in the layout
     :param int columns: number of columns in the layout
     :param int swatch_size: size of each swatch, in pixels
-    :param lib.color.UIColor bg_color: color used when rendering the patterned
+    :param purelib.color.UIColor bg_color: color used when rendering the patterned
                       placeholder for an empty palette slot.
     :param bool rtl: layout direction: set to True to render right to left,
                  instead of left to right. Currently ignored.

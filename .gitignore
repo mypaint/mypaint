@@ -16,7 +16,7 @@ brushlib/*-gen.h
 brushlib/mypaint-config.h
 src/mypaint-ora-thumbnailer
 src/config.py
-src/lib/config.py
+src/purelib/config.py
 src/lib/test-python-surface
 src/platlib/mypaintlib.py
 src/platlib/mypaintlib_wrap.cc

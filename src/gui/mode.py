@@ -15,17 +15,17 @@ from gettext import gettext as _
 
 from gui.sliderwidget import InputSlider
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
-import lib.command
-from lib.brushsettings import settings_dict
-from lib.document import Document
-from lib.layer.data import SimplePaintingLayer
-from lib.observable import event
-from lib.pycompat import add_metaclass
-from lib.pycompat import unicode
+import purelib.command
+from purelib.brushsettings import settings_dict
+from purelib.document import Document
+from purelib.layer.data import SimplePaintingLayer
+from purelib.observable import event
+from purelib.pycompat import add_metaclass
+from purelib.pycompat import unicode
 
 import gui.cursor
 
@@ -151,7 +151,7 @@ class InteractionMode(object):
     """Required base class for temporary interaction modes.
 
     Active interaction mode objects process input events, and can manipulate
-    document views (TiledDrawWidget), the document model data (lib.document),
+    document views (TiledDrawWidget), the document model data (purelib.document),
     and the mode stack they sit on. Interactions encapsulate state about their
     particular kind of interaction; for example a drag interaction typically
     contains the starting position for the drag.
@@ -718,7 +718,7 @@ class BrushworkModeMixin(InteractionMode):
             layer_path = model.layer_stack.current_path
         else:
             layer_path = None
-        cmd = lib.command.Brushwork(
+        cmd = purelib.command.Brushwork(
             model,
             layer_path=layer_path,
             description=description,
@@ -824,7 +824,7 @@ class BrushworkModeMixin(InteractionMode):
         :param SimplePaintingLayer layer: explicit target layer
 
         During normal operation, successive calls to `stroke_to()` record
-        an ongoing sequence of `lib.command.Brushwork` commands on the
+        an ongoing sequence of `purelib.command.Brushwork` commands on the
         undo stack, stopping and committing the currently recording
         command when it becomes due.
 

@@ -9,19 +9,19 @@
 
 from logging import getLogger
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 from . import compatconfig as config
 
 from .compatconfig import C1X, C2X, COMPAT_SETTINGS, DEFAULT_COMPAT
 
-import lib.eotf
-from lib.layer.data import BackgroundLayer
-from lib.meta import Compatibility, PREREL, MYPAINT_VERSION
-from lib.modes import MODE_STRINGS, set_default_mode
-from lib.gettext import C_
+import purelib.eotf
+from purelib.layer.data import BackgroundLayer
+from purelib.meta import Compatibility, PREREL, MYPAINT_VERSION
+from purelib.modes import MODE_STRINGS, set_default_mode
 from platlib.mypaintlib import CombineNormal, CombineSpectralWGM
 from platlib.mypaintlib import combine_mode_get_info
+from purelib.gettext import C_
 
 logger = getLogger(__name__)
 
@@ -100,7 +100,7 @@ def incompatible_ora_cb(app):
             "App version: {version}, File version: {file_version}".format(
                 filename=filename,
                 compat_desc=Compatibility.DESC[comp_type],
-                version=lib.meta.MYPAINT_VERSION,
+                version=purelib.meta.MYPAINT_VERSION,
                 file_version=target_version,
             )
         )
@@ -457,10 +457,10 @@ def set_compat_mode(app, compat_mode, custom_eotf=None, update=True):
     # Change eotf and set new compat mode
     if compat_mode == C1X:
         logger.info("Setting mode to 1.x (legacy)")
-        lib.eotf.set_eotf(1.0)
+        purelib.eotf.set_eotf(1.0)
     else:
         logger.info("Setting mode to 2.x (standard)")
-        lib.eotf.set_eotf(custom_eotf or lib.eotf.base_eotf())
+        purelib.eotf.set_eotf(custom_eotf or purelib.eotf.base_eotf())
     if update and changed:
         # Reload scratchpad (with new eotf)
         app.drawWindow.revert_current_scratchpad_cb(None)

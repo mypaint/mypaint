@@ -17,7 +17,7 @@ import abc
 import functools
 import logging
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 logger = logging.getLogger(__name__)
 
@@ -51,9 +51,9 @@ class Presenter:
     object.
 
     In MyPaint, a Presenter's Model can be anything. It's normally one
-    or more objects from lib, for example a layer or a whole layers
+    or more objects from purelib, for example a layer or a whole layers
     stack.  Observation of model objects happens by attaching callbacks
-    to their "@event" methods (see lib.observable).
+    to their "@event" methods (see purelib.observable).
 
     In the suggested implementation, presenters are tightly bound to
     their view, and often own and instantiate it on demand. See
@@ -75,7 +75,7 @@ class Presenter:
 
     For a presenter observing its model hierarchy, connect methods to
     "@event"s exposed by the highest level model object you can find.
-    See "lib.observable" for how this makes garbage collection nicer.
+    See "purelib.observable" for how this makes garbage collection nicer.
     Conversely, when a presenter needs to observe its view herarchy, use
     standard GTK signals and individual widgets' connect() method.
 
@@ -156,7 +156,7 @@ class Presenter:
         model or view observer callbacks which update the other side.
         Doing this prevents potential loops.
 
-        See also: lib.observable.event, Gtk.Widget.connect.
+        See also: purelib.observable.event, Gtk.Widget.connect.
 
         """
 

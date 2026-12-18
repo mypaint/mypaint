@@ -7,7 +7,7 @@
 ########################################################################
 
 export ARCH=$(arch)
-eval `python2 src/lib/meta.py`
+eval `python2 src/purelib/meta.py`
 
 APP=MyPaint
 LOWERAPP=${APP,,}

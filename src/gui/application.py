@@ -35,22 +35,22 @@ from collections import namedtuple
 import logging
 import json
 
-from lib.gibindings import GObject
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import GLib
+from purelib.gibindings import GObject
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import GLib
 from gettext import gettext as _
 
-import lib.observable
-import lib.cache
-import lib.document
-import lib.strokemap
-from lib import brush
-from lib import helpers
+import purelib.observable
+import purelib.cache
+import purelib.document
+import purelib.strokemap
+from purelib import brush
+from purelib import helpers
 from platlib import mypaintlib
-from lib import brushsettings
-from lib import validation
+from purelib import brushsettings
+from purelib import validation
 import gui.compatibility as compat
 import gui.device
 from . import filehandling
@@ -85,17 +85,17 @@ from .brushcolor import BrushColorManager
 from .overlays import LastPaintPosOverlay  # noqa: F401
 from .overlays import ScaleOverlay  # noqa: F401
 from .buttonmap import ButtonMapping
-import lib.config
-import lib.glib
+import purelib.config
+import purelib.glib
 import gui.cursor
-import lib.fileutils
+import purelib.fileutils
 import gui.picker
 import gui.userconfig
 import gui.factoryaction  # registration only
 import gui.autorecover
-import lib.xml
+import purelib.xml
 import gui.profiling
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -277,7 +277,7 @@ class Application(object):
         self.cursors = gui.cursor.CustomCursorMaker(self)
 
         # App-level settings
-        self._preferences = lib.observable.ObservableDict()
+        self._preferences = purelib.observable.ObservableDict()
         self.load_settings()
 
         # Set up compatibility mode (most of it)
@@ -333,9 +333,9 @@ class Application(object):
 
         # Working document: model and controller
         cache_size = self.preferences.get(
-            "ui.rendered_tile_cache_size", lib.cache.DEFAULT_CACHE_SIZE
+            "ui.rendered_tile_cache_size", purelib.cache.DEFAULT_CACHE_SIZE
         )
-        default_stack_size = lib.document.DEFAULT_UNDO_STACK_SIZE
+        default_stack_size = purelib.document.DEFAULT_UNDO_STACK_SIZE
         undo_stack_size = self.preferences.setdefault(
             "command.max_undo_stack_size", default_stack_size
         )
@@ -346,7 +346,7 @@ class Application(object):
             lambda a: a > 0,
             "The undo stack size ({value}) must be a positive integer!",
         )
-        model = lib.document.Document(
+        model = purelib.document.Document(
             self.brush,
             cache_size=cache_size,
             max_undo_stack_size=undo_stack_size,
@@ -358,10 +358,10 @@ class Application(object):
         signal_callback_objs.append(self.doc.modes)
 
         self.scratchpad_filename = ""
-        scratchpad_model = lib.document.Document(
+        scratchpad_model = purelib.document.Document(
             self.brush,
             painting_only=True,
-            cache_size=lib.cache.DEFAULT_CACHE_SIZE / 4,
+            cache_size=purelib.cache.DEFAULT_CACHE_SIZE / 4,
         )
         scratchpad_tdw = tileddrawwidget.TiledDrawWidget()
         scratchpad_tdw.scroll_on_allocate = False
@@ -369,7 +369,7 @@ class Application(object):
         self.scratchpad_doc = document.Document(self, scratchpad_tdw, scratchpad_model)
 
         self.brushmanager = brushmanager.BrushManager(
-            lib.config.mypaint_brushdir,
+            purelib.config.mypaint_brushdir,
             join(self.state_dirs.user_data, "brushes"),
             self,
         )
@@ -449,7 +449,7 @@ class Application(object):
     def preferences(self):
         """Application-level settings, as an observable dict object.
 
-        :rtype: lib.observable.ObservableDict
+        :rtype: purelib.observable.ObservableDict
 
         """
         return self._preferences
@@ -648,12 +648,12 @@ class Application(object):
         # dialog (reversed for rtl scripts), where the eye ends up
         # naturally at the end of the flow.
         d.add_button(_("OK"), Gtk.ResponseType.OK)
-        markup = lib.xml.escape(unicode(text))
+        markup = purelib.xml.escape(unicode(text))
         d.set_markup(markup)
         if title is not None:
             d.set_title(unicode(title))
         if secondary_text is not None:
-            secondary_markup = lib.xml.escape(unicode(secondary_text))
+            secondary_markup = purelib.xml.escape(unicode(secondary_text))
             d.format_secondary_markup(secondary_markup)
         if long_text is not None:
             buf = Gtk.TextBuffer()
@@ -672,7 +672,7 @@ class Application(object):
         response = d.run()
         d.destroy()
         if response == -1:
-            lib.fileutils.startfile(investigate_dir, "open")
+            purelib.fileutils.startfile(investigate_dir, "open")
 
     def show_transient_message(self, text, seconds=5):
         """Display a brief, impermanent status message"""
@@ -768,7 +768,7 @@ class Application(object):
         """Restores the app brush from a stroke
 
         :param strokeinfo: Stroke details from the stroke map
-        :type strokeinfo: lib.strokemap.StrokeShape
+        :type strokeinfo: purelib.strokemap.StrokeShape
         """
         mb = brushmanager.ManagedBrush(self.brushmanager)
         mb.brushinfo.load_from_string(strokeinfo.brush_string)

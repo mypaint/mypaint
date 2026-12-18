@@ -24,8 +24,8 @@ import logging
 import math
 import xml.etree.ElementTree as ET
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 
 from . import compatibility
 from . import historypopup
@@ -39,7 +39,7 @@ from . import quickchoice
 import gui.viewmanip  # noqa: F401 (registration of GObject classes)
 import gui.layermanip  # noqa: F401 (registration of GObject classes)
 import gui.brushmanip  # noqa: F401
-from lib.color import HSVColor
+from purelib.color import HSVColor
 from . import uicolor
 import gui.picker
 import gui.footer
@@ -51,10 +51,10 @@ from .symmetry import SymmetryOverlay
 import gui.tileddrawwidget
 import gui.displayfilter
 import gui.meta
-import lib.xml
-import lib.glib
-from lib.gettext import gettext as _
-from lib.gettext import C_
+import purelib.xml
+import purelib.glib
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
 
 logger = logging.getLogger(__name__)
 
@@ -296,8 +296,8 @@ class DrawWindow(Gtk.Window):
             # Perhaps these should be handled as layers instead now?
             # Though .ORA files should probably still replace the entire
             # working file.
-            uri = lib.glib.filename_to_unicode(rawdata).split("\r\n")[0]
-            file_path, _h = lib.glib.filename_from_uri(uri)
+            uri = purelib.glib.filename_to_unicode(rawdata).split("\r\n")[0]
+            file_path, _h = purelib.glib.filename_from_uri(uri)
             if os.path.exists(file_path):
                 ok_to_open = self.app.filehandler.confirm_destructive_action(
                     title=C_(
@@ -809,8 +809,8 @@ class DrawWindow(Gtk.Window):
         if not description:
             description = mode.get_usage()
         params = {
-            "name": lib.xml.escape(mode.get_name()),
-            "description": lib.xml.escape(description),
+            "name": purelib.xml.escape(mode.get_name()),
+            "description": purelib.xml.escape(description),
         }
         markup = self._MODE_ICON_TEMPLATE.format(**params)
         tooltip.set_markup(markup)

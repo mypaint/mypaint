@@ -14,9 +14,9 @@ from math import ceil, hypot, log, pi
 import gui.overlays
 import gui.mode
 
-from lib.brush import brush_visual_radius
-from lib.gibindings import Gdk
-from lib.gettext import C_
+from purelib.brush import brush_visual_radius
+from purelib.gibindings import Gdk
+from purelib.gettext import C_
 
 
 class BrushSizeOverlay(gui.overlays.Overlay):

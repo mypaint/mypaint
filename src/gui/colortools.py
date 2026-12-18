@@ -9,9 +9,9 @@
 
 """Dockable Workspace tools for color adjusters."""
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
-from lib.gettext import C_
+from purelib.gettext import C_
 
 from . import widgets
 from .toolstack import TOOL_WIDGET_MIN_WIDTH

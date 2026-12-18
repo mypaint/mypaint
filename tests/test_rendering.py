@@ -12,8 +12,8 @@ import unittest
 
 from . import paths
 from platlib import mypaintlib
-from lib.document import Document
-from lib.pycompat import xrange, PY3
+from purelib.document import Document
+from purelib.pycompat import xrange, PY3
 
 TEST_BIGIMAGE = "bigimage.ora"
 
@@ -309,7 +309,7 @@ class Scroll(unittest.TestCase):
         cls._tdw = None
         cls._model = None
 
-        from lib.gibindings import Gdk
+        from purelib.gibindings import Gdk
 
         if Gdk.Display.get_default() is None:
             return

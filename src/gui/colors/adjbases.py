@@ -17,24 +17,24 @@ import os
 import logging
 from gettext import gettext as _
 
-from lib.gibindings import GObject
-from lib.gibindings import Gdk
-from lib.gibindings import Gtk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import GObject
+from purelib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
 import cairo
 
 from .util import clamp
 from .util import add_distance_fade_stops
 from .util import draw_marker_circle
-from lib.color import RGBColor, HCYColor
+from purelib.color import RGBColor, HCYColor
 from .bases import CachedBgDrawingArea
 from .bases import IconRenderable
 from . import uimisc
-from lib.palette import Palette
-from lib.observable import event
+from purelib.palette import Palette
+from purelib.observable import event
 import gui.dialogs
 import gui.uicolor
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 
@@ -228,7 +228,7 @@ class ColorManager(GObject.GObject):
     def color_updated(self):
         """Event: announces changes to the managed color.
 
-        See lib.observable.event for details of how to subscribe.
+        See purelib.observable.event for details of how to subscribe.
         """
 
     ## History of colors used for painting
@@ -268,7 +268,7 @@ class ColorManager(GObject.GObject):
     def color_history_updated(self):
         """Event: announces changes to the color history.
 
-        See lib.observable.event for details of how to subscribe.
+        See purelib.observable.event for details of how to subscribe.
         """
 
     def get_history(self):

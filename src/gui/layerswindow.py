@@ -16,20 +16,20 @@ from gettext import gettext as _
 import os.path
 from logging import getLogger
 
-from lib.gibindings import Gtk
-from lib.gibindings import GObject
+from purelib.gibindings import Gtk
+from purelib.gibindings import GObject
 
-import lib.layer
-import lib.xml
+import purelib.layer
+import purelib.xml
 from . import widgets
 from .widgets import inline_toolbar
 from .toolstack import SizedVBoxToolWidget
 from . import layers
-from lib.modes import STACK_MODES
-from lib.modes import STANDARD_MODES
-from lib.modes import MODE_STRINGS
-from lib.modes import PASS_THROUGH_MODE
-import lib.modes
+from purelib.modes import STACK_MODES
+from purelib.modes import STANDARD_MODES
+from purelib.modes import MODE_STRINGS
+from purelib.modes import PASS_THROUGH_MODE
+import purelib.modes
 import gui.layervis
 
 logger = getLogger(__name__)
@@ -39,7 +39,7 @@ logger = getLogger(__name__)
 #: UI XML for the current layer's class (framework: ``layerswindow.xml``)
 LAYER_CLASS_UI = [
     (
-        lib.layer.SurfaceBackedLayer,
+        purelib.layer.SurfaceBackedLayer,
         """
         <popup name='LayersWindowPopup'>
             <placeholder name="BasicLayerActions">
@@ -49,7 +49,7 @@ LAYER_CLASS_UI = [
         """,
     ),
     (
-        lib.layer.PaintingLayer,
+        purelib.layer.PaintingLayer,
         """
         <popup name='LayersWindowPopup'>
             <placeholder name="BasicLayerActions">
@@ -66,7 +66,7 @@ LAYER_CLASS_UI = [
         """,
     ),
     (
-        lib.layer.ExternallyEditable,
+        purelib.layer.ExternallyEditable,
         """
         <popup name='LayersWindowPopup'>
             <placeholder name='BasicLayerActions'>
@@ -79,7 +79,7 @@ LAYER_CLASS_UI = [
         """,
     ),
     (
-        lib.layer.LayerStack,
+        purelib.layer.LayerStack,
         """
         <popup name='LayersWindowPopup'>
             <placeholder name='AdvancedLayerActions'>
@@ -251,7 +251,7 @@ class LayersTool(SizedVBoxToolWidget):
 
         # Pack
         self.pack_start(grid, False, True, 0)
-        # Updates from the real layers tree (TODO: move to src/lib/layers.py)
+        # Updates from the real layers tree (TODO: move to src/purelib/layers.py)
         self._processing_model_updates = False
         self._opacity_adj.connect("value-changed", self._opacity_adj_changed_cb)
         self._layer_mode_combo.connect("changed", self._layer_mode_combo_changed_cb)
@@ -319,8 +319,8 @@ class LayersTool(SizedVBoxToolWidget):
         label, desc = MODE_STRINGS.get(current_mode)
         template = self.LAYER_MODE_TOOLTIP_MARKUP_TEMPLATE
         tooltip = template.format(
-            name=lib.xml.escape(label),
-            description=lib.xml.escape(desc),
+            name=purelib.xml.escape(label),
+            description=purelib.xml.escape(desc),
         )
         combo.set_tooltip_markup(tooltip)
 

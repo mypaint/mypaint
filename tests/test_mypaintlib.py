@@ -15,9 +15,9 @@ import numpy as np
 
 from . import paths
 from platlib import mypaintlib
-from lib import tiledsurface
-from lib import brush
-from lib import document
+from purelib import tiledsurface
+from purelib import brush
+from purelib import document
 
 N = mypaintlib.TILE_SIZE
 

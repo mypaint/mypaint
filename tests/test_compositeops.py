@@ -9,9 +9,9 @@ import numpy as np
 
 from . import paths
 from platlib import mypaintlib
-from lib.tiledsurface import N
-from lib.modes import MODE_STRINGS
-from lib.pycompat import xrange
+from purelib.tiledsurface import N
+from purelib.modes import MODE_STRINGS
+from purelib.pycompat import xrange
 
 ALPHA_VALUES = (0.0, 0.5, 1.0)
 GREY_VALUES = (0.0, 0.25, 0.5, 0.75, 1.0)

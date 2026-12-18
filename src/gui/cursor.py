@@ -12,11 +12,11 @@ import math
 import logging
 
 import gui.drawutils
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
 
 logger = logging.getLogger(__name__)
 

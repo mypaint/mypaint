@@ -249,7 +249,7 @@ between runs when you do this.
 Please run the doctests before committing new code.
 
     sudo apt-get install python3-pytest
-    pytest --doctest-modules src/lib
+    pytest --doctest-modules src/purelib
 
 We have some heavier conformance tests for the C++ parts too. These take
 longer to run.

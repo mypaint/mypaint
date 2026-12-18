@@ -17,19 +17,19 @@ See also: gui.style
 import logging
 import math
 
-from lib.brush import Brush, BrushInfo
-import lib.tiledsurface
-from lib.pixbufsurface import render_as_pixbuf
-from lib.helpers import clamp
+from purelib.brush import Brush, BrushInfo
+import purelib.tiledsurface
+from purelib.pixbufsurface import render_as_pixbuf
+from purelib.helpers import clamp
 import gui.style
-import lib.color
-from lib.pycompat import xrange
+import purelib.color
+from purelib.pycompat import xrange
 
 import numpy
 import cairo
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import Gdk
-from lib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import Gdk
+from purelib.gibindings import Gtk
 
 logger = logging.getLogger(__name__)
 
@@ -153,8 +153,8 @@ def render_brush_preview_pixbuf(brushinfo, max_edge_tiles=4):
     assert max_edge_tiles >= 1
     brushinfo = brushinfo.clone()  # avoid capturing a ref
     brush = Brush(brushinfo)
-    surface = lib.tiledsurface.Surface()
-    n = lib.tiledsurface.N
+    surface = purelib.tiledsurface.Surface()
+    n = purelib.tiledsurface.N
     for size_in_tiles in range(1, max_edge_tiles):
         width = n * size_in_tiles
         height = n * size_in_tiles
@@ -207,7 +207,7 @@ def _brush_preview_bg_fg(surface, size_in_tiles, brushinfo):
     col2 = (0.80, 0.80, 0.80)  # Grey, but will appear blueish in contrast
     fgcol = (0.05, 0.15, 0.20)  # Hint of color shows off HSV varier brushes
     spiral = False
-    n = lib.tiledsurface.N
+    n = purelib.tiledsurface.N
     fx = [
         (
             "eraser",  # pink=rubber=eraser; red=danger
@@ -402,7 +402,7 @@ def render_round_floating_button(
     :param cairo.Context cr: Context in which to draw.
     :param float x: X coordinate of the center pixel.
     :param float y: Y coordinate of the center pixel.
-    :param lib.color.UIColor color: Color for the button base.
+    :param purelib.color.UIColor color: Color for the button base.
     :param GdkPixbuf.Pixbuf pixbuf: Icon to render.
     :param int z: Simulated height of the button above the canvas.
     :param float radius: Button radius, in pixels.
@@ -428,7 +428,7 @@ def render_round_floating_button(
 
 def _get_paint_chip_highlight(color):
     """Paint chip highlight edge color"""
-    highlight = lib.color.HCYColor(color=color)
+    highlight = purelib.color.HCYColor(color=color)
     ky = gui.style.PAINT_CHIP_HIGHLIGHT_HCY_Y_MULT
     kc = gui.style.PAINT_CHIP_HIGHLIGHT_HCY_C_MULT
     highlight.y = clamp(highlight.y * ky, 0, 1)
@@ -438,7 +438,7 @@ def _get_paint_chip_highlight(color):
 
 def _get_paint_chip_shadow(color):
     """Paint chip shadow edge color"""
-    shadow = lib.color.HCYColor(color=color)
+    shadow = purelib.color.HCYColor(color=color)
     ky = gui.style.PAINT_CHIP_SHADOW_HCY_Y_MULT
     kc = gui.style.PAINT_CHIP_SHADOW_HCY_C_MULT
     shadow.y = clamp(shadow.y * ky, 0, 1)
@@ -452,7 +452,7 @@ def render_round_floating_color_chip(cr, x, y, color, radius, z=2):
     :param cairo.Context cr: Context in which to draw.
     :param float x: X coordinate of the center pixel.
     :param float y: Y coordinate of the center pixel.
-    :param lib.color.UIColor color: Color for the chip.
+    :param purelib.color.UIColor color: Color for the chip.
     :param float radius: Circle radius, in pixels.
     :param int z: Simulated height of the object above the canvas.
 
@@ -475,7 +475,7 @@ def render_round_floating_color_chip(cr, x, y, color, radius, z=2):
     cr.set_dash([], 0)
     cr.set_line_width(0)
 
-    base_col = lib.color.RGBColor(color=color)
+    base_col = purelib.color.RGBColor(color=color)
     hi_col = _get_paint_chip_highlight(base_col)
 
     cr.arc(x, y, radius + 0, 0, 2 * math.pi)
@@ -565,7 +565,7 @@ def get_drop_shadow_offsets(line_width, z=2):
 if __name__ == "__main__":
     logging.basicConfig(level=logging.DEBUG)
     import sys
-    import lib.pixbuf
+    import purelib.pixbuf
 
     for myb_file in sys.argv[1:]:
         if not myb_file.lower().endswith(".myb"):
@@ -579,4 +579,4 @@ if __name__ == "__main__":
             myb_basename = myb_file[:-4]
             png_file = "%s_autopreview.png" % (myb_file,)
             logger.info("Saving to %r...", png_file)
-            lib.pixbuf.save(myb_pixbuf, png_file, "png")
+            purelib.pixbuf.save(myb_pixbuf, png_file, "png")

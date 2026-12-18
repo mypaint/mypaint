@@ -20,23 +20,23 @@ import logging
 from collections import OrderedDict
 import time
 
-from lib.gibindings import Gtk
-from lib.gibindings import Pango
+from purelib.gibindings import Gtk
+from purelib.gibindings import Pango
 
-from lib import helpers
-from lib import fileutils
-from lib.errors import FileHandlingError
-from lib.errors import AllocationError
+from purelib import helpers
+from purelib import fileutils
+from purelib.errors import FileHandlingError
+from purelib.errors import AllocationError
 import gui.compatibility as compat
 from gui.widgets import with_wait_cursor
-from lib.gettext import ngettext
-from lib.gettext import C_
-import lib.glib
-from lib.glib import filename_to_unicode
-import lib.xml
-import lib.feedback
-from lib.pycompat import unicode, PY3
 from platlib import mypaintlib
+from purelib.gettext import ngettext
+from purelib.gettext import C_
+import purelib.glib
+from purelib.glib import filename_to_unicode
+import purelib.xml
+import purelib.feedback
+from purelib.pycompat import unicode, PY3
 
 logger = logging.getLogger(__name__)
 
@@ -109,7 +109,7 @@ class _IOProgressUI:
     Code about to do a potentially lengthy save or load operation
     constructs one one of these temporary state manager objects, and
     uses it to call their supplied IO callable.  The _IOProgressUI
-    supplies the IO callable with a lib.feedback.Progress object which
+    supplies the IO callable with a purelib.feedback.Progress object which
     deeper levels will need to call regularly to keep the UI updated.
     Statusbar messages and error or progress dialogs may be shown via
     the main application.
@@ -299,11 +299,11 @@ class _IOProgressUI:
         If the callable returned, self.success is set to True. If it
         raised an exception, it will remain False.
 
-        See also: lib.feedback.Progress.
+        See also: purelib.feedback.Progress.
 
         """
         statusbar = self._app.statusbar
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
         progress.changed += self._progress_changed_cb
         kwargs = kwargs.copy()
         kwargs["progress"] = progress
@@ -803,8 +803,8 @@ class FileHandler(object):
         markup_tmpl = warning_msg_tmpl
         d.set_markup(
             markup_tmpl.format(
-                abbreviated_time=lib.xml.escape(helpers.fmt_time_period_abbr(t)),
-                current_file_name=lib.xml.escape(file_basename),
+                abbreviated_time=purelib.xml.escape(helpers.fmt_time_period_abbr(t)),
+                current_file_name=purelib.xml.escape(file_basename),
             )
         )
 
@@ -929,7 +929,7 @@ class FileHandler(object):
     def _call_doc_load_method(self, method, arg, is_import, compat_handler=None):
         """Internal: common GUI aspects of loading or importing files.
 
-        Calls a document model loader method (on lib.document.Document)
+        Calls a document model loader method (on purelib.document.Document)
         with the given argument. Catches common loading exceptions and
         shows appropriate error messages.
 
@@ -953,7 +953,7 @@ class FileHandler(object):
         return (result is not False) and ioui.success
 
     def open_scratchpad(self, filename):
-        no_ui_progress = lib.feedback.Progress()
+        no_ui_progress = purelib.feedback.Progress()
         no_ui_progress.changed += self.gtk_main_tick
         try:
             self.app.scratchpad_doc.model.load(
@@ -998,7 +998,7 @@ class FileHandler(object):
             self.filename = os.path.abspath(filename)
             basename, ext = os.path.splitext(self.filename)
             recent_mgr = Gtk.RecentManager.get_default()
-            uri = lib.glib.filename_to_uri(self.filename)
+            uri = purelib.glib.filename_to_uri(self.filename)
             recent_data = Gtk.RecentData()
             recent_data.app_name = "mypaint"
             app_exec = sys.argv_unicode[0]
@@ -1047,7 +1047,7 @@ class FileHandler(object):
         This method handles logging, statusbar messages,
         and alerting the user to when the save failed.
 
-        See also: lib.document.Document.save(), _IOProgressUI.
+        See also: purelib.document.Document.save(), _IOProgressUI.
         """
         thumbnail_pixbuf = None
         prefs = self.app.preferences
@@ -1122,7 +1122,7 @@ class FileHandler(object):
             self._update_recent_items()
             for item in reversed(self._recent_items):
                 uri = item.get_uri()
-                fn, _h = lib.glib.filename_from_uri(uri)
+                fn, _h = purelib.glib.filename_from_uri(uri)
                 dn = os.path.dirname(fn)
                 if os.path.isdir(dn):
                     dialog.set_current_folder(dn)
@@ -1166,7 +1166,7 @@ class FileHandler(object):
             self._update_recent_items()
             for item in reversed(self._recent_items):
                 uri = item.get_uri()
-                fn, _h = lib.glib.filename_from_uri(uri)
+                fn, _h = purelib.glib.filename_from_uri(uri)
                 dn = os.path.dirname(fn)
                 if os.path.isdir(dn):
                     dialog.set_current_folder(dn)
@@ -1208,7 +1208,7 @@ class FileHandler(object):
         self._update_recent_items()
         for item in reversed(self._recent_items):
             uri = item.get_uri()
-            fn, _h = lib.glib.filename_from_uri(uri)
+            fn, _h = purelib.glib.filename_from_uri(uri)
             dn = os.path.dirname(fn)
             if os.path.isdir(dn):
                 dialog.set_current_folder(dn)
@@ -1241,7 +1241,7 @@ class FileHandler(object):
             self._update_recent_items()
             for item in reversed(self._recent_items):
                 uri = item.get_uri()
-                fn, _h = lib.glib.filename_from_uri(uri)
+                fn, _h = purelib.glib.filename_from_uri(uri)
                 dn = os.path.dirname(fn)
                 if os.path.isdir(dn):
                     break
@@ -1496,7 +1496,7 @@ class FileHandler(object):
     def open_recent_cb(self, action):
         """Callback for RecentAction"""
         uri = action.get_current_uri()
-        fn, _h = lib.glib.filename_from_uri(uri)
+        fn, _h = purelib.glib.filename_from_uri(uri)
         ok_to_open = self.app.filehandler.confirm_destructive_action(
             title=C_("File→Open Recent→* confirm dialog: title", "Open File?"),
             confirm=C_("File→Open Recent→* confirm dialog: continue button", "_Open"),
@@ -1522,7 +1522,7 @@ class FileHandler(object):
         if not ok_to_open:
             return
         uri = self._recent_items.pop().get_uri()
-        fn, _h = lib.glib.filename_from_uri(uri)
+        fn, _h = purelib.glib.filename_from_uri(uri)
         self.open_file(fn)
 
     def open_scrap_cb(self, action):
@@ -1626,7 +1626,7 @@ class FileHandler(object):
             return False
         if not file_uri.startswith("file://"):
             return False
-        file_path, _host = lib.glib.filename_from_uri(file_uri)
+        file_path, _host = purelib.glib.filename_from_uri(file_uri)
         if not os.path.exists(file_path):
             return False
         if not self._file_extension_regex.search(file_path):

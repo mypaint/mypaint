@@ -10,24 +10,24 @@
 
 ## Imports
 
-import lib.layer
-from lib.xml import escape
-from lib.observable import event
-from lib import helpers
+import purelib.layer
+from purelib.xml import escape
+from purelib.observable import event
+from purelib import helpers
 
-from lib.document import Document
-from lib.gettext import gettext as _
-from lib.gettext import C_
+from purelib.document import Document
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
 from gui.layerprops import make_preview
 import gui.drawutils
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GObject
-from lib.gibindings import GLib
-from lib.gibindings import Pango
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GObject
+from purelib.gibindings import GLib
+from purelib.gibindings import Pango
+from purelib.gibindings import GdkPixbuf
 
 import sys
 import logging
@@ -293,12 +293,12 @@ class RootStackTreeModelWrapper(GObject.GObject, Gtk.TreeModel):
     def do_iter_has_child(self, it):
         """True if an iterator has children"""
         layer = self.get_layer(it=it)
-        return isinstance(layer, lib.layer.LayerStack) and len(layer) > 0
+        return isinstance(layer, purelib.layer.LayerStack) and len(layer) > 0
 
     def do_iter_n_children(self, it):
         """Count of the children of a given iterator"""
         layer = self.get_layer(it=it)
-        if not isinstance(layer, lib.layer.LayerStack):
+        if not isinstance(layer, purelib.layer.LayerStack):
             return 0
         else:
             return len(layer)
@@ -622,11 +622,11 @@ class RootStackTreeView(Gtk.TreeView):
                 dest_treepath = None
                 drop_pos = Gtk.TreeViewDropPosition.BEFORE
             # Can't move a layer to its own position, or into itself,
-            elif lib.layer.path_startswith(dest_path, src_path):
+            elif purelib.layer.path_startswith(dest_path, src_path):
                 dest_treepath = None
                 drop_pos = Gtk.TreeViewDropPosition.BEFORE
             # or into any other layer that isn't a group.
-            elif not isinstance(dest_layer, lib.layer.LayerStack):
+            elif not isinstance(dest_layer, purelib.layer.LayerStack):
                 if drop_pos == Gtk.TreeViewDropPosition.INTO_OR_AFTER:
                     drop_pos = Gtk.TreeViewDropPosition.AFTER
                 elif drop_pos == Gtk.TreeViewDropPosition.INTO_OR_BEFORE:
@@ -659,7 +659,7 @@ class RootStackTreeView(Gtk.TreeView):
         self._stop_hover_expand_timer()
         root = self._docmodel.layer_stack
         layer = root.deepget(path)
-        if not isinstance(layer, lib.layer.LayerStack):
+        if not isinstance(layer, purelib.layer.LayerStack):
             return
         if self.row_expanded(Gtk.TreePath(path)):
             return
@@ -708,7 +708,7 @@ class RootStackTreeView(Gtk.TreeView):
         assert len(dest_path) > 0
         dest_layer = root.deepget(dest_path)
         gtvdp = Gtk.TreeViewDropPosition
-        if isinstance(dest_layer, lib.layer.LayerStack):
+        if isinstance(dest_layer, purelib.layer.LayerStack):
             # Interpret Gtk's "into or before" as "into AND at the
             # start". Similar for "into or after".
             if drop_pos == gtvdp.INTO_OR_BEFORE:
@@ -720,7 +720,7 @@ class RootStackTreeView(Gtk.TreeView):
             return dest_path
         elif drop_pos == gtvdp.AFTER:
             is_expanded_group = isinstance(
-                dest_layer, lib.layer.LayerStack
+                dest_layer, purelib.layer.LayerStack
             ) and self.row_expanded(dest_treepath)
             if is_expanded_group:
                 # This highlights like an insert before its first item
@@ -741,7 +741,7 @@ class RootStackTreeView(Gtk.TreeView):
                 dest_treepath,
                 drop_pos,
             )
-            if not lib.layer.path_startswith(dest_insert_path, src_path):
+            if not purelib.layer.path_startswith(dest_insert_path, src_path):
                 logger.debug(
                     "drag-drop: move %r to insert at %r",
                     src_path,
@@ -934,7 +934,7 @@ class RootStackTreeView(Gtk.TreeView):
         description = None
 
         if layer is None:
-            name_markup = escape(lib.layer.PlaceholderLayer.DEFAULT_NAME)
+            name_markup = escape(purelib.layer.PlaceholderLayer.DEFAULT_NAME)
             description = C_(
                 'Layers: description: no layer ("never happens" condition!)',
                 "?layer",
@@ -946,13 +946,13 @@ class RootStackTreeView(Gtk.TreeView):
 
         if layer is not None:
             desc_parts = []
-            if isinstance(layer, lib.layer.LayerStack):
+            if isinstance(layer, purelib.layer.LayerStack):
                 name_markup = "<i>{}</i>".format(name_markup)
 
             # Mode (if it's interesting)
-            if layer.mode in lib.modes.MODE_STRINGS:
-                if layer.mode != lib.modes.default_mode():
-                    s, d = lib.modes.MODE_STRINGS[layer.mode]
+            if layer.mode in purelib.modes.MODE_STRINGS:
+                if layer.mode != purelib.modes.default_mode():
+                    s, d = purelib.modes.MODE_STRINGS[layer.mode]
                     desc_parts.append(s)
             else:
                 desc_parts.append(
@@ -1133,7 +1133,7 @@ def new_blend_mode_combo(modes, mode_strings):
 
 def _test():
     """Test the custom model in an ad-hoc GUI window"""
-    from lib.layer import PaintingLayer, LayerStack
+    from purelib.layer import PaintingLayer, LayerStack
 
     doc_model = Document()
     root = doc_model.layer_stack
