@@ -164,7 +164,7 @@ class AccelMapEditor(Gtk.Grid):
         for group in self.ui_manager.get_action_groups():
             group_name = group.get_name()
             for action in group.list_actions():
-                action_name = _udecode(action.get_name())
+                action_name = action.get_name()
                 path = "<Actions>/%s/%s" % (group_name, action_name)
                 if isinstance(action, Gtk.RecentAction):
                     logger.debug("Skipping %r: GtkRecentAction", path)
@@ -173,7 +173,7 @@ class AccelMapEditor(Gtk.Grid):
                     logger.debug("Skipping %r: MyPaintFactoryAction", path)
                     continue
 
-                action_label = _udecode(action.get_label())
+                action_label = action.get_label()
                 if not action_label:
                     # TODO: Find better place for the label/tooltip copying,
                     # or a better way to do this in general.
@@ -189,7 +189,7 @@ class AccelMapEditor(Gtk.Grid):
                         action.set_label(src_action.get_label())
                     continue
 
-                action_desc = _udecode(action.get_tooltip())
+                action_desc = action.get_tooltip()
                 if action_name.endswith("Mode"):
                     if isinstance(action, Gtk.RadioAction):
                         logger.debug(
@@ -217,7 +217,6 @@ class AccelMapEditor(Gtk.Grid):
                             path,
                         )
                     continue
-                action_desc = _udecode(action_desc)
 
                 self._action_labels[path] = action_label
                 accel_label = accel_labels.get(path, "")
@@ -514,13 +513,11 @@ class AccelMapEditor(Gtk.Grid):
         for path, kv, m, changed in self._get_accel_map_entries():
             if (kv, m) == (keyval, mods):
                 clash_accel_path = path
-                clash_action_label = _udecode(
-                    self._action_labels.get(
-                        clash_accel_path,
-                        # TRANSLATORS: Part of the keybinding dialog, refers
-                        # TRANSLATORS: to an action bound to a key combination.
-                        _("Unknown Action"),
-                    )
+                clash_action_label = self._action_labels.get(
+                    clash_accel_path,
+                    # TRANSLATORS: Part of the keybinding dialog, refers
+                    # TRANSLATORS: to an action bound to a key combination.
+                    _("Unknown Action"),
                 )
                 break
         if clash_accel_path == dialog.accel_path:  # no change
@@ -594,20 +591,6 @@ class AccelMapEditor(Gtk.Grid):
             logger.error("Failed to update %r", path)
         entry_exists, junk = Gtk.AccelMap.lookup_entry(path)
         assert entry_exists
-
-
-def _udecode(s, enc="utf-8"):
-    """The APIs sometimes return Unicode strings as bytes objects.
-
-    This is more often a Python2 thing, and is sometimes OK back then,
-    but for porting to Py3 we need to be more explicit about everything.
-
-    """
-    if s is None:
-        return None
-    if not isinstance(s, str):
-        s = s.decode(enc)
-    return s
 
 
 ## Testing
