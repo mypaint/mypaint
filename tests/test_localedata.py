@@ -19,7 +19,7 @@ class LocaleTest(unittest.TestCase):
             msg="locale code dict var has been renamed, update test messages!",
         )
         fullname = modname + "." + code_list_varname
-        locdir = "po/"
+        locdir = "data/po/"
         codes = [c[len(locdir) : -len(".po")] for c in glob(locdir + "*.po")]
         self.assertTrue(
             all([c in lc.LOCALE_DICT for c in codes]),

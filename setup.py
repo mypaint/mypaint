@@ -80,7 +80,7 @@ class BuildTranslations(Command):
 
     @staticmethod
     def all_locales():
-        return [f[:-3] for f in os.listdir("./po/") if f.endswith(".po")]
+        return [f[:-3] for f in os.listdir("./data/po/") if f.endswith(".po")]
 
     @staticmethod
     def get_translation_paths(command, lang_codes=None):
@@ -98,7 +98,7 @@ class BuildTranslations(Command):
         msg_path_pairs = []
         data_path_pairs = []
         for lang in lang_codes:
-            po_path = os.path.join("po", lang + ".po")
+            po_path = os.path.join("data/po", lang + ".po")
             mo_dir = os.path.join("locale", lang, "LC_MESSAGES")
             targ = os.path.join(tmpdir, mo_dir, "mypaint.mo")
             msg_path_pairs.append((po_path, targ))
@@ -1029,19 +1029,19 @@ def get_data_files():
     # default value for install-data.
     data_files = [
         # TARGDIR, SRCFILES
-        ("metainfo", ["desktop/mypaint.appdata.xml"]),
-        ("applications", ["desktop/mypaint.desktop"]),
-        ("thumbnailers", ["desktop/mypaint-ora.thumbnailer"]),
+        ("metainfo", ["data/desktop/mypaint.appdata.xml"]),
+        ("applications", ["data/desktop/mypaint.desktop"]),
+        ("thumbnailers", ["data/desktop/mypaint-ora.thumbnailer"]),
     ]
 
     # Paths which can only derived from globbing the source tree.
     data_file_patterns = [
         # SRCDIR, SRCPATT, TARGDIR
-        ("desktop/icons", "hicolor/*/*/*", "icons"),
-        ("backgrounds", "*.*", "mypaint/backgrounds"),
-        ("backgrounds", "*/*.*", "mypaint/backgrounds"),
-        ("palettes", "*.gpl", "mypaint/palettes"),
-        ("pixmaps", "*.png", "mypaint/pixmaps"),
+        ("data/desktop/icons", "hicolor/*/*/*", "icons"),
+        ("data/backgrounds", "*.*", "mypaint/backgrounds"),
+        ("data/backgrounds", "*/*.*", "mypaint/backgrounds"),
+        ("data/palettes", "*.gpl", "mypaint/palettes"),
+        ("data/pixmaps", "*.png", "mypaint/pixmaps"),
     ]
     for src_prefix, src_pattern, targ_prefix in data_file_patterns:
         for src_file in glob.glob(os.path.join(src_prefix, src_pattern)):

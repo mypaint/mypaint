@@ -20,16 +20,16 @@ Copyright: Copyright 2003 Gustavo J A M Carneiro <gjc@inescporto.pt>
   Copyright 2009-2016 Martin Renold and the MyPaint Development Team
 License: whatever-you-want
 
-Files: pixmaps/cursor*arrow*.png pixmaps/cursor*crosshair*.png
-  pixmaps/cursor*forbidden*.png pixmaps/cursor*hand*.png
-  pixmaps/cursor*move*.png pixmaps/cursor*pencil*.png
+Files: data/pixmaps/cursor*arrow*.png data/pixmaps/cursor*crosshair*.png
+  data/pixmaps/cursor*forbidden*.png data/pixmaps/cursor*hand*.png
+  data/pixmaps/cursor*move*.png data/pixmaps/cursor*pencil*.png
 Copyright: Copyright 2006 Jakub Steiner <jimmac@novell.com>
   Copyright 2006 Novell, Inc.
 Comment: Taken from the DMZ Cursors 0.2 distribution. License described as
   the "MIT License".
 License: Expat
 
-Files: desktop/icons/* svg/*
+Files: data/desktop/icons/* data/svg/*
 Copyright: Released into the Public Domain
   Author: Andrew Chadwick <a.t.chadwick@gmail.com>
   Author: David Revoy <info@davidrevoy.com>
@@ -65,59 +65,59 @@ Files: brushes/kaerhon_v1/*
 Copyright: Author: Guillaume Loussarévian
 License: CC0-1.0
 
-Files: palettes/MyPaint_Default.gpl palettes/Greys16.gpl palettes/Classic_4.gpl
+Files: data/palettes/MyPaint_Default.gpl data/palettes/Greys16.gpl data/palettes/Classic_4.gpl
 Copyright: Author: David Revoy <info@davidrevoy.com>
   Author: Andrew Chadwick <a.t.chadwick@gmail.com>
 License: CC0-1.0
 
-Files: palettes/All_color_choice.gpl
+Files: data/palettes/All_color_choice.gpl
 Copyright: Copyright 2009 David Revoy <info@davidrevoy.com>
 Comment: taken from http://www.davidrevoy.com/article27/
 License: CC0-1.0
 
-Files: palettes/Watercolor.gpl
+Files: data/palettes/Watercolor.gpl
 Copyright: Tuomas Kuosmanen (@tigert)
 License: public-domain
   Copyright released by holder
   https://twitter.com/tigert/status/268938113575960576
 
-Files: palettes/Zenburn.gpl
+Files: data/palettes/Zenburn.gpl
 Copyright: Author: user xsoul on colrd.com
 License: CC0-1.0
 Comment: taken from http://colrd.com/palette/23399/
 
-Files: palettes/Warm_Colors.gpl palettes/Visibone_2.gpl palettes/Visibone.gpl
-  palettes/Reds_And_Purples.gpl palettes/Pastels.gpl palettes/Muted.gpl
-  palettes/GIMP_Default.gpl palettes/Cool_Colors.gpl
-  palettes/Browns_And_Yellows.gpl
+Files: data/palettes/Warm_Colors.gpl data/palettes/Visibone_2.gpl data/palettes/Visibone.gpl
+  data/palettes/Reds_And_Purples.gpl data/palettes/Pastels.gpl data/palettes/Muted.gpl
+  data/palettes/GIMP_Default.gpl data/palettes/Cool_Colors.gpl
+  data/palettes/Browns_And_Yellows.gpl
 Comment: taken from the GIMP distribution
 Copyright: Copyright 1995 Spencer Kimball and Peter Mattis
   With contributions by Carey Bunks <cbunks@bbn.com>
   With contributions by Tigert <tigert@gimp.org>
 License: GPL-2+
 
-Files: palettes/Ubuntu.gpl palettes/Gnome_Palette.gpl
+Files: data/palettes/Ubuntu.gpl data/palettes/Gnome_Palette.gpl
 Comment: taken from the Inkscape distribution
 Copyright: Copyright 2009 the Inkscape Developers
 License: GPL-2
 
-Files: palettes/Tango_Palette.gpl
+Files: data/palettes/Tango_Palette.gpl
 Copyright: Author: The Tango Desktop Project
 License: public-domain
   The Tango palette is released into the public domain
   http://tango.freedesktop.org/Tango_Desktop_Project
 
-Files: palettes/Creative_Commons.gpl
+Files: data/palettes/Creative_Commons.gpl
 Copyright: Creative Commons Corporation <http://creativecommons.org/>
   Designer: Alex Roberts <http://redprocess.com/>
 Comment: taken from http://wiki.creativecommons.org/Colors
 License: CC-BY-3.0
 
-Files: backgrounds/mrmamurk/*
+Files: data/backgrounds/mrmamurk/*
 Copyright: Copyright 2011 MrMamurk <storm.86@list.ru>
 License: CC0-1.0
 
-Files: backgrounds/ramon/*
+Files: data/backgrounds/ramon/*
 Copyright: Copyright 2010 Ramón Miranda <mirandagraphic@gmail.com>
 License: CC0-1.0
 

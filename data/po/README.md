@@ -141,12 +141,12 @@ arguments being impossible to change.
 After adding or changing any string in the source text which
 makes use of the gettext macros, you will need to manually run
 
-    cd po/
+    cd data/po/
     ./update_potfiles.sh
 
     ./update_languages.sh
 
-and then commit the modified `po/mypaint.pot` & `po/*.po` too,
+and then commit the modified `data/po/mypaint.pot` & `data/po/*.po` too,
 along with your changes.
 
 The `.pot` file alone can be updated by running
