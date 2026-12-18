@@ -20,7 +20,7 @@ import logging
 from gettext import gettext as _
 import numpy as np
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import pixbufsurface
 from lib.eotf import eotf
 import lib.surface

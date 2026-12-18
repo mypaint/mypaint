@@ -17,7 +17,7 @@ from warnings import warn
 
 import numpy as np
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import idletask
 import lib.tiledsurface as tiledsurface
 from lib.surface import TileAccessible  # noqa

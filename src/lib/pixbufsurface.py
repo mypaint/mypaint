@@ -17,7 +17,7 @@ from lib.gibindings import GdkPixbuf
 from lib.gibindings import Gdk
 import cairo
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import helpers
 from lib.eotf import eotf
 import lib.surface

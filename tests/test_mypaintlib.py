@@ -14,7 +14,7 @@ import shutil
 import numpy as np
 
 from . import paths
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib import tiledsurface
 from lib import brush
 from lib import document

@@ -24,9 +24,9 @@ import gui.tileddrawwidget
 from gui.sliderwidget import InputSlider
 
 import lib.alg
-import lib.mypaintlib
+import platlib.mypaintlib
 import lib.tiledsurface
-from lib.mypaintlib import (
+from platlib.mypaintlib import (
     SymmetryHorizontal,
     SymmetryVertical,
     SymmetryVertHorz,

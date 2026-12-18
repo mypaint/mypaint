@@ -19,9 +19,9 @@ import lib.eotf
 from lib.layer.data import BackgroundLayer
 from lib.meta import Compatibility, PREREL, MYPAINT_VERSION
 from lib.modes import MODE_STRINGS, set_default_mode
-from lib.mypaintlib import CombineNormal, CombineSpectralWGM
-from lib.mypaintlib import combine_mode_get_info
 from lib.gettext import C_
+from platlib.mypaintlib import CombineNormal, CombineSpectralWGM
+from platlib.mypaintlib import combine_mode_get_info
 
 logger = getLogger(__name__)
 

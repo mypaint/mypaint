@@ -16,7 +16,7 @@ from lib.gibindings import Gdk
 import lib.color
 import gui.colors
 import gui.colors.adjbases
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib.helpers import gdkpixbuf2numpy
 
 ## Class definitions

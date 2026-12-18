@@ -29,9 +29,9 @@ from gui.sliderwidget import InputSlider
 import lib.eotf
 import lib.floodfill
 import lib.helpers
-import lib.mypaintlib
 import lib.layer
 import lib.modes
+import platlib.mypaintlib
 
 # Class defs
 
@@ -184,17 +184,17 @@ class FloodFillMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
         # alpha locking - may require two compositing steps per tile
         if blend_mode == BlendModes.LOCK_ALPHA:
             # with CombineNormal, compositing can be done in a single step
-            if comp_mode == lib.mypaintlib.CombineNormal:
-                comp_mode = lib.mypaintlib.CombineSourceAtop
+            if comp_mode == platlib.mypaintlib.CombineNormal:
+                comp_mode = platlib.mypaintlib.CombineSourceAtop
             lock_alpha = True
 
         # erasing - overrides other compositing modes when enabled
         elif blend_mode == BlendModes.ERASE:
-            comp_mode = lib.mypaintlib.CombineDestinationOut
+            comp_mode = platlib.mypaintlib.CombineDestinationOut
 
         # colorize - non-spectral (for now) color blend + alpha locking
         elif blend_mode == BlendModes.COLORIZE:
-            comp_mode = lib.mypaintlib.CombineColor
+            comp_mode = platlib.mypaintlib.CombineColor
             lock_alpha = True
 
         return lock_alpha, comp_mode
@@ -704,8 +704,8 @@ class FloodFillOptionsWidget(Gtk.Grid):
         self._bm_warning_label = (label, 0, row, 1, 1)
 
         modes = list(lib.modes.STANDARD_MODES)
-        modes.remove(lib.mypaintlib.CombineSpectralWGM)
-        modes.insert(0, lib.mypaintlib.CombineSpectralWGM)
+        modes.remove(platlib.mypaintlib.CombineSpectralWGM)
+        modes.insert(0, platlib.mypaintlib.CombineSpectralWGM)
         combo = gui.layers.new_blend_mode_combo(modes, lib.modes.MODE_STRINGS)
         combo.set_tooltip_text(
             C_(

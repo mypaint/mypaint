@@ -11,7 +11,7 @@ from collections import namedtuple
 import unittest
 
 from . import paths
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib.document import Document
 from lib.pycompat import xrange, PY3
 

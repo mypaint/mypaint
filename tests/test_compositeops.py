@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 
 from . import paths
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib.tiledsurface import N
 from lib.modes import MODE_STRINGS
 from lib.pycompat import xrange

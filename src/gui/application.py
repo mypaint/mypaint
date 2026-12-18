@@ -48,7 +48,7 @@ import lib.document
 import lib.strokemap
 from lib import brush
 from lib import helpers
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib import brushsettings
 from lib import validation
 import gui.compatibility as compat

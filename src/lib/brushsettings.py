@@ -11,7 +11,7 @@
 
 # Imports:
 
-import lib.mypaintlib as _mypaintlib
+import platlib.mypaintlib as _mypaintlib
 
 # Public variables:
 

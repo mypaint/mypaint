@@ -33,7 +33,7 @@ import lib.helpers as helpers
 import lib.fileutils
 import lib.pixbuf
 import lib.modes
-import lib.mypaintlib
+import platlib.mypaintlib
 from . import core
 import lib.layer.error
 import lib.autosave
@@ -1055,7 +1055,7 @@ class BackgroundLayer(SurfaceBackedLayer):
         )
         self.locked = False
         self.visible = True
-        self.mode = lib.mypaintlib.CombineNormal
+        self.mode = platlib.mypaintlib.CombineNormal
         self.opacity = 1.0
 
     def set_surface(self, surface):

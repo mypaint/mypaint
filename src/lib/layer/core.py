@@ -19,7 +19,7 @@ from warnings import warn
 import abc
 
 from lib.gettext import C_
-import lib.mypaintlib
+import platlib.mypaintlib
 import lib.strokemap
 import lib.helpers as helpers
 import lib.fileutils
@@ -838,7 +838,7 @@ class LayerBase(Renderable):
             attrs["visibility"] = "hidden"
         # NOTE: This *will* be wrong for the PASS_THROUGH_MODE case.
         # NOTE: LayerStack will need to override this attr.
-        mode_info = lib.mypaintlib.combine_mode_get_info(self.mode)
+        mode_info = platlib.mypaintlib.combine_mode_get_info(self.mode)
         if mode_info is not None:
             compop = mode_info.get("name")
             if compop is not None:

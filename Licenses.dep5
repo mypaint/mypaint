@@ -8,7 +8,7 @@ Files: *
 Copyright: Copyright 2005-2016 Martin Renold and the MyPaint Development Team
 License: GPL-2+
 
-Files: src/lib/gdkpixbuf2numpy.*
+Files: src/platlib/gdkpixbuf2numpy.*
 Copyright: Copyright 1998-2003 James Henstridge
   Copyright 2008-2016 Martin Renold and the MyPaint Development Team
 License: GPL-2+

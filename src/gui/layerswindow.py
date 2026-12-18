@@ -187,8 +187,8 @@ class LayersTool(SizedVBoxToolWidget):
         row += 1
         # ComboBox w/ list model (mode_num, label, sensitive, scale)
         modes = list(STACK_MODES + STANDARD_MODES)
-        modes.remove(lib.mypaintlib.CombineSpectralWGM)
-        modes.insert(0, lib.mypaintlib.CombineSpectralWGM)
+        modes.remove(platlib.mypaintlib.CombineSpectralWGM)
+        modes.insert(0, platlib.mypaintlib.CombineSpectralWGM)
         combo = layers.new_blend_mode_combo(modes, MODE_STRINGS)
         self._layer_mode_combo = combo
         grid.attach(combo, 0, row, 5, 1)

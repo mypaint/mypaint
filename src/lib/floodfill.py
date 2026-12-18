@@ -16,7 +16,7 @@ import threading
 from lib.gibindings import GLib
 
 import lib.helpers
-import lib.mypaintlib as myplib
+import platlib.mypaintlib as myplib
 import lib.surface
 import lib.tiledsurface
 from lib.gettext import C_

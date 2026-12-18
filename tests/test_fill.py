@@ -12,7 +12,7 @@ import copy
 from itertools import repeat, chain, product
 
 from . import paths
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib import document
 from lib import floodfill
 from lib import fill_common

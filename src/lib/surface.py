@@ -16,7 +16,7 @@ import logging
 
 import numpy as np
 
-from . import mypaintlib
+from platlib import mypaintlib
 import lib.helpers
 from lib.errors import FileHandlingError
 from lib.gettext import C_

@@ -173,7 +173,7 @@ def init_user_dir_caches():
 
     The first time this module is imported is from a particular point in
     the launch script, after all the i18n setup is done and before
-    lib.mypaintlib is imported. If they're not cached up-front in this
+    platlib.mypaintlib is imported. If they're not cached up-front in this
     manner, get_user_config_dir() & friends may return literal "?"s in
     place of non-ASCII characters (Windows systems with non-ASCII user
     profile dirs are known to trigger this).

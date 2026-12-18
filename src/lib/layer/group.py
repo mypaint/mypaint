@@ -15,7 +15,7 @@ import logging
 from copy import copy
 
 from lib.gettext import C_
-import lib.mypaintlib
+import platlib.mypaintlib
 import lib.pixbufsurface
 import lib.helpers as helpers
 import lib.fileutils
@@ -118,7 +118,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
         isolated_flag = unicode(elem.attrib.get("isolation", "auto"))
         # TODO: Check if this applies to CombineSpectralWGM as well
         is_pass_through = (
-            self.mode == lib.mypaintlib.CombineNormal
+            self.mode == platlib.mypaintlib.CombineNormal
             and self.opacity == 1.0
             and (isolated_flag.lower() == "auto")
         )
@@ -163,7 +163,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
         isolated_flag = unicode(elem.attrib.get("isolation", "auto"))
         # TODO: Check if this applies to CombineSpectralWGM as well
         is_pass_through = (
-            self.mode == lib.mypaintlib.CombineNormal
+            self.mode == platlib.mypaintlib.CombineNormal
             and self.opacity == 1.0
             and (isolated_flag.lower() == "auto")
         )

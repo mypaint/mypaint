@@ -10,7 +10,8 @@ import numpy as np
 os.chdir(os.path.dirname(__file__))
 sys.path.insert(0, "..")
 
-from lib import mypaintlib, tiledsurface, brush, document, command, helpers
+from lib import tiledsurface, brush, document, command, helpers
+from platlib import mypaintlib
 import guicontrol
 
 # loadtxt is known to leak memory, thus we run it only once

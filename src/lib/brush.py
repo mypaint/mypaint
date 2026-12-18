@@ -12,7 +12,7 @@ import copy
 import math
 import json
 
-from lib import mypaintlib
+from platlib import mypaintlib
 from lib import helpers
 from lib import brushsettings
 from lib.eotf import eotf

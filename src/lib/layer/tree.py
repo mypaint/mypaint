@@ -26,7 +26,7 @@ import numpy as np
 
 from lib.eotf import eotf
 from lib.gettext import C_
-import lib.mypaintlib
+import platlib.mypaintlib
 import lib.tiledsurface as tiledsurface
 from lib.tiledsurface import TileAccessible
 from lib.tiledsurface import TileBlittable
@@ -104,7 +104,7 @@ class RootLayerStack(group.LayerStack):
         "layer default names",
         "Root",
     )
-    INITIAL_MODE = lib.mypaintlib.CombineNormal
+    INITIAL_MODE = platlib.mypaintlib.CombineNormal
     PERMITTED_MODES = {INITIAL_MODE}
 
     ## Initialization
@@ -130,7 +130,7 @@ class RootLayerStack(group.LayerStack):
         # or the document bounds.
         self._symmetry_unset = True
         self._symmetry_active = False
-        self._symmetry_type = lib.mypaintlib.SymmetryVertical
+        self._symmetry_type = platlib.mypaintlib.SymmetryVertical
         self._symmetry_center = (0, 0)
         self._symmetry_angle = 0
         self._symmetry_lines = 2
@@ -176,12 +176,12 @@ class RootLayerStack(group.LayerStack):
             self._render_cache_clear()
             return
 
-        n = lib.mypaintlib.TILE_SIZE
+        n = platlib.mypaintlib.TILE_SIZE
         tx_min = x // n
         tx_max = (x + w) // n
         ty_min = y // n
         ty_max = (y + h) // n
-        mipmap_level_max = lib.mypaintlib.MAX_MIPMAP_LEVEL
+        mipmap_level_max = platlib.mypaintlib.MAX_MIPMAP_LEVEL
 
         for tx in range(tx_min, tx_max + 1):
             for ty in range(ty_min, ty_max + 1):
@@ -500,7 +500,7 @@ class RootLayerStack(group.LayerStack):
                     dst_over_opaque_base = None
                     if dst_has_alpha and opaque_base_tile is not None:
                         dst_over_opaque_base = dst
-                        lib.mypaintlib.tile_copy_rgba16_into_rgba16(
+                        platlib.mypaintlib.tile_copy_rgba16_into_rgba16(
                             opaque_base_tile,
                             dst_over_opaque_base,
                         )
@@ -518,8 +518,8 @@ class RootLayerStack(group.LayerStack):
 
                     if dst_over_opaque_base is not None:
                         dst_has_alpha = False
-                        lib.mypaintlib.tile_combine(
-                            lib.mypaintlib.CombineNormal,
+                        platlib.mypaintlib.tile_combine(
+                            platlib.mypaintlib.CombineNormal,
                             dst,
                             dst_over_opaque_base,
                             False,
@@ -536,9 +536,9 @@ class RootLayerStack(group.LayerStack):
                     # Rendering just happened.
                     # Convert to 8bpc, and maybe store.
                     if dst_has_alpha:
-                        conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                        conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
                     else:
-                        conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                        conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
                     conv(dst, dst_8bpc_orig, eotf())
 
                     if use_cache:
@@ -711,9 +711,9 @@ class RootLayerStack(group.LayerStack):
 
         if dst_is_8bpc:
             if dst_has_alpha:
-                conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
             else:
-                conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
             conv(dst, dst_8bpc_orig, eotf())
             dst = dst_8bpc_orig
 
@@ -771,7 +771,7 @@ class RootLayerStack(group.LayerStack):
             elif opcode == rendering.Opcode.POP:
                 src = dst
                 dst, dst_has_alpha = stack.pop(-1)
-                lib.mypaintlib.tile_combine(
+                platlib.mypaintlib.tile_combine(
                     mode,
                     src,
                     dst,
@@ -1556,7 +1556,7 @@ class RootLayerStack(group.LayerStack):
         all children of isolated layers are excluded, but not the
         isolated layers themselves.
 
-            >>> root.deepget([1]).mode = lib.mypaintlib.CombineMultiply
+            >>> root.deepget([1]).mode = platlib.mypaintlib.CombineMultiply
             >>> walk = list(root.walk(bghit=True))
             >>> root.deepget([1]) in {l for p, l in walk}
             True
@@ -1924,14 +1924,14 @@ class RootLayerStack(group.LayerStack):
             return data.PaintingLayer(name=srclayer.name)
 
         if isinstance(srclayer, data.PaintingLayer):
-            if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+            if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
                 return deepcopy(srclayer)
 
         # Backdrops need removing if they combine with this layer's data.
         # Surface-backed layers' tiles can just be used as-is if they're
         # already fairly normal.
         needs_backdrop_removal = True
-        if srclayer.mode == lib.mypaintlib.CombineNormal and srclayer.opacity == 1.0:
+        if srclayer.mode == platlib.mypaintlib.CombineNormal and srclayer.opacity == 1.0:
 
             # Optimizations for the tiled-surface types
             if isinstance(srclayer, data.PaintingLayer):
@@ -1948,10 +1948,10 @@ class RootLayerStack(group.LayerStack):
         # Begin building output, collecting tile indices and strokemaps.
         dstlayer = data.PaintingLayer()
         dstlayer.name = srclayer.name
-        if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+        if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
             dstlayer.mode = srclayer.mode
         else:
-            dstlayer.mode = lib.mypaintlib.CombineNormal
+            dstlayer.mode = platlib.mypaintlib.CombineNormal
         tiles = set()
         for p, layer in self.walk():
             if not path_startswith(p, path):
@@ -1990,11 +1990,11 @@ class RootLayerStack(group.LayerStack):
             bd = np.zeros(tiledims, dtype="uint16")
             with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                 self._process_ops_list(bd_ops, bd, True, tx, ty, 0)
-                lib.mypaintlib.tile_copy_rgba16_into_rgba16(bd, dst)
+                platlib.mypaintlib.tile_copy_rgba16_into_rgba16(bd, dst)
                 self._process_ops_list(src_ops, dst, True, tx, ty, 0)
                 if bd_ops:
                     dst[:, :, 3] = 0  # minimize alpha (discard original)
-                    lib.mypaintlib.tile_flat2rgba(dst, bd)
+                    platlib.mypaintlib.tile_flat2rgba(dst, bd)
 
         return dstlayer
 
@@ -2078,10 +2078,10 @@ class RootLayerStack(group.LayerStack):
         # Build output strokemap, determine set of data tiles to merge
         dstlayer = data.PaintingLayer()
         srclayer = self.deepget(path)
-        if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+        if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
             dstlayer.mode = srclayer.mode
         else:
-            dstlayer.mode = lib.mypaintlib.CombineNormal
+            dstlayer.mode = platlib.mypaintlib.CombineNormal
         tiles = set()
         for layer in merge_layers:
             tiles.update(layer.get_tile_coords())
@@ -2104,8 +2104,8 @@ class RootLayerStack(group.LayerStack):
             with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                 for layer in merge_layers:
                     mode = layer.mode
-                    if mode != lib.mypaintlib.CombineSpectralWGM:
-                        mode = lib.mypaintlib.CombineNormal
+                    if mode != platlib.mypaintlib.CombineSpectralWGM:
+                        mode = platlib.mypaintlib.CombineNormal
                     layer._surface.composite_tile(
                         dst,
                         True,
@@ -2161,7 +2161,7 @@ class RootLayerStack(group.LayerStack):
 
         # Start making the output layer.
         dstlayer = data.PaintingLayer()
-        dstlayer.mode = lib.mypaintlib.CombineNormal
+        dstlayer.mode = platlib.mypaintlib.CombineNormal
         dstlayer.strokes = strokes
         name = C_(
             "layer default names: joiner punctuation for merged layers",
@@ -2190,7 +2190,7 @@ class RootLayerStack(group.LayerStack):
                 with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                     with bgsurf.tile_request(tx, ty, readonly=True) as bg:
                         dst[:, :, 3] = 0  # minimize alpha (discard original)
-                        lib.mypaintlib.tile_flat2rgba(dst, bg)
+                        platlib.mypaintlib.tile_flat2rgba(dst, bg)
 
         return dstlayer
 
@@ -2261,7 +2261,7 @@ class RootLayerStack(group.LayerStack):
         # Normalize each child layer that needs it.
         # Refactoring can cope with some opacity variations.
         for i, child in enumerate(targ_group):
-            if child.mode == lib.mypaintlib.CombineNormal:
+            if child.mode == platlib.mypaintlib.CombineNormal:
                 continue
             child_path = tuple(list(targ_path) + [i])
             child = self.layer_new_normalized(child_path)
@@ -2284,7 +2284,7 @@ class RootLayerStack(group.LayerStack):
 
         # Insert a layer to contain all the common pixels or tiles
         common_layer = data.PaintingLayer()
-        common_layer.mode = lib.mypaintlib.CombineNormal
+        common_layer.mode = platlib.mypaintlib.CombineNormal
         common_layer.name = C_(
             "layer default names: refactor: name of the common areas layer",
             "Common",
@@ -2752,9 +2752,9 @@ class _TileRenderWrapper(TileAccessible, TileBlittable):
         with self.tile_request(tx, ty, readonly=True) as src:
             assert src.dtype == "uint16"
             if dst_has_alpha:
-                conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
             else:
-                conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
             conv(src, dst, eotf())
 
     def __getattr__(self, attr):

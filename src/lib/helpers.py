@@ -20,7 +20,7 @@ import sys
 from lib.gibindings import GdkPixbuf
 from lib.gettext import C_
 
-from . import mypaintlib
+from platlib import mypaintlib
 import lib.pixbuf
 import lib.glib
 from lib.pycompat import PY2

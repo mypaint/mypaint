@@ -25,6 +25,7 @@ import json
 import logging
 from lib.fileutils import safename
 from lib.naming import make_unique_name
+from platlib import mypaintlib
 
 from lib.gibindings import GObject
 from lib.gibindings import GLib
@@ -937,7 +938,7 @@ class Document(object):
         self.layer_view_manager.clear()
         self._layers.symmetry_unset = True
         self._layers.set_symmetry_state(
-            False, (0, 0), lib.mypaintlib.SymmetryVertical, 2, 0
+            False, (0, 0), mypaintlib.SymmetryVertical, 2, 0
         )
         prev_area = self.get_full_redraw_bbox()
         if self._owns_cache_dir:

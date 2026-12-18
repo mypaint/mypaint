@@ -12,7 +12,7 @@ dilation, erosion and blur
 
 import logging
 
-import lib.mypaintlib as myplib
+import platlib.mypaintlib as myplib
 
 import lib.fill_common as fc
 from lib.fill_common import _FULL_TILE, _EMPTY_TILE

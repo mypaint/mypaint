@@ -575,7 +575,7 @@ class Clean(clean):
     """
 
     def run(self):
-        build_temp_files = glob.glob("src/lib/mypaintlib_wrap.c*")
+        build_temp_files = glob.glob("src/platlib/mypaintlib_wrap.c*")
         for file in build_temp_files:
             self.announce("removing %r" % (file,), level=2)
             os.unlink(file)
@@ -1000,20 +1000,20 @@ def get_ext_modules():
     mypaintlib_swig_opts.extend(["-DNO_TESTS"])
 
     mypaintlib = Extension(
-        "lib._mypaintlib",
+        "platlib._mypaintlib",
         [
-            "src/lib/mypaintlib.i",
-            "src/lib/gdkpixbuf2numpy.cpp",
-            "src/lib/pixops.cpp",
-            "src/lib/fastpng.cpp",
-            "src/lib/brushsettings.cpp",
-            "src/lib/fill/fill_common.cpp",
-            "src/lib/fill/fill_constants.cpp",
-            "src/lib/fill/floodfill.cpp",
-            "src/lib/fill/gap_closing_fill.cpp",
-            "src/lib/fill/gap_detection.cpp",
-            "src/lib/fill/blur.cpp",
-            "src/lib/fill/morphology.cpp",
+            "src/platlib/mypaintlib.i",
+            "src/platlib/gdkpixbuf2numpy.cpp",
+            "src/platlib/pixops.cpp",
+            "src/platlib/fastpng.cpp",
+            "src/platlib/brushsettings.cpp",
+            "src/platlib/fill/fill_common.cpp",
+            "src/platlib/fill/fill_constants.cpp",
+            "src/platlib/fill/floodfill.cpp",
+            "src/platlib/fill/gap_closing_fill.cpp",
+            "src/platlib/fill/gap_detection.cpp",
+            "src/platlib/fill/blur.cpp",
+            "src/platlib/fill/morphology.cpp",
         ],
         swig_opts=mypaintlib_swig_opts,
         language="c++",
@@ -1063,7 +1063,7 @@ setup(
     license="GPLv2+",
     url="http://mypaint.org",
     package_dir={"": "src"},
-    packages=["lib", "lib.layer", "gui", "gui.colors"],
+    packages=["lib", "lib.layer", "platlib", "gui", "gui.colors"],
     package_data={
         "gui": ["*.xml", "*.ui"],
     },

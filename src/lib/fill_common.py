@@ -9,10 +9,10 @@
 """Functions and constants common to fill and morphological operations"""
 
 import lib.helpers
-import lib.mypaintlib
+import platlib.mypaintlib
 import numpy
 
-N = lib.mypaintlib.TILE_SIZE
+N = platlib.mypaintlib.TILE_SIZE
 
 # Constant alpha value for fully opaque pixels
 _OPAQUE = 1 << 15
@@ -20,13 +20,13 @@ _OPAQUE = 1 << 15
 # Keeping track of fully opaque tiles allows for potential
 # substantial performance benefits for both morphological
 # operations as well as feathering and compositing
-_FULL_TILE = lib.mypaintlib.ConstTiles.ALPHA_OPAQUE()
+_FULL_TILE = platlib.mypaintlib.ConstTiles.ALPHA_OPAQUE()
 _FULL_TILE.flags.writeable = False
 
 # Keeping track of empty tiles (which are less likely to
 # be produced during the fill) permits skipping the compositing
 # step for these tiles
-_EMPTY_TILE = lib.mypaintlib.ConstTiles.ALPHA_TRANSPARENT()
+_EMPTY_TILE = platlib.mypaintlib.ConstTiles.ALPHA_TRANSPARENT()
 _EMPTY_TILE.flags.writeable = False
 
 

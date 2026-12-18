@@ -18,9 +18,9 @@ src/mypaint-ora-thumbnailer
 src/config.py
 src/lib/config.py
 src/lib/test-python-surface
-src/lib/mypaintlib.py
-src/lib/mypaintlib_wrap.cc
-src/lib/mypaintlib_wrap.cpp
+src/platlib/mypaintlib.py
+src/platlib/mypaintlib_wrap.cc
+src/platlib/mypaintlib_wrap.cpp
 src/mypaint
 options.cache
 *.mo

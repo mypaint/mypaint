@@ -29,7 +29,6 @@ from lib.errors import FileHandlingError
 from lib.errors import AllocationError
 import gui.compatibility as compat
 from gui.widgets import with_wait_cursor
-from lib import mypaintlib
 from lib.gettext import ngettext
 from lib.gettext import C_
 import lib.glib
@@ -37,6 +36,7 @@ from lib.glib import filename_to_unicode
 import lib.xml
 import lib.feedback
 from lib.pycompat import unicode, PY3
+from platlib import mypaintlib
 
 logger = logging.getLogger(__name__)
 
