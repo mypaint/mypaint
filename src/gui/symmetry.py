@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # This file is part of MyPaint.
 # Copyright (C) 2012-2014 by Andrew Chadwick <a.t.chadwick@gmail.com>
 # Copyright (C) 2017-2020 by the MyPaint Development Team

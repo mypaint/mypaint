@@ -1,5 +1,4 @@
 # This file is part of MyPaint.
-# -*- coding: utf-8 -*-
 # Copyright (C) 2012 by Richard Jones
 # Copyright (C) 2012-2018 by the MyPaint Development Team.
 #
