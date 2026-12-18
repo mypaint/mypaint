@@ -1065,7 +1065,7 @@ setup(
     package_dir={"": "src"},
     packages=["lib", "lib.layer", "gui", "gui.colors"],
     package_data={
-        "gui": ["*.xml", "*.glade"],
+        "gui": ["*.xml", "*.ui"],
     },
     data_files=get_data_files(),
     cmdclass={
