@@ -325,7 +325,7 @@ class CustomCursorMaker(object):
 
         :param icon_pixbuf: a GdkPixbuf.Pixbuf containing a small (~22px)
            image, or None
-        :param cursor_name: name of a pixmaps/ cursor image to use for the
+        :param cursor_name: name of a data/pixmaps/ cursor image to use for the
            pointer part, minus the .png
 
         The overlay icon will be overlaid to the bottom and right of the
@@ -383,7 +383,7 @@ class CustomCursorMaker(object):
     def get_freehand_cursor(self, cursor_name=Name.CROSSHAIR_OPEN_PRECISE):
         """Returns a cursor for the current app.brush. Cached.
 
-        :param cursor_name: name of a pixmaps/ image to use, minus the .png
+        :param cursor_name: name of a data/pixmaps/ image to use, minus the .png
 
         An icon for the brush blend mode will be overlaid to the bottom and
         right of the cursor image.
@@ -404,7 +404,7 @@ class CustomCursorMaker(object):
         """Returns an overlay cursor for a named action. Cached.
 
         :param action_name: the name of a GtkAction defined in resources.xml
-        :param cursor_name: name of a pixmaps/ image to use, minus the .png
+        :param cursor_name: name of a data/pixmaps/ image to use, minus the .png
 
         The action's icon will be overlaid at a small size to the bottom and
         right of the cursor image.
@@ -423,7 +423,7 @@ class CustomCursorMaker(object):
         """Returns an overlay cursor for a named icon. Cached.
 
         :param icon_name: themed icon system name.
-        :param cursor_name: name of a pixmaps/ image to use, minus the .png
+        :param cursor_name: name of a data/pixmaps/ image to use, minus the .png
 
         The icon will be overlaid at a small size to the bottom and right of
         the cursor image.
