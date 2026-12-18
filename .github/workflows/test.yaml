@@ -7,9 +7,9 @@ on:
 jobs:
     linux:
         name: Linux
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: "Install dependencies"
               run: |
                 sudo apt-get update
