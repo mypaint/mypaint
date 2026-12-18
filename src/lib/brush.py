@@ -520,7 +520,7 @@ class BrushInfo:
         if value is None:
             self.settings.pop(name, None)
         else:
-            assert isinstance(value, str) or isinstance(value, str)
+            assert isinstance(value, (str, bytes))
             self.settings[name] = str(value)
         for f in self.observers:
             f(set([name]))
