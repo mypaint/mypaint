@@ -16,7 +16,7 @@ import sys
 import logging
 import warnings
 
-from optparse import OptionParser
+from argparse import ArgumentParser
 
 import lib.config
 import lib.glib
@@ -226,45 +226,47 @@ def parsed_cmdline_arguments(default_confpath, debug=False):
 
     :return: (options, positional arguments)
     """
-    parser = OptionParser("usage: %prog [options] [FILE]")
-    parser.add_option(
+    parser = ArgumentParser(usage="%(prog)s [options] [FILE ...]")
+    parser.add_argument(
         "-c",
         "--config",
         metavar="DIR",
         default=default_confpath,
         help="use old-style merged config directory DIR, e.g. ~/.mypaint",
     )
-    parser.add_option(
+    parser.add_argument(
         "-l",
         "--logfile",
         metavar="FILE",
         default=None,
         help="log console messages to FILE (rel. to config location)",
     )
-    parser.add_option(
+    parser.add_argument(
         "-t",
         "--trace",
         action="store_true",
         help="print all executed Python statements",
     )
-    parser.add_option(
+    parser.add_argument(
         "-f",
         "--fullscreen",
         action="store_true",
         help="start in fullscreen mode",
     )
-    parser.add_option(
+    parser.add_argument(
         "-V",
         "--version",
         action="store_true",
         help="print version information and exit",
     )
     if debug:
-        parser.add_option(
+        parser.add_argument(
             "-R",
             "--run-and-quit",
             action="store_true",
             help="start the program and shut it down after 1 second",
         )
 
-    return parser.parse_args(sys.argv_unicode[1:])
+    parser.add_argument("files", nargs="*", metavar="FILE", help="file to open")
+    options = parser.parse_args(sys.argv_unicode[1:])
+    return options, options.files
