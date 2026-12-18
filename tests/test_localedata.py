@@ -1,13 +1,13 @@
 import unittest
 from glob import glob
-from lib import localecodes as lc
+from purelib import localecodes as lc
 
 
 class LocaleTest(unittest.TestCase):
 
     def test_langcodes(self):
         """Verify existence of ui strings for all codes"""
-        modname = "lib.localecodes"
+        modname = "purelib.localecodes"
         self.assertEqual(
             lc.__name__,
             modname,
