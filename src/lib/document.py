@@ -2156,7 +2156,7 @@ def get_app_cache_root():
     Document-specific cache folders go inside this.
 
     """
-    cache_root = lib.glib.get_user_cache_dir()
+    cache_root = GLib.get_user_cache_dir()
     app_cache_root = os.path.join(cache_root, CACHE_APP_SUBDIR_NAME)
     if not os.path.exists(app_cache_root):
         logger.debug("Creating %r", app_cache_root)

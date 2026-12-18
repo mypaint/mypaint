@@ -17,6 +17,7 @@ import gc
 import logging
 
 from lib.gibindings import GdkPixbuf
+from lib.gibindings import GLib
 from lib.gettext import C_
 
 from . import mypaintlib
@@ -299,7 +300,7 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
         uri = uri.encode("utf-8")
     file_hash = hashlib.md5(uri).hexdigest()
 
-    cache_dir = lib.glib.get_user_cache_dir()
+    cache_dir = GLib.get_user_cache_dir()
     base_directory = os.path.join(cache_dir, "thumbnails")
 
     directory = os.path.join(base_directory, "normal")

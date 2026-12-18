@@ -138,30 +138,6 @@ def filename_to_unicode(opsysstring):
     return ustring
 
 
-def get_user_config_dir():
-    """Like g_get_user_config_dir(), but always unicode"""
-    d_fs = GLib.get_user_config_dir()
-    return filename_to_unicode(d_fs)
-
-
-def get_user_data_dir():
-    """Like g_get_user_data_dir(), but always unicode"""
-    d_fs = GLib.get_user_data_dir()
-    return filename_to_unicode(d_fs)
-
-
-def get_user_cache_dir():
-    """Like g_get_user_cache_dir(), but always unicode"""
-    d_fs = GLib.get_user_cache_dir()
-    return filename_to_unicode(d_fs)
-
-
-def get_user_special_dir(d_id):
-    """Like g_get_user_special_dir(), but always unicode"""
-    d_fs = GLib.get_user_special_dir(d_id)
-    return filename_to_unicode(d_fs)
-
-
 ## First-import cache forcing
 
 
@@ -173,16 +149,16 @@ def init_user_dir_caches():
     The first time this module is imported is from a particular point in
     the launch script, after all the i18n setup is done and before
     lib.mypaintlib is imported. If they're not cached up-front in this
-    manner, get_user_config_dir() & friends may return literal "?"s in
+    manner, g_get_user_config_dir() & friends may return literal "?"s in
     place of non-ASCII characters (Windows systems with non-ASCII user
     profile dirs are known to trigger this).
 
     The debugging prints may be useful too.
 
     """
-    logger.debug("Init g_get_user_config_dir(): %r", get_user_config_dir())
-    logger.debug("Init g_get_user_data_dir(): %r", get_user_data_dir())
-    logger.debug("Init g_get_user_cache_dir(): %r", get_user_cache_dir())
+    logger.debug("Init g_get_user_config_dir(): %r", GLib.get_user_config_dir())
+    logger.debug("Init g_get_user_data_dir(): %r", GLib.get_user_data_dir())
+    logger.debug("Init g_get_user_cache_dir(): %r", GLib.get_user_cache_dir())
     # It doesn't matter if some of these are None
     for i in range(GLib.UserDirectory.N_DIRECTORIES):
         k = GLib.UserDirectory(i)
@@ -196,7 +172,7 @@ def init_user_dir_caches():
         logger.debug(
             "Init g_get_user_special_dir(%s): %r",
             dir_kind,
-            get_user_special_dir(k),
+            GLib.get_user_special_dir(k),
         )
 
 
