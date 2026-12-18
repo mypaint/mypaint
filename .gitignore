@@ -33,6 +33,6 @@ POTFILES.in
 *.typelib
 po/tmp
 build
-flatpak/.flatpak-builder/
+build-aux/flatpak/.flatpak-builder/
 MyPaint.egg-info
 config.log
