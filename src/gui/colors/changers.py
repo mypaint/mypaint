@@ -10,14 +10,14 @@
 """The old popup color changers wrapped as new-style Adjusters"""
 
 ## Imports
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import Gdk
 
-import lib.color
+import purelib.color
 import gui.colors
 import gui.colors.adjbases
-from lib import mypaintlib
-from lib.helpers import gdkpixbuf2numpy
+from platlib import mypaintlib
+from purelib.helpers import gdkpixbuf2numpy
 
 ## Class definitions
 
@@ -81,7 +81,7 @@ class _CColorChanger(gui.colors.adjbases.IconRenderableColorAdjusterWidget):
         if (0 <= x < size) and (0 <= y < size):
             hsv = self._backend.pick_color_at(x, y)
             if hsv:
-                return lib.color.HSVColor(*hsv)
+                return purelib.color.HSVColor(*hsv)
         return None
 
     def paint_foreground_cb(self, cr, wd, ht):
@@ -95,7 +95,7 @@ class _CColorChanger(gui.colors.adjbases.IconRenderableColorAdjusterWidget):
         self._update_hsv()
 
     def _update_hsv(self):
-        col = lib.color.HSVColor(color=self.get_managed_color())
+        col = purelib.color.HSVColor(color=self.get_managed_color())
         self._hsv = col.get_hsv()
 
 
@@ -124,7 +124,7 @@ class Rings(_CColorChanger):
 
 
 if __name__ == "__main__":
-    from lib.gibindings import Gtk
+    from purelib.gibindings import Gtk
     import os
     import sys
 
@@ -135,7 +135,7 @@ if __name__ == "__main__":
         widget = widget_class()
         widget.set_color_manager(mgr)
         widgets.append(widget)
-    mgr.set_color(lib.color.RGBColor(0.3, 0.6, 0.7))
+    mgr.set_color(purelib.color.RGBColor(0.3, 0.6, 0.7))
     if len(sys.argv) > 1:
         for dir_name in sys.argv[1:]:
             for w in widgets:

@@ -13,12 +13,12 @@
 from math import pi
 from gettext import gettext as _
 
-from lib.gibindings import Pango
-from lib.gibindings import PangoCairo
-from lib.gibindings import GLib
+from purelib.gibindings import Pango
+from purelib.gibindings import PangoCairo
+from purelib.gibindings import GLib
 import cairo
 
-from lib.helpers import clamp
+from purelib.helpers import clamp
 import gui.style
 
 ## Base classes and utils

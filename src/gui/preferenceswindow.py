@@ -13,14 +13,14 @@ import os.path
 from logging import getLogger
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 
 from gui.compatibility import CompatibilityPreferences
-import lib.config
-import lib.localecodes
-from lib.i18n import USER_LOCALE_PREF
-from lib.gettext import C_
+import purelib.config
+import purelib.localecodes
+from purelib.i18n import USER_LOCALE_PREF
+from purelib.gettext import C_
 from . import windowing
 
 logger = getLogger(__name__)
@@ -430,7 +430,7 @@ def setup_locale_combobox(locale_combo):
     locale_liststore.set_column_types((str, str, str))
     locale_liststore.append((None, default_loc, default_loc))
 
-    loc_names = lib.localecodes.LOCALE_DICT
+    loc_names = purelib.localecodes.LOCALE_DICT
     # Base language - US english
     base_locale = "en_US"
     locale_liststore.append((base_locale, loc_names[base_locale][0], ""))
@@ -438,7 +438,7 @@ def setup_locale_combobox(locale_combo):
     # Separator
     locale_liststore.append((None, None, None))
 
-    supported_locales = lib.config.supported_locales
+    supported_locales = purelib.config.supported_locales
 
     def tuplify(loc):
         if loc in loc_names:

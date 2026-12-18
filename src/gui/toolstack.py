@@ -12,21 +12,21 @@ from warnings import warn
 import logging
 import weakref
 
-from lib.gibindings import GObject
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import GObject
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
 from gui.windowing import set_initial_window_position
 
-import lib.xml
-import lib.helpers
+import purelib.xml
+import purelib.helpers
 from . import objfactory
 from .widgets import borderless_button
 from .windowing import clear_focus
-from lib.gettext import C_
-from lib.pycompat import xrange
-from lib.pycompat import unicode
+from purelib.gettext import C_
+from purelib.pycompat import xrange
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -512,8 +512,8 @@ class ToolStack(Gtk.EventBox):
                 markup_tmpl = "<b>{title}</b>"
             tooltip.set_markup(
                 markup_tmpl.format(
-                    title=lib.xml.escape(title),
-                    desc=lib.xml.escape(desc),
+                    title=purelib.xml.escape(title),
+                    desc=purelib.xml.escape(desc),
                 )
             )
             return True

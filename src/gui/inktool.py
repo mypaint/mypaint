@@ -15,19 +15,19 @@ import weakref
 from logging import getLogger
 
 from gettext import gettext as _
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 import numpy as np
 
 import gui.mode
 import gui.overlays
 import gui.style
 import gui.drawutils
-import lib.helpers
+import purelib.helpers
 import gui.cursor
-import lib.observable
+import purelib.observable
 import gui.mvp
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 ## Module constants
 
@@ -373,7 +373,7 @@ class InkingMode(
             if i is not None:
                 self._queue_draw_node(i)
 
-    @lib.observable.event
+    @purelib.observable.event
     def current_node_changed(self, index):
         """Event: current_node_index was changed"""
 
@@ -527,9 +527,9 @@ class InkingMode(
                 viewrotation,
                 barrel_rotation,
             ) = point
-            pressure = lib.helpers.clamp(pressure, 0.0, 1.0)
-            xtilt = lib.helpers.clamp(xtilt, -1.0, 1.0)
-            ytilt = lib.helpers.clamp(ytilt, -1.0, 1.0)
+            pressure = purelib.helpers.clamp(pressure, 0.0, 1.0)
+            xtilt = purelib.helpers.clamp(xtilt, -1.0, 1.0)
+            ytilt = purelib.helpers.clamp(ytilt, -1.0, 1.0)
             t_abs = max(last_t_abs, t_abs)
             dtime = t_abs - last_t_abs
             viewzoom = self.doc.tdw.scale
@@ -702,7 +702,7 @@ class InkingMode(
             if not np.isfinite(pressure):
                 pressure = None
             else:
-                pressure = lib.helpers.clamp(pressure, 0.0, 1.0)
+                pressure = purelib.helpers.clamp(pressure, 0.0, 1.0)
 
         if pressure is None:
             pressure = 0.0
@@ -731,8 +731,8 @@ class InkingMode(
 
         # Switching from a non-tilt device to a device which reports
         # tilt can cause GDK to return out-of-range tilt values, on X11.
-        xtilt = lib.helpers.clamp(xtilt, -1.0, 1.0)
-        ytilt = lib.helpers.clamp(ytilt, -1.0, 1.0)
+        xtilt = purelib.helpers.clamp(xtilt, -1.0, 1.0)
+        ytilt = purelib.helpers.clamp(ytilt, -1.0, 1.0)
 
         # Evdev workaround. X and Y tilts suffer from the same
         # problem as pressure for fancier devices.

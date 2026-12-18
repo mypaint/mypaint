@@ -11,11 +11,11 @@
 ## Imports
 from gettext import gettext as _
 
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
 import gui.mode
-import lib.command
+import purelib.command
 import gui.cursor
 
 ## Class defs
@@ -119,7 +119,7 @@ class LayerMoveMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
             model = tdw.doc
             layer_path = model.layer_stack.current_path
             x0, y0 = tdw.display_to_model(self.start_x, self.start_y)
-            cmd = lib.command.MoveLayer(model, layer_path, x0, y0)
+            cmd = purelib.command.MoveLayer(model, layer_path, x0, y0)
             self._cmd = cmd
             self._drag_active_tdw = tdw
             self._drag_active_model = model

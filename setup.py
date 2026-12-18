@@ -188,7 +188,7 @@ class BuildConfig(Command):
     share the same prefix as the mypaint installation.
     """
 
-    description = "generate src/lib/config.py using fetched or provided values"
+    description = "generate src/purelib/config.py using fetched or provided values"
     user_options = [
         (
             "brushdir-path=",
@@ -257,7 +257,7 @@ class BuildConfig(Command):
             "libmypaint_locale_dir": self.get_libmypaint_locale_dir(),
             "supported_locales": locstring,
         }
-        self.instantiate_template("src/config.py.in", "src/lib/config.py", conf_vars)
+        self.instantiate_template("src/config.py.in", "src/purelib/config.py", conf_vars)
 
     def get_libmypaint_locale_dir(self):
         path = self.libmypaint_locale_path
@@ -534,14 +534,14 @@ class Install(install):
         }
         self.INSTALLATION_PATHS.update(path_dict)
         sys.path.insert(0, "src")
-        # lib.config is a module generated as part of the build process,
+        # purelib.config is a module generated as part of the build process,
         # and may not exist when the setup script is run,
         # hence it should not (and often cannot) be a top-level import.
-        import lib.config
+        import purelib.config
 
         sys.path.remove("src")
         # We only install the locales added in the build_config step.
-        locales = lib.config.supported_locales
+        locales = purelib.config.supported_locales
         data_paths = BuildTranslations.get_translation_paths(self, locales)[1]
         self.distribution.data_files.extend(data_paths)
         install.run(self)
@@ -575,7 +575,7 @@ class Clean(clean):
     """
 
     def run(self):
-        build_temp_files = glob.glob("src/lib/mypaintlib_wrap.c*")
+        build_temp_files = glob.glob("src/platlib/mypaintlib_wrap.c*")
         for file in build_temp_files:
             self.announce("removing %r" % (file,), level=2)
             os.unlink(file)
@@ -676,9 +676,9 @@ class InstallScripts(install_scripts):
             self.run_command("build_scripts")
 
         sys.path.insert(0, "src")
-        import lib.meta
+        import purelib.meta
 
-        relinfo_script = lib.meta._get_release_info_script(gitprefix="git")
+        relinfo_script = purelib.meta._get_release_info_script(gitprefix="git")
 
         header_tmpl = textwrap.dedent("""
             #
@@ -827,7 +827,7 @@ class ManagedInstall(_ManagedInstBase):
 
     This command and ManagedUninstall are temporary hacks which we have
     to use because `pip {install,uninstall}` doesn't work yet. Once we
-    have proper namespacing (prefixed `mypaint.{lib,gui}` modules), we
+    have proper namespacing (prefixed `mypaint.{purelib,gui}` modules), we
     may be able to drop these commands and use standard ones.
 
     """
@@ -1000,20 +1000,20 @@ def get_ext_modules():
     mypaintlib_swig_opts.extend(["-DNO_TESTS"])
 
     mypaintlib = Extension(
-        "lib._mypaintlib",
+        "platlib._mypaintlib",
         [
-            "src/lib/mypaintlib.i",
-            "src/lib/gdkpixbuf2numpy.cpp",
-            "src/lib/pixops.cpp",
-            "src/lib/fastpng.cpp",
-            "src/lib/brushsettings.cpp",
-            "src/lib/fill/fill_common.cpp",
-            "src/lib/fill/fill_constants.cpp",
-            "src/lib/fill/floodfill.cpp",
-            "src/lib/fill/gap_closing_fill.cpp",
-            "src/lib/fill/gap_detection.cpp",
-            "src/lib/fill/blur.cpp",
-            "src/lib/fill/morphology.cpp",
+            "src/platlib/mypaintlib.i",
+            "src/platlib/gdkpixbuf2numpy.cpp",
+            "src/platlib/pixops.cpp",
+            "src/platlib/fastpng.cpp",
+            "src/platlib/brushsettings.cpp",
+            "src/platlib/fill/fill_common.cpp",
+            "src/platlib/fill/fill_constants.cpp",
+            "src/platlib/fill/floodfill.cpp",
+            "src/platlib/fill/gap_closing_fill.cpp",
+            "src/platlib/fill/gap_detection.cpp",
+            "src/platlib/fill/blur.cpp",
+            "src/platlib/fill/morphology.cpp",
         ],
         swig_opts=mypaintlib_swig_opts,
         language="c++",
@@ -1063,7 +1063,7 @@ setup(
     license="GPLv2+",
     url="http://mypaint.org",
     package_dir={"": "src"},
-    packages=["lib", "lib.layer", "gui", "gui.colors"],
+    packages=["platlib", "purelib", "purelib.layer", "gui", "gui.colors"],
     package_data={
         "gui": ["*.xml", "*.ui"],
     },

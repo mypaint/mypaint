@@ -15,12 +15,12 @@ import logging
 import collections
 import re
 
-from lib.gettext import C_
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import Pango
+from purelib.gettext import C_
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import Pango
 
-from lib.observable import event
+from purelib.observable import event
 import gui.application
 import gui.mode
 

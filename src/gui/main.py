@@ -18,10 +18,10 @@ import warnings
 
 from optparse import OptionParser
 
-import lib.config
-import lib.glib
-from lib.i18n import USER_LOCALE_PREF
-from lib.meta import MYPAINT_VERSION
+import purelib.config
+import purelib.glib
+from purelib.i18n import USER_LOCALE_PREF
+from purelib.meta import MYPAINT_VERSION
 import gui.userconfig
 
 logger = logging.getLogger(__name__)
@@ -51,7 +51,7 @@ def set_user_configured_locale(userconfpath):
     settings = gui.userconfig.get_json_config(userconfpath)
     if USER_LOCALE_PREF in settings:
         user_locale = settings[USER_LOCALE_PREF]
-        supported = ["en", "en_US"] + lib.config.supported_locales
+        supported = ["en", "en_US"] + purelib.config.supported_locales
         if user_locale not in supported:
             logger.warning("Locale not supported: %s", user_locale)
         else:
@@ -100,7 +100,7 @@ def main(
     $HOME/.config/mypaint and $HOME/.local/share/mypaint are a typical
     division.
 
-    See `lib.meta` for details of what normally goes in `version`.
+    See `purelib.meta` for details of what normally goes in `version`.
 
     """
 
@@ -113,16 +113,16 @@ def main(
     # breaks GLib for obscure reasons.
     # This needs to be done after i18n setup, or Windows configurations
     # with non-ASCII character in %USERPROFILE% will break.
-    lib.glib.init_user_dir_caches()
+    purelib.glib.init_user_dir_caches()
 
     options, args = parsed_cmdline_arguments(oldstyle_confpath, debug)
 
     # XDG support for new users on POSIX platforms
     if options.config is None:
         appsubdir = "mypaint"
-        basedir = lib.glib.get_user_data_dir()
+        basedir = purelib.glib.get_user_data_dir()
         userdatapath = os.path.join(basedir, appsubdir)
-        basedir = lib.glib.get_user_config_dir()
+        basedir = purelib.glib.get_user_config_dir()
         userconfpath = os.path.join(basedir, appsubdir)
     else:
         userdatapath = options.config
@@ -164,7 +164,7 @@ def main(
         set_user_configured_locale(userconfpath)
 
         # Locale setting
-        from lib.gettext_setup import init_gettext
+        from purelib.gettext_setup import init_gettext
 
         init_gettext(localepath)
 
@@ -189,14 +189,14 @@ def main(
         # up properly (e.g: left-to-right interfaces for right-to-left scripts)
         # Note that this is not the first import of Gtk in the __program__;
         # it is imported indirectly via the import of gui.application
-        from lib.gibindings import Gtk
+        from purelib.gibindings import Gtk
 
         settings = Gtk.Settings.get_default()
         dark = app.preferences.get("ui.dark_theme_variant", True)
         settings.set_property("gtk-application-prefer-dark-theme", dark)
 
         if debug and options.run_and_quit:
-            from lib.gibindings import GLib
+            from purelib.gibindings import GLib
 
             GLib.timeout_add(1000, lambda *a: Gtk.main_quit())
         else:

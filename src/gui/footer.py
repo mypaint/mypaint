@@ -14,14 +14,14 @@ import logging
 
 import cairo
 
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
 
 import gui.brushmanager
 from gui.quickchoice import BrushChooserPopup  # noqa
 
-import lib.xml
-from lib.gettext import C_
+import purelib.xml
+from purelib.gettext import C_
 from gettext import gettext as _
 
 logger = logging.getLogger(__name__)
@@ -186,7 +186,7 @@ class BrushIndicatorPresenter(object):
             brush_name = self._DEFAULT_BRUSH_DISPLAY_NAME
             # Rare cases, see https://github.com/mypaint/mypaint/issues/402.
             # Probably just after init.
-        template_params = {"brush_name": lib.xml.escape(brush_name)}
+        template_params = {"brush_name": purelib.xml.escape(brush_name)}
         markup_template = C_(
             "current brush indicator: tooltip (no-description case)",
             "<b>{brush_name}</b>",
@@ -196,7 +196,7 @@ class BrushIndicatorPresenter(object):
                 "current brush indicator: tooltip (description case)",
                 "<b>{brush_name}</b>\n{brush_desc}",
             )
-            template_params["brush_desc"] = lib.xml.escape(self._brush_desc)
+            template_params["brush_desc"] = purelib.xml.escape(self._brush_desc)
         markup = markup_template.format(**template_params)
         tooltip.set_markup(markup)
         # TODO: summarize changes?

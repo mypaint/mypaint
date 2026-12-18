@@ -15,11 +15,11 @@ import gui.mvp
 import logging
 import gui.dialogs
 import gui.application
-import lib.layervis
-from lib.gettext import C_
-from lib.xml import escape
+import purelib.layervis
+from purelib.gettext import C_
+from purelib.xml import escape
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 # Module vars:
 
@@ -50,7 +50,7 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
             "view controls: dropdown: item markup",
             "<i>{builtin_view_name}</i>",
         ).format(
-            builtin_view_name=escape(lib.layervis.UNSAVED_VIEW_DISPLAY_NAME),
+            builtin_view_name=escape(purelib.layervis.UNSAVED_VIEW_DISPLAY_NAME),
         )
         # None has a special meaning for GTK combo ID columns,
         # so we substitute the empty string. Corrolory: you can't name
@@ -164,14 +164,14 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
         doc = self._docmodel
         name = self._lvm.current_view_name
         if name is None:
-            name = lib.layervis.NEW_VIEW_IDENT
-        cmd = lib.layervis.AddLayerView(doc, name=name)
+            name = purelib.layervis.NEW_VIEW_IDENT
+        cmd = purelib.layervis.AddLayerView(doc, name=name)
         doc.do(cmd)
 
     @gui.mvp.model_updater
     def _remove_button_clicked_cb(self, button):
         doc = self._docmodel
-        cmd = lib.layervis.RemoveActiveLayerView(doc)
+        cmd = purelib.layervis.RemoveActiveLayerView(doc)
         doc.do(cmd)
 
     @gui.mvp.model_updater
@@ -193,7 +193,7 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
         if new_name == old_name:
             return
         doc = self._docmodel
-        cmd = lib.layervis.RenameActiveLayerView(doc, new_name)
+        cmd = purelib.layervis.RenameActiveLayerView(doc, new_name)
         doc.do(cmd)
 
     @gui.mvp.model_updater
@@ -202,7 +202,7 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
             return
         new_locked = button.get_active()
         doc = self._docmodel
-        cmd = lib.layervis.SetActiveLayerViewLocked(doc, locked=new_locked)
+        cmd = purelib.layervis.SetActiveLayerViewLocked(doc, locked=new_locked)
         doc.do(cmd)
 
     @gui.mvp.model_updater
@@ -215,5 +215,5 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
         if name == self._lvm.current_view_name:
             return  # nothing to do
         doc = self._docmodel
-        cmd = lib.layervis.ActivateLayerView(doc, name)
+        cmd = purelib.layervis.ActivateLayerView(doc, name)
         doc.do(cmd)

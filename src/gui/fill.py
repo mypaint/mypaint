@@ -11,11 +11,11 @@
 
 # Imports
 import weakref
-from lib.gibindings import Gtk
-from lib.gibindings import Pango
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Pango
+from purelib.gibindings import GLib
 from gettext import gettext as _
-from lib.gettext import C_
+from purelib.gettext import C_
 
 import cairo
 
@@ -26,12 +26,12 @@ import gui.layers
 import gui.overlays
 from gui.sliderwidget import InputSlider
 
-import lib.eotf
-import lib.floodfill
-import lib.helpers
-import lib.mypaintlib
-import lib.layer
-import lib.modes
+import purelib.eotf
+import purelib.floodfill
+import purelib.helpers
+import platlib.mypaintlib
+import purelib.layer
+import purelib.modes
 
 # Class defs
 
@@ -184,17 +184,17 @@ class FloodFillMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
         # alpha locking - may require two compositing steps per tile
         if blend_mode == BlendModes.LOCK_ALPHA:
             # with CombineNormal, compositing can be done in a single step
-            if comp_mode == lib.mypaintlib.CombineNormal:
-                comp_mode = lib.mypaintlib.CombineSourceAtop
+            if comp_mode == platlib.mypaintlib.CombineNormal:
+                comp_mode = platlib.mypaintlib.CombineSourceAtop
             lock_alpha = True
 
         # erasing - overrides other compositing modes when enabled
         elif blend_mode == BlendModes.ERASE:
-            comp_mode = lib.mypaintlib.CombineDestinationOut
+            comp_mode = platlib.mypaintlib.CombineDestinationOut
 
         # colorize - non-spectral (for now) color blend + alpha locking
         elif blend_mode == BlendModes.COLORIZE:
-            comp_mode = lib.mypaintlib.CombineColor
+            comp_mode = platlib.mypaintlib.CombineColor
             lock_alpha = True
 
         return lock_alpha, comp_mode
@@ -213,20 +213,20 @@ class FloodFillMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
         rootstack = tdw.doc.layer_stack
         if not rootstack.current.get_fillable():
             make_new_layer = True
-        eotf = lib.eotf.eotf()
+        eotf = purelib.eotf.eotf()
         rgb = color.get_rgb()
         if eotf != 1.0:
             rgb = (rgb[0] ** eotf, rgb[1] ** eotf, rgb[2] ** eotf)
         view_bbox = None
         if opts.limit_to_view:
             corners = tdw.get_corners_model_coords()
-            view_bbox = lib.helpers.rotated_rectangle_bbox(corners)
+            view_bbox = purelib.helpers.rotated_rectangle_bbox(corners)
         seeds = self._seed_pixels
         target_pos = self._target_pos
 
         lock_alpha, comp_mode = self._blend_parameters(opts.blend_mode)
 
-        fill_args = lib.floodfill.FloodFillArguments(
+        fill_args = purelib.floodfill.FloodFillArguments(
             target_pos=target_pos,
             seeds=seeds,
             color=rgb,
@@ -237,7 +237,7 @@ class FloodFillMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
             mode=comp_mode,
             lock_alpha=lock_alpha,
             opacity=opts.opacity,
-            # Below are set in lib.document
+            # Below are set in purelib.document
             framed=False,
             bbox=None,
         )
@@ -403,7 +403,7 @@ class FloodFillOverlay(gui.overlays.Overlay):
         self._skip_index += 1
 
     def _full_bounds(self):
-        bounds = lib.helpers.coordinate_bounds(self._line_points)
+        bounds = purelib.helpers.coordinate_bounds(self._line_points)
         if bounds:
             x0, y0, x1, y1 = bounds
             w, h = x1 - x0, y1 - y0
@@ -477,7 +477,7 @@ class FloodFillOptionsWidget(Gtk.Grid):
         """Show/hide warning label"""
         no_op_combination = (
             mode.mode_type == BlendModes.LOCK_ALPHA
-            and self.blend_mode in lib.modes.MODES_DECREASING_BACKDROP_ALPHA
+            and self.blend_mode in purelib.modes.MODES_DECREASING_BACKDROP_ALPHA
         )
         if no_op_combination and not self._warning_shown:
             self.attach(*self._bm_warning_label)
@@ -578,7 +578,7 @@ class FloodFillOptionsWidget(Gtk.Grid):
                 name_cell.set_property("markup", "( <i>{text}</i> )".format(text=name))
                 return
             indented = "  " * (len(path) - 1) + name
-            if isinstance(layer, lib.layer.LayerStack):
+            if isinstance(layer, purelib.layer.LayerStack):
                 name_cell.set_property("markup", "<i>{text}</i>".format(text=indented))
             else:
                 name_cell.set_property("text", indented)
@@ -703,10 +703,10 @@ class FloodFillOptionsWidget(Gtk.Grid):
         # Not attached here, warning label is only shown for no-op combinations
         self._bm_warning_label = (label, 0, row, 1, 1)
 
-        modes = list(lib.modes.STANDARD_MODES)
-        modes.remove(lib.mypaintlib.CombineSpectralWGM)
-        modes.insert(0, lib.mypaintlib.CombineSpectralWGM)
-        combo = gui.layers.new_blend_mode_combo(modes, lib.modes.MODE_STRINGS)
+        modes = list(purelib.modes.STANDARD_MODES)
+        modes.remove(platlib.mypaintlib.CombineSpectralWGM)
+        modes.insert(0, platlib.mypaintlib.CombineSpectralWGM)
+        combo = gui.layers.new_blend_mode_combo(modes, purelib.modes.MODE_STRINGS)
         combo.set_tooltip_text(
             C_(
                 "fill options: Target | Blend Mode dropdown (tooltip)",
@@ -764,7 +764,7 @@ class FloodFillOptionsWidget(Gtk.Grid):
         label.set_hexpand(False)
         self.attach(label, 0, row, 1, 1)
 
-        TILE_SIZE = lib.floodfill.TILE_SIZE
+        TILE_SIZE = purelib.floodfill.TILE_SIZE
         value = prefs.get(self.OFFSET_PREF, self.DEFAULT_OFFSET)
         adj = Gtk.Adjustment(
             value=value,
@@ -991,7 +991,7 @@ class FloodFillOptionsWidget(Gtk.Grid):
     @property
     def gap_closing_options(self):
         if self.gap_closing:
-            return lib.floodfill.GapClosingOptions(
+            return purelib.floodfill.GapClosingOptions(
                 self.max_gap_size, self.retract_seeps
             )
         else:
@@ -1132,7 +1132,7 @@ class FlatLayerList(Gtk.ListStore):
         """
 
         def is_child(p):
-            return lib.layer.path_startswith(p, path)
+            return purelib.layer.path_startswith(p, path)
 
         for item in self:
             if item[1] == path:
@@ -1164,6 +1164,6 @@ class FlatLayerList(Gtk.ListStore):
         name = layer.name
         path = self.root.deepindex(layer)
         self.append((name, path, layer))
-        if isinstance(layer, lib.layer.LayerStack):
+        if isinstance(layer, purelib.layer.LayerStack):
             for child in layer:
                 self._initalize(child)

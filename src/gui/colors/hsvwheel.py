@@ -11,12 +11,12 @@
 
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 
 from .adjbases import HueSaturationWheelAdjuster
 from .sliders import HSVValueSlider
-from lib.color import HSVColor
+from purelib.color import HSVColor
 from .util import clamp
 from .combined import CombinedAdjusterPage
 

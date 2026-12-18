@@ -12,8 +12,8 @@
 from warnings import warn
 
 import gi
-from lib.gibindings import Gtk
-from lib.gibindings import GObject
+from purelib.gibindings import Gtk
+from purelib.gibindings import GObject
 
 
 class FactoryAction(Gtk.Action):

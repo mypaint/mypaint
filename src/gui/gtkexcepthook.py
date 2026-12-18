@@ -17,7 +17,7 @@
 # - fix lockup with dialog.run(), return to mainloop instead
 # see also http://faq.pygtk.org/index.py?req=show&file=faq20.010.htp
 # (The license is still whatever you want.)
-from lib.pycompat import PY3
+from purelib.pycompat import PY3
 
 import inspect
 import linecache
@@ -27,11 +27,11 @@ import traceback
 from gettext import gettext as _
 import textwrap
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import Pango
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import Pango
 
-import lib.meta
+import purelib.meta
 
 if PY3:
     from io import StringIO
@@ -187,7 +187,7 @@ def _info(exctyp, value, tb):
     dialog.format_secondary_text(secondary)
 
     dialog.add_button(_("Search Tracker…"), RESPONSE_SEARCH)
-    if "-" in lib.meta.MYPAINT_VERSION:  # only development and prereleases
+    if "-" in purelib.meta.MYPAINT_VERSION:  # only development and prereleases
         dialog.add_button(_("Report…"), RESPONSE_REPORT)
         dialog.set_response_sensitive(RESPONSE_REPORT, False)
     dialog.add_button(_("Ignore Error"), Gtk.ResponseType.CLOSE)
@@ -272,7 +272,7 @@ def _dialog_response_cb(dialog, resp, trace, exctyp, value):
             "&type=Issues"
         ).format(quote_plus(exctyp.__name__, "/"), quote_plus(str(value), "/"))
         Gtk.show_uri(None, search_url, Gdk.CURRENT_TIME)
-        if "-" in lib.meta.MYPAINT_VERSION:
+        if "-" in purelib.meta.MYPAINT_VERSION:
             dialog.set_response_sensitive(RESPONSE_REPORT, True)
     elif resp == RESPONSE_REPORT:
         # TRANSLATORS: Crash report template for github, preceding a traceback.

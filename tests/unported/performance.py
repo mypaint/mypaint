@@ -152,7 +152,7 @@ def paint_rotated(gui):
 
 @nogui_test
 def load_ora():
-    from lib import document
+    from purelib import document
 
     d = document.Document()
     yield start_measurement
@@ -162,7 +162,7 @@ def load_ora():
 
 @nogui_test
 def save_ora():
-    from lib import document
+    from purelib import document
 
     d = document.Document()
     d.load("bigimage.ora")
@@ -173,7 +173,7 @@ def save_ora():
 
 @nogui_test
 def save_ora_again():
-    from lib import document
+    from purelib import document
 
     d = document.Document()
     d.load("bigimage.ora")
@@ -185,7 +185,7 @@ def save_ora_again():
 
 @nogui_test
 def save_png():
-    from lib import document
+    from purelib import document
 
     d = document.Document()
     d.load("bigimage.ora")
@@ -196,7 +196,7 @@ def save_png():
 
 @nogui_test
 def save_png_layer():
-    from lib import document
+    from purelib import document
 
     d = document.Document()
     d.load("biglayer.png")
@@ -207,7 +207,7 @@ def save_png_layer():
 
 @nogui_test
 def brushengine_paint_hires():
-    from lib import tiledsurface, brush
+    from purelib import tiledsurface, brush
 
     s = tiledsurface.Surface()
     with open("brushes/v2/watercolor.myb") as fp:

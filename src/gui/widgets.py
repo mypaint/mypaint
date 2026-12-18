@@ -10,8 +10,8 @@
 
 import functools
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 
 # Exact icon sizes
 

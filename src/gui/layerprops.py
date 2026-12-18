@@ -14,18 +14,18 @@
 import logging
 from collections import namedtuple
 
-from lib.modes import STACK_MODES
-from lib.modes import STANDARD_MODES
-from lib.modes import PASS_THROUGH_MODE
-from lib.modes import MODE_STRINGS
-import lib.xml
-from lib.gettext import C_
+from purelib.modes import STACK_MODES
+from purelib.modes import STANDARD_MODES
+from purelib.modes import PASS_THROUGH_MODE
+from purelib.modes import MODE_STRINGS
+import purelib.xml
+from purelib.gettext import C_
 import gui.mvp
 
 import cairo
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
 
 # Module constants:
 
@@ -54,7 +54,7 @@ class LayerPropertiesUI(gui.mvp.BuiltUIPresenter, object):
     """Presents a widget for editing the current layer's properties.
 
     Implemented as a Pythonic MVP Presenter that observes the main
-    document Model via its exposed lib.observable events.
+    document Model via its exposed purelib.observable events.
 
     The View part is an opaque GTK widget that can be plugged into the
     rest of the UI anywhere.  It's instantiated on demand: its
@@ -269,8 +269,8 @@ class LayerPropertiesUI(gui.mvp.BuiltUIPresenter, object):
             return False
         template = self._LAYER_MODE_TOOLTIP_MARKUP_TEMPLATE
         markup = template.format(
-            name=lib.xml.escape(label),
-            description=lib.xml.escape(desc),
+            name=purelib.xml.escape(label),
+            description=purelib.xml.escape(desc),
         )
         tooltip.set_markup(markup)
         return True

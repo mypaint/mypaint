@@ -15,12 +15,12 @@ from gettext import gettext as _
 import shutil
 import logging
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
-import lib.document
-import lib.helpers
-import lib.errors
-from lib.pycompat import unicode
+import purelib.document
+import purelib.helpers
+import purelib.errors
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 class Presenter(object):
     """Shows and runs a dialog, allowing the user to resume autosaves.
 
-    See also: lib.document.Document.resume_from_autosave().
+    See also: purelib.document.Document.resume_from_autosave().
 
     """
 
@@ -75,7 +75,7 @@ class Presenter(object):
         self._liststore.clear()
         doc = self._app.doc
         autosaves = []
-        for asav in lib.document.get_available_autosaves():
+        for asav in purelib.document.get_available_autosaves():
             # Another instance may be working in there.
             if asav.cache_in_use:
                 logger.debug(
@@ -110,8 +110,8 @@ class Presenter(object):
                 icon_theme = Gtk.IconTheme.get_default()
                 thumb = icon_theme.load_icon("image-missing", s, flags)
             if thumb is not None:
-                thumb = lib.helpers.scale_proportionally(thumb, s, s)
-                thumb = lib.helpers.pixbuf_thumbnail(thumb, s, s, alpha=True)
+                thumb = purelib.helpers.scale_proportionally(thumb, s, s)
+                thumb = purelib.helpers.pixbuf_thumbnail(thumb, s, s, alpha=True)
             desc = autosave.get_description()
             assert isinstance(desc, unicode)
             assert isinstance(autosave.path, unicode)
@@ -132,7 +132,7 @@ class Presenter(object):
         autosaves = self._reload_liststore()
         if not autosaves:
             if not startup:
-                cache_root = lib.document.get_app_cache_root()
+                cache_root = purelib.document.get_app_cache_root()
                 self._app.message_dialog(
                     _("No backups were found in the cache."),
                     title=_("No Available Backups"),
@@ -155,7 +155,7 @@ class Presenter(object):
                     logger.info("Recovering %r...", autosave)
                     try:
                         doc.model.resume_from_autosave(autosave.path)
-                    except lib.errors.FileHandlingError as e:
+                    except purelib.errors.FileHandlingError as e:
                         error = e
                     else:
                         doc.reset_view(True, True, True)
@@ -210,7 +210,7 @@ class Presenter(object):
         assert isinstance(path, unicode)
         if not os.path.isdir(path):
             return None
-        return lib.document.AutosaveInfo.new_for_path(path)
+        return purelib.document.AutosaveInfo.new_for_path(path)
 
     def _delete_autosave_button_clicked_cb(self, button):
         autosave = self._get_selected_autosave()

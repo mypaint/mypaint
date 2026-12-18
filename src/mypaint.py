@@ -170,7 +170,7 @@ def get_paths():
         locale_path = join(base_data_path, "locale")
         icons_path = join(base_data_path, "icons")
         data_path = join(base_data_path, "mypaint")
-    elif all(map(isdir, ["gui", "lib", "desktop"])):
+    elif all(map(isdir, ["gui", "purelib", "platlib", "desktop"])):
         purelib_path = platlib_path = data_path = "."
         locale_path = join("build", "locale")
         if not isdir(locale_path):
@@ -185,27 +185,27 @@ def get_paths():
 
     # There is no need to return the datadir of mypaint-data.
     # It will be set at build time. I still check brushes presence.
-    import lib.config
+    import purelib.config
 
     # Allow brushdir path to be set relative to the installation prefix
     # Use string-formatting *syntax*, but not actual formatting. This is
     # to not have to deal with the remote possibility of a legitimate
     # brushdir path with brace-enclosed components (legal UNIX-paths).
-    brushdir_path = lib.config.mypaint_brushdir
+    brushdir_path = purelib.config.mypaint_brushdir
     pref_key = "{installation-prefix}/"
     if brushdir_path.startswith(pref_key):
         logger.info("Using brushdir path relative to installation-prefix")
         brushdir_rel = brushdir_path[len(pref_key) :]
         brushdir_path = abspath(join(prefix, "..", brushdir_rel))
         # When using a prefix-relative path, replace it with the absolute path
-        lib.config.mypaint_brushdir = brushdir_path
+        purelib.config.mypaint_brushdir = brushdir_path
     if not os.path.isdir(brushdir_path):
         logger.critical("Default brush collection not found!")
         logger.critical("It should have been here: %r", brushdir_path)
         sys.exit(1)
 
     # When using a prefix-relative path, replace it with the absolute path
-    lib.config.mypaint_brushdir = brushdir_path
+    purelib.config.mypaint_brushdir = brushdir_path
 
     old_confpath = check_old_style_config()
     assert isinstance(data_path, unicode)
@@ -220,7 +220,7 @@ def check_old_style_config():
     if sys.platform == "win32":
         old_confpath = None
     else:
-        from lib import fileutils
+        from purelib import fileutils
 
         homepath = fileutils.expanduser_unicode("~")
         old_confpath = join(homepath, ".mypaint/")

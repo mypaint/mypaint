@@ -13,10 +13,10 @@ import sys
 import json
 import logging
 
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
-import lib.glib
-from lib.eotf import DEFAULT_EOTF
+import purelib.glib
+from purelib.eotf import DEFAULT_EOTF
 from gui.compatconfig import DEFAULT_CONFIG as COMPAT_CONFIG
 
 logger = logging.getLogger(__name__)
@@ -52,7 +52,7 @@ def default_configuration():
     A subset of these settings are platform dependent.
     """
     if sys.platform == "win32":
-        ud_docs = lib.glib.get_user_special_dir(
+        ud_docs = purelib.glib.get_user_special_dir(
             GLib.UserDirectory.DIRECTORY_DOCUMENTS,
         )
         scrappre = os.path.join(ud_docs, "MyPaint", "scrap")

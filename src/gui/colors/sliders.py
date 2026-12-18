@@ -9,16 +9,16 @@
 
 """Component sliders for power users."""
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
-from lib.color import RGBColor
-from lib.color import HSVColor
-from lib.color import HCYColor
+from purelib.color import RGBColor
+from purelib.color import HSVColor
+from purelib.color import HCYColor
 from .bases import IconRenderable
 from .adjbases import ColorAdjuster
 from .adjbases import SliderColorAdjuster
 from .combined import CombinedAdjusterPage
-from lib.gettext import C_
+from purelib.gettext import C_
 
 
 class ComponentSlidersAdjusterPage(CombinedAdjusterPage, IconRenderable):

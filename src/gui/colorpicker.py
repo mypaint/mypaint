@@ -14,9 +14,9 @@ from gettext import gettext as _
 import gui.mode
 from .overlays import Overlay
 from .overlays import rounded_box
-from lib.color import HCYColor, HSVColor
+from purelib.color import HCYColor, HSVColor
 
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
 ## Color picking mode, with a preview rectangle overlay
 

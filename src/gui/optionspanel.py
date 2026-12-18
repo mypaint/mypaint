@@ -13,10 +13,10 @@
 import logging
 
 from .toolstack import SizedVBoxToolWidget, TOOL_WIDGET_NATURAL_HEIGHT_SHORT
-import lib.xml
-from lib.gettext import C_
+import purelib.xml
+from purelib.gettext import C_
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 logger = logging.getLogger(__name__)
 
@@ -134,7 +134,7 @@ class ModeOptionsTool(SizedVBoxToolWidget):
         logger.debug("name: %r, icon name: %r", name, icon_name)
         if name:
             markup = self.OPTIONS_MARKUP.format(
-                mode_name=lib.xml.escape(name),
+                mode_name=purelib.xml.escape(name),
             )
             self._options_label.set_markup(markup)
         if icon_name:

@@ -11,16 +11,16 @@
 import logging
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import GLib
 
 from . import tileddrawwidget
 from . import windowing
-import lib.document
+import purelib.document
 from gui.document import CanvasController
 from .freehand import FreehandMode
 from . import brushmanager
-from lib.observable import event
+from purelib.observable import event
 from . import drawutils
 
 logger = logging.getLogger(__name__)
@@ -98,7 +98,7 @@ class BrushIconEditor(Gtk.Grid):
         self._bm.brush_selected += self._brush_selected_cb
         self._brush_to_edit = None
         self._preview_modified = False
-        self._model = lib.document.Document(self._app.brush, painting_only=True)
+        self._model = purelib.document.Document(self._app.brush, painting_only=True)
         self._model.layer_stack.ensure_populated()
         self._model.canvas_area_modified += self._preview_area_modified_cb
         self._init_widgets()
@@ -139,7 +139,7 @@ class BrushIconEditor(Gtk.Grid):
         lbl.set_alignment(0.5, 0.0)
         lbl.set_justify(Gtk.Justification.CENTER)
         lbl_tmpl = self._ICON_PREVIEWING_TMPL
-        lbl.set_markup(lbl_tmpl % (lib.xml.escape(self._NO_BRUSH_NAME),))
+        lbl.set_markup(lbl_tmpl % (purelib.xml.escape(self._NO_BRUSH_NAME),))
         self.attach(lbl, 0, 1, 1, 1)
         self.brush_name_label = lbl
 
@@ -211,7 +211,7 @@ class BrushIconEditor(Gtk.Grid):
         name = mb.name
         if name is None:
             name = self._NO_BRUSH_NAME
-        self.brush_name_label.set_markup(lbl_tmpl % (lib.xml.escape(name),))
+        self.brush_name_label.set_markup(lbl_tmpl % (purelib.xml.escape(name),))
 
     ## Public subscriber interface
 
@@ -343,7 +343,7 @@ class BrushIconEditor(Gtk.Grid):
         name = brush.name
         if (not valid) or name is None:
             name = self._NO_BRUSH_NAME
-        markup = tmpl % (lib.xml.escape(name),)
+        markup = tmpl % (purelib.xml.escape(name),)
         self.brush_name_label.set_markup(markup)
 
         # TDWs now divide their transform's scale by the HiDPI scale

@@ -13,12 +13,12 @@
 import math
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 import cairo
 
 from .util import clamp
 from .util import draw_marker_circle
-from lib.color import RGBColor, HSVColor
+from purelib.color import RGBColor, HSVColor
 from .bases import IconRenderable
 from .adjbases import ColorAdjusterWidget
 from .adjbases import ColorAdjuster
@@ -26,7 +26,7 @@ from .adjbases import IconRenderableColorAdjusterWidget
 from .adjbases import HueSaturationWheelAdjuster
 from .combined import CombinedAdjusterPage
 
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 
 class HSVSquarePage(CombinedAdjusterPage, IconRenderable):
