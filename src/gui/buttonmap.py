@@ -132,7 +132,7 @@ class ButtonMapping:
     """
 
     def __init__(self):
-        super(ButtonMapping, self).__init__()
+        super().__init__()
         self._mapping = {}
         self._modifiers = []
 
@@ -222,7 +222,7 @@ class ButtonMappingEditor(Gtk.EventBox):
 
     def __init__(self):
         """Initialise."""
-        super(ButtonMappingEditor, self).__init__()
+        super().__init__()
         import gui.application
 
         self.app = gui.application.get_app()

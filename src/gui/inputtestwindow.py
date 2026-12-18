@@ -26,7 +26,7 @@ class InputTestWindow(windowing.SubWindow):
         from gui.application import get_app
 
         app = get_app()
-        super(InputTestWindow, self).__init__(app)
+        super().__init__(app)
         self.last_selected_brush = None
 
         self.set_title(_("Input Device Test"))

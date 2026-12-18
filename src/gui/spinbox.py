@@ -29,7 +29,7 @@ class ItemSpinBox(Gtk.HBox):
     ARROW_SHADOW_TYPE = Gtk.ShadowType.OUT
 
     def __init__(self, model=None, changed_cb=None, value=None):
-        super(ItemSpinBox, self).__init__()
+        super().__init__()
         self._left_button = borderless_button(tooltip=_("Previous item"))
         self._left_button.add(Gtk.Arrow.new(Gtk.ArrowType.LEFT, self.ARROW_SHADOW_TYPE))
         self._left_button.connect("clicked", self._spin_button_clicked, -1)

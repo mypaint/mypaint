@@ -44,7 +44,7 @@ class HistoryPopup(windowing.PopupWindow):
     outside_popup_timeout = 0
 
     def __init__(self, app, model):
-        super(HistoryPopup, self).__init__(app)
+        super().__init__(app)
         # TODO: put the mouse position onto the selected color
         # FIXME: This duplicates stuff from the PopupWindow
         self.set_position(Gtk.WindowPosition.MOUSE)

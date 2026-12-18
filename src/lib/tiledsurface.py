@@ -65,7 +65,7 @@ class _Tile:
     """
 
     def __init__(self, copy_from=None):
-        super(_Tile, self).__init__()
+        super().__init__()
         if copy_from is None:
             self.rgba = np.zeros((N, N, 4), "uint16")
         else:
@@ -107,7 +107,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         looped=False,
         looped_size=(0, 0),
     ):
-        super(MyPaintSurface, self).__init__()
+        super().__init__()
 
         # TODO: pass just what it needs access to, not all of self
         self._backend = mypaintlib.TiledSurface(self)
@@ -1183,7 +1183,7 @@ class Background(Surface):
                 "unsupported background tile size: %dx%d" % (width, height),
             )
 
-        super(Background, self).__init__(
+        super().__init__(
             mipmap_level=0, looped=True, looped_size=(width, height)
         )
         self.load_from_numpy(obj, 0, 0)
@@ -1279,7 +1279,7 @@ class PNGFileUpdateTask:
         save_srgb_chunks=False,
         **kwargs
     ):
-        super(PNGFileUpdateTask, self).__init__()
+        super().__init__()
         self._final_filename = filename
         # Sizes. Save at least one tile to allow empty docs to be written
         if not rect:

@@ -50,7 +50,7 @@ class PixbufList(Gtk.DrawingArea):
         pixbuffunc=lambda x: x,
         idfunc=lambda x: str(id(x)),
     ):
-        super(PixbufList, self).__init__()
+        super().__init__()
 
         if itemlist is not None:
             self.itemlist = itemlist

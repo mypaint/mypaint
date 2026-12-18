@@ -104,7 +104,7 @@ class FrameEditMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
 
     def __init__(self, **kwds):
         """Initialize."""
-        super(FrameEditMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         self._zone = None
         self._orig_frame = None
         self._start_model_pos = None
@@ -416,7 +416,7 @@ class FrameEditOptionsWidget(Gtk.Grid):
     """An options widget for directly editing frame values"""
 
     def __init__(self):
-        super(FrameEditOptionsWidget, self).__init__()
+        super().__init__()
 
         from gui.application import get_app
 

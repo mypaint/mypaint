@@ -595,7 +595,7 @@ class PaintingModeOptionsWidgetBase(Gtk.Grid):
     ]
 
     def __init__(self):
-        super(PaintingModeOptionsWidgetBase, self).__init__()
+        super().__init__()
         self.set_row_spacing(6)
         self.set_column_spacing(6)
         from gui.application import get_app
@@ -672,7 +672,7 @@ class BrushworkModeMixin(InteractionMode):
         :param bool **kwds: Passed through to other __init__s.
 
         """
-        super(BrushworkModeMixin, self).__init__(**kwds)
+        super().__init__(**kwds)
         self.__first_begin = True
         self.__active_brushwork = {}  # {model: Brushwork}
 
@@ -916,7 +916,7 @@ class SingleClickMode(InteractionMode):
     cursor = None
 
     def __init__(self, ignore_modifiers=False, **kwds):
-        super(SingleClickMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         self._button_pressed = None
 
     def enter(self, doc, **kwds):
@@ -991,7 +991,7 @@ class DragMode(InteractionMode):
         prettily.
 
         """
-        super(DragMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         self._tdw_grab_broken_conninfo = None
         self._in_drag = False
         self._reset_drag_state()

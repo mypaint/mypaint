@@ -103,7 +103,7 @@ class HSVSquare(Gtk.VBox, ColorAdjuster):
     __gtype_name__ = "HSVSquare"
 
     def __init__(self):
-        super(HSVSquare, self).__init__()
+        super().__init__()
         self._faces = ["h", "s", "v"]
 
         self.__square = _HSVSquareInnerSquare(self)

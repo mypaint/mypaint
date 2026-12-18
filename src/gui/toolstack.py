@@ -93,7 +93,7 @@ class ToolStack(Gtk.EventBox):
             in its former parent.
 
             """
-            super(ToolStack._Paned, self).__init__()
+            super().__init__()
             self._toolstack = toolstack
             parent = placeholder.get_parent()
             assert parent is not None, "'placeholder' must have a parent"
@@ -210,7 +210,7 @@ class ToolStack(Gtk.EventBox):
             :param toolstack: the ancestor ToolStack
 
             """
-            super(ToolStack._Notebook, self).__init__()
+            super().__init__()
             self._toolstack = toolstack
             assert self._toolstack is not None
             self.set_group_name(self.NOTEBOOK_GROUP_NAME)
@@ -970,7 +970,7 @@ class _ToolWidgetNotebookPage(Gtk.Frame):
     """
 
     def __init__(self):
-        super(_ToolWidgetNotebookPage, self).__init__()
+        super().__init__()
         self.set_shadow_type(Gtk.ShadowType.NONE)
         self.connect("button-press-event", self._event_sink)
         self.connect("button-release-event", self._event_sink)

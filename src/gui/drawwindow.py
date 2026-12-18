@@ -95,7 +95,7 @@ class DrawWindow(Gtk.Window):
     ## Initialization and lifecycle
 
     def __init__(self):
-        super(DrawWindow, self).__init__()
+        super().__init__()
 
         import gui.application
 

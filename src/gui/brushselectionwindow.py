@@ -75,7 +75,7 @@ class BrushList(pixbuflist.PixbufList):
         self.bm = app.brushmanager
         self.group = group
         s = self.ICON_SIZE
-        super(BrushList, self).__init__(
+        super().__init__(
             self.brushes,
             s,
             s,
@@ -210,7 +210,7 @@ class BrushPopupMenu(Gtk.Menu):
     """Pop-up menu for brush actions."""
 
     def __init__(self, bl, brush):
-        super(BrushPopupMenu, self).__init__()
+        super().__init__()
         self._brush = brush
         self._brushlist = bl
         self._app = bl.app
@@ -550,7 +550,7 @@ class BrushGroupsMenu(Gtk.Menu):
     """Dynamic menu containing all the brush groups"""
 
     def __init__(self):
-        super(BrushGroupsMenu, self).__init__()
+        super().__init__()
         from gui.application import get_app
 
         self.app = get_app()
@@ -627,7 +627,7 @@ class BrushGroupsToolItem(widgets.MenuButtonToolItem):
     __gtype_name__ = "MyPaintBrushGroupsToolItem"
 
     def __init__(self):
-        super(BrushGroupsToolItem, self).__init__()
+        super().__init__()
         self.menu = BrushGroupsMenu()
 
 
@@ -641,7 +641,7 @@ class BrushGroupsMenuItem(Gtk.MenuItem):
     __gtype_name__ = "MyPaintBrushGroupsMenuItem"
 
     def __init__(self):
-        super(BrushGroupsMenuItem, self).__init__()
+        super().__init__()
         self._submenu = BrushGroupsMenu()
         self.set_submenu(self._submenu)
         self._submenu.show_all()
