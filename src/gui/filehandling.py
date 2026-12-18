@@ -33,7 +33,6 @@ from lib import mypaintlib
 from lib.gettext import ngettext
 from lib.gettext import C_
 import lib.glib
-from lib.glib import filename_to_str
 import lib.xml
 import lib.feedback
 
@@ -686,7 +685,6 @@ class FileHandler:
         dialog = self.save_dialog
         filename = dialog.get_filename()
         if filename:
-            filename = filename_to_str(filename)
             filename, ext = os.path.splitext(filename)
             if ext:
                 saveformat = self.saveformat_combo.get_active()
@@ -1065,7 +1063,6 @@ class FileHandler:
     def update_preview_cb(self, file_chooser, preview):
         filename = file_chooser.get_preview_filename()
         if filename:
-            filename = filename_to_str(filename)
             pixbuf = helpers.freedesktop_thumbnail(filename)
             if pixbuf:
                 # if pixbuf is smaller than 256px in width, copy it onto
@@ -1129,7 +1126,6 @@ class FileHandler:
             if dialog.run() == Gtk.ResponseType.OK:
                 dialog.hide()
                 filename = dialog.get_filename()
-                filename = filename_to_str(filename)
                 self.open_file(filename, compat_handler=selector.compat_function)
         finally:
             dialog.destroy()
@@ -1173,7 +1169,6 @@ class FileHandler:
             if dialog.run() == Gtk.ResponseType.OK:
                 dialog.hide()
                 filename = dialog.get_filename()
-                filename = filename_to_str(filename)
                 self.app.scratchpad_filename = filename
                 self.open_scratchpad(filename)
         finally:
@@ -1221,7 +1216,6 @@ class FileHandler:
             dialog.destroy()
 
         if filenames:
-            filenames = [filename_to_str(f) for f in filenames]
             self.import_layers(filenames)
 
     def save_cb(self, action):
@@ -1288,7 +1282,6 @@ class FileHandler:
                 filename = dialog.get_filename()
                 if filename is None:
                     continue
-                filename = filename_to_str(filename)
                 name, ext = os.path.splitext(filename)
                 saveformat = self.saveformat_combo.get_active()
 
