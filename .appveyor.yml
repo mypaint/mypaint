@@ -59,7 +59,7 @@ for:
       - .travis.yml
       - '**/*.md'
       - '**/*.txt'
-      - flatpak/**
+      - build-aux/flatpak/**
       - doc/**
 
 #---------------------------------#
@@ -73,18 +73,18 @@ install:
 # Upgrade msys2 environment
   - pacman --noconfirm -Syuu
   - pacman --noconfirm -Suu
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh installdeps
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh installdeps
 
 build_script:
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh build
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh build
 
 test_script:
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh doctest
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh tests
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh doctest
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh tests
 
 after_test:
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh clean
-  - bash %APPVEYOR_BUILD_FOLDER%\windows\msys2-build.sh bundle
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh clean
+  - bash %APPVEYOR_BUILD_FOLDER%\build-aux\windows\msys2-build.sh bundle
 
 
 #---------------------------------#
