@@ -20,7 +20,6 @@ import math
 import os
 import re
 import logging
-from io import open
 
 from lib.gibindings import Gdk
 from lib.gibindings import Gtk
