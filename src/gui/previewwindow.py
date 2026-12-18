@@ -217,7 +217,7 @@ class PreviewTool(SizedVBoxToolWidget):
     ## Method defs
 
     def __init__(self):
-        super(SizedVBoxToolWidget, self).__init__()
+        super().__init__()
         from gui.application import get_app
 
         app = get_app()
