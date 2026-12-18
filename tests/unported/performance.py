@@ -342,41 +342,45 @@ if __name__ == "__main__":
             profile.dump_stats(sys.argv[3])
         sys.exit(0)
 
-    from optparse import OptionParser
+    from argparse import ArgumentParser
 
-    parser = OptionParser("usage: %prog [options] [test1 test2 test3 ...]")
-    parser.add_option(
+    parser = ArgumentParser(usage="%(prog)s [options] [test1 test2 test3 ...]")
+    parser.add_argument(
         "-a", "--all", action="store_true", default=False, help="run all tests"
     )
-    parser.add_option(
+    parser.add_argument(
         "-l",
         "--list",
         action="store_true",
         default=False,
         help="list all available tests",
     )
-    parser.add_option(
+    parser.add_argument(
         "-c",
         "--count",
         metavar="N",
-        type="int",
+        type=int,
         default=3,
         help="number of repetitions (default: 3)",
     )
-    parser.add_option(
+    parser.add_argument(
         "-p",
         "--profile",
         metavar="PREFIX",
         help="dump cProfile info to PREFIX_TESTNAME_N.pstats",
     )
-    parser.add_option(
+    parser.add_argument(
         "-s",
         "--show-profile",
         action="store_true",
         default=False,
         help="run cProfile, gprof2dot.py and show last result",
     )
-    options, tests = parser.parse_args()
+    parser.add_argument(
+        "tests", nargs="*", metavar="TEST", help="test to run (see --list)"
+    )
+    options = parser.parse_args()
+    tests = options.tests
 
     if options.list:
         for name in sorted(all_tests.keys()):
