@@ -37,11 +37,6 @@ Copyright: Released into the Public Domain
 License: public-domain
   Copyright released by holders.
 
-Files: glade/icons/*
-Copyright: Copyright 2011-2013 Martin Renold and the MyPaint Development Team
-  Adapted from icons in the Glade gistribution itself.
-License: GPL-2
-
 Files: brushes/*
 Copyright: Copyright 2011-2013 Martin Renold and the MyPaint Development Team
   .
