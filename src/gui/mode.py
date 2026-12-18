@@ -244,9 +244,6 @@ class InteractionMode(metaclass=ModeRegistry):
         """
         return ""
 
-    def __unicode__(self):
-        return self.get_name()
-
     ## Associated action
 
     def get_action(self):
