@@ -657,15 +657,7 @@ class BrushManager:
         """
 
         with zipfile.ZipFile(path) as zf:
-
-            # In Py2, when the entry was saved without the 0x800 flag
-            # namelist() will return it as bytes, not str.  We only
-            # want Unicode strings.
-            names = []
-            for name in zf.namelist():
-                if isinstance(name, bytes):
-                    name = name.decode("utf-8")
-                names.append(name)
+            names = zf.namelist()
 
             readme = None
             if _BRUSHPACK_README in names:
