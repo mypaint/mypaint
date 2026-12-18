@@ -17,14 +17,14 @@ import gc
 import logging
 import sys
 
-from lib.gibindings import GdkPixbuf
-from lib.gettext import C_
+from purelib.gibindings import GdkPixbuf
+from purelib.gettext import C_
 
-from . import mypaintlib
-import lib.pixbuf
-import lib.glib
-from lib.pycompat import PY2
-from lib.pycompat import unicode
+from platlib import mypaintlib
+import purelib.pixbuf
+import purelib.glib
+from purelib.pycompat import PY2
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -295,13 +295,13 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
 
     """
 
-    uri = lib.glib.filename_to_uri(os.path.abspath(filename))
+    uri = purelib.glib.filename_to_uri(os.path.abspath(filename))
     logger.debug("thumb: uri=%r", uri)
     if not isinstance(uri, bytes):
         uri = uri.encode("utf-8")
     file_hash = hashlib.md5(uri).hexdigest()
 
-    cache_dir = lib.glib.get_user_cache_dir()
+    cache_dir = purelib.glib.get_user_cache_dir()
     base_directory = os.path.join(cache_dir, "thumbnails")
 
     directory = os.path.join(base_directory, "normal")
@@ -334,7 +334,7 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
         if pixbuf or force or (not os.path.isfile(fn)):
             continue
         try:
-            pixbuf = lib.pixbuf.load_from_file(fn)
+            pixbuf = purelib.pixbuf.load_from_file(fn)
         except Exception as e:
             logger.warning(
                 "thumb: cache file %r looks corrupt (%r). " "It will be regenerated.",
@@ -363,7 +363,7 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
                 "tEXt::Thumb::URI": uri,
             }
             logger.debug("thumb: png_opts=%r", png_opts)
-            lib.pixbuf.save(pixbuf, tb_filename_large, type="png", **png_opts)
+            purelib.pixbuf.save(pixbuf, tb_filename_large, type="png", **png_opts)
             logger.debug(
                 "thumb: saved large (256x256) thumbnail to %r",
                 tb_filename_large,
@@ -371,7 +371,7 @@ def freedesktop_thumbnail(filename, pixbuf=None, force=False):
             # save normal size too, in case some implementations don't
             # bother with large thumbnails
             pixbuf_normal = scale_proportionally(pixbuf, 128, 128)
-            lib.pixbuf.save(pixbuf_normal, tb_filename_normal, type="png", **png_opts)
+            purelib.pixbuf.save(pixbuf_normal, tb_filename_normal, type="png", **png_opts)
             logger.debug(
                 "thumb: saved normal (128x128) thumbnail to %r",
                 tb_filename_normal,
@@ -408,7 +408,7 @@ def get_pixbuf(filename):
         thumb_entry = "Thumbnails/thumbnail.png"
         try:
             with zipfile.ZipFile(filename) as orazip:
-                pixbuf = lib.pixbuf.load_from_zipfile(orazip, thumb_entry)
+                pixbuf = purelib.pixbuf.load_from_zipfile(orazip, thumb_entry)
         except Exception:
             logger.exception(
                 "Failed to read %r entry of %r",
@@ -431,7 +431,7 @@ def get_pixbuf(filename):
         return pixbuf
     else:
         try:
-            return lib.pixbuf.load_from_file(filename)
+            return purelib.pixbuf.load_from_file(filename)
         except Exception:
             logger.exception(
                 "Failed to load thumbnail pixbuf from %r",

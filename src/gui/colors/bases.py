@@ -11,7 +11,7 @@
 
 import logging
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 import cairo
 
 logger = logging.getLogger(__name__)

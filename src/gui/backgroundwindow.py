@@ -16,16 +16,16 @@ import sys
 import logging
 
 from gettext import gettext as _
-from lib.gibindings import Gtk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
 
 from . import pixbuflist
 from . import windowing
-from lib import tiledsurface
-from lib import helpers
-import lib.pixbuf
-from lib.pycompat import unicode
-from lib.pycompat import xrange
+from purelib import tiledsurface
+from purelib import helpers
+import purelib.pixbuf
+from purelib.pycompat import unicode
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +125,7 @@ class BackgroundWindow(windowing.Dialog):
             BACKGROUNDS_SUBDIR,
             DEFAULT_BACKGROUND,
         )
-        lib.pixbuf.save(pixbuf, path, "png")
+        purelib.pixbuf.save(pixbuf, path, "png")
         self.hide()
 
     def set_background(self, pixbuf):
@@ -144,7 +144,7 @@ class BackgroundWindow(windowing.Dialog):
             if not os.path.exists(filename):
                 break
             i += 1
-        lib.pixbuf.save(pixbuf, filename, "png")
+        purelib.pixbuf.save(pixbuf, filename, "png")
         self.bgl.backgrounds.append(pixbuf)
         self.bgl.update()
         self.bgl.set_selected(pixbuf)

@@ -20,10 +20,10 @@ which are exposed on POSIX platforms.
 
 ## Imports
 
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import GdkPixbuf
 
-import lib.fileutils
-import lib.feedback
+import purelib.fileutils
+import purelib.feedback
 
 import logging
 import os
@@ -93,7 +93,7 @@ def load_from_file(filename, progress=None, image_type=None):
 
     :param unicode filename: name of the file to open and read
     :param progress: Provides UI feedback. Must be unsized or None.
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param image_type: type of image expected from the file
     :type image_type: str | None
     :rtype: GdkPixbuf.Pixbuf
@@ -105,7 +105,7 @@ def load_from_file(filename, progress=None, image_type=None):
 
     """
     if not progress:
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
 
     with open(filename, "rb") as fp:
         st_buf = os.stat(filename)
@@ -122,7 +122,7 @@ def load_from_stream(fp, progress=None, image_type=None):
 
     :param fp: file-like object opened for reading
     :param progress: Provides UI feedback. Must be sized (expected bytes).
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param image_type: type of image to be expected from the data stream
     :type image_type: str | None
     :rtype: GdkPixbuf.Pixbuf
@@ -162,7 +162,7 @@ def load_from_zipfile(datazip, filename, progress=None, image_type=None):
     :param zipfile.ZipFile datazip: ZipFile object opened for extracting
     :param unicode filename: pixbuf entry (file name) in the zipfile
     :param progress: Provides UI feedback. Must be unsized or None.
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param image_type: type of image expected from the file
     :type image_type: str | None
     :rtype: GdkPixbuf.Pixbuf
@@ -176,7 +176,7 @@ def load_from_zipfile(datazip, filename, progress=None, image_type=None):
 
     """
     if not progress:
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
     if progress.items is not None:
         raise ValueError("progress argument must be unsized")
 

@@ -17,12 +17,12 @@ import weakref
 from gettext import gettext as _
 from logging import getLogger
 
-import lib.layer
-import lib.layer.data
+import purelib.layer
+import purelib.layer.data
 from . import helpers
-from lib.observable import event
-import lib.stroke
-from lib.pycompat import unicode
+from purelib.observable import event
+import purelib.stroke
+from purelib.pycompat import unicode
 
 logger = getLogger(__name__)
 
@@ -164,7 +164,7 @@ class Command(object):
     be constructed as an incomplete description of work to be performed
     interactively, and record the work as it proceeds. In this second
     case, the UI code *must* ensure that the work being done is
-    committed to the document (via `lib.document.Document.redo()`) when
+    committed to the document (via `purelib.document.Document.redo()`) when
     it resuests that input is flushed.
 
     This class is the base for all commands.  Subclasses must implement
@@ -182,7 +182,7 @@ class Command(object):
     def __init__(self, doc, **kwargs):
         """Constructor
 
-        :param lib.document.Document doc: the model to be changed
+        :param purelib.document.Document doc: the model to be changed
         :param **kwargs: Initial description of the work to be done
         """
         super(Command, self).__init__()
@@ -262,11 +262,11 @@ class Brushwork(Command):
         """Initializes as an active brushwork command
 
         :param doc: document being updated
-        :type doc: lib.document.Document
+        :type doc: purelib.document.Document
         :param tuple layer_path: path of the layer to affect within doc
         :param unicode description: Descriptive name for this brushwork
         :param bool abrupt_start: Reset brush & dwell before starting
-        :param lib.layer.data.SimplePaintingLayer layer: explicit target layer
+        :param purelib.layer.data.SimplePaintingLayer layer: explicit target layer
 
         The Brushwork command is created as an active command which can
         be used for capturing brushstrokes. Recording must be stopped
@@ -413,7 +413,7 @@ class Brushwork(Command):
         assert self._stroke_seq is None
         self._sshot_before = layer.save_snapshot()
         self._time_before = model.unsaved_painting_time
-        self._stroke_seq = lib.stroke.Stroke()
+        self._stroke_seq = purelib.stroke.Stroke()
         self._stroke_seq.start_recording(model.brush)
         assert self._sshot_after is None
         self._recording_started = True
@@ -571,7 +571,7 @@ class FloodFill(Command):
 
         :param doc: the current active document
         :param fill_args: common fill parameters bundled up
-        :type fill_args: lib.floodfill.FloodFillArguments
+        :type fill_args: purelib.floodfill.FloodFillArguments
         :param sample_merged: fill w. visual reference to the full layer stack
         :param src_path: Path to the source layer, or None if the active layer
         :param make_new_layer: Whether a new layer should be created
@@ -601,7 +601,7 @@ class FloodFill(Command):
         if self.make_new_layer:
             # Write to a new layer
             assert self.new_layer is None
-            nl = lib.layer.PaintingLayer()
+            nl = purelib.layer.PaintingLayer()
             self.new_layer = nl
             path = layers.get_current_path()
             path = layers.path_above(path, insert=1)
@@ -985,7 +985,7 @@ class AddLayer(Command):
         doc,
         insert_path,
         name=None,
-        layer_class=lib.layer.PaintingLayer,
+        layer_class=purelib.layer.PaintingLayer,
         layer=None,
         is_import=False,
         **kwds
@@ -1047,7 +1047,7 @@ class RemoveLayer(Command):
                 logger.debug("Replacing removed layer")
                 repl = self._replacement_layer
                 if repl is None:
-                    repl = lib.layer.PaintingLayer()
+                    repl = purelib.layer.PaintingLayer()
                     self._replacement_layer = repl
                     repl.name = layers.get_unique_name(repl)
                 layers.append(repl)
@@ -1111,7 +1111,7 @@ class MoveLayer(Command):
         """Initializes, as an active layer move command
 
         :param doc: document to be moved
-        :type doc: lib.document.Document
+        :type doc: purelib.document.Document
         :param layer_path: path of the layer to affect within doc
         :param float x0: Reference point X coordinate
         :param float y0: Reference point Y coordinate
@@ -1284,7 +1284,7 @@ class RestackLayer(Command):
         src_path = tuple(src_path)
         targ_path = tuple(targ_path)
         rootstack = self.doc.layer_stack
-        if lib.layer.path_startswith(targ_path, src_path):
+        if purelib.layer.path_startswith(targ_path, src_path):
             raise ValueError(
                 "Target path %r is inside source path %r" % (targ_path, src_path)
             )
@@ -1307,7 +1307,7 @@ class RestackLayer(Command):
         affected = []
         oldcurrent = rootstack.current
         # Replace src with a placeholder
-        placeholder = lib.layer.PlaceholderLayer(name="moving")
+        placeholder = purelib.layer.PlaceholderLayer(name="moving")
         src = rootstack.deepget(src_path)
         src_parent = rootstack.deepget(src_path[:-1])
         src_index = src_path[-1]
@@ -1316,7 +1316,7 @@ class RestackLayer(Command):
         # Do the insert
         targ_index = targ_path[-1]
         targ_parent = rootstack.deepget(targ_path[:-1])
-        if isinstance(targ_parent, lib.layer.LayerStack):
+        if isinstance(targ_parent, purelib.layer.LayerStack):
             targ_parent.insert(targ_index, src)
         else:
             # The target path is a nonexistent path one level deeper
@@ -1325,7 +1325,7 @@ class RestackLayer(Command):
             assert len(targ_path) > 1
             targ_parent_index = targ_path[-2]
             targ_gparent = rootstack.deepget(targ_path[:-2])
-            container = lib.layer.LayerStack()
+            container = purelib.layer.LayerStack()
             container.name = rootstack.get_unique_name(container)
             targ_gparent[targ_parent_index] = container
             container.append(src)
@@ -1540,7 +1540,7 @@ class SetLayerMode(Command):
 
     @property
     def display_name(self):
-        info = lib.modes.MODE_STRINGS.get(self._new_mode)
+        info = purelib.modes.MODE_STRINGS.get(self._new_mode)
         name = info and info[0] or _("Unknown Mode")
         return _("Set Layer Mode: %s") % (name,)
 

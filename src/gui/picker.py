@@ -18,12 +18,12 @@ with a rather wide scope.
 ## Imports
 from gui.tileddrawwidget import TiledDrawWidget
 from gui.document import Document
-from lib.gettext import C_
+from purelib.gettext import C_
 import gui.cursor
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
 import abc
 import logging

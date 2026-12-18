@@ -11,15 +11,15 @@
 """Common dialog functions"""
 
 ## Imports
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
 
 from gettext import gettext as _
 from fnmatch import fnmatch
 
 from . import widgets
-from lib.color import RGBColor
+from purelib.color import RGBColor
 from . import uicolor
 
 ## Module constants

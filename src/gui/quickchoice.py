@@ -12,7 +12,7 @@
 
 import abc
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 from .pixbuflist import PixbufList
 from . import brushmanager
@@ -20,9 +20,9 @@ from . import brushselectionwindow
 from . import widgets
 from . import spinbox
 from . import windowing
-from lib.observable import event
+from purelib.observable import event
 import gui.colortools
-from lib.pycompat import add_metaclass
+from purelib.pycompat import add_metaclass
 
 ## Module consts
 

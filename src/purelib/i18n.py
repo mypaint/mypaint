@@ -21,7 +21,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-USER_LOCALE_PREF = "lib.i18n.userlocale"
+USER_LOCALE_PREF = "purelib.i18n.userlocale"
 
 
 def getdefaultlocale():

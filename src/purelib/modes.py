@@ -9,7 +9,7 @@
 """Layer mode constants"""
 
 from gettext import gettext as _
-import lib.mypaintlib
+import platlib.mypaintlib
 
 #: Additional pass-through mode for layer groups (not saved, but reflected
 #: into other flags which are saved)
@@ -17,7 +17,7 @@ PASS_THROUGH_MODE = -1
 
 
 #: Valid modes for all layers
-STANDARD_MODES = tuple(range(lib.mypaintlib.NumCombineModes))
+STANDARD_MODES = tuple(range(platlib.mypaintlib.NumCombineModes))
 
 
 #: Extra modes valid only for sub-stacks (groups)
@@ -25,7 +25,7 @@ STACK_MODES = (PASS_THROUGH_MODE,)
 
 
 #: The default layer combine mode - overridable
-_DEFAULT_MODE = lib.mypaintlib.CombineSpectralWGM
+_DEFAULT_MODE = platlib.mypaintlib.CombineSpectralWGM
 
 
 def set_default_mode(mode):
@@ -46,32 +46,32 @@ MODE_STRINGS = {
         _("Group contents apply directly to the group's backdrop"),
     ),
     # Standard blend modes (using src-over compositing)
-    lib.mypaintlib.CombineNormal: (
+    platlib.mypaintlib.CombineNormal: (
         _("Normal"),
         _("The top layer only, without blending colors."),
     ),
-    lib.mypaintlib.CombineSpectralWGM: (
+    platlib.mypaintlib.CombineSpectralWGM: (
         _("Pigment"),
         _(
             "Similar to mixing actual pigments by upsampling "
             "to 10 spectral channels."
         ),
     ),
-    lib.mypaintlib.CombineMultiply: (
+    platlib.mypaintlib.CombineMultiply: (
         _("Multiply"),
         _(
             "Similar to loading two slides into a projector and "
             "projecting the combined result."
         ),
     ),
-    lib.mypaintlib.CombineScreen: (
+    platlib.mypaintlib.CombineScreen: (
         _("Screen"),
         _(
             "Like shining two separate slide projectors onto a screen "
             "simultaneously. This is the inverse of 'Multiply'."
         ),
     ),
-    lib.mypaintlib.CombineOverlay: (
+    platlib.mypaintlib.CombineOverlay: (
         _("Overlay"),
         _(
             "Overlays the backdrop with the top layer, preserving the "
@@ -79,15 +79,15 @@ MODE_STRINGS = {
             "of 'Hard Light'."
         ),
     ),
-    lib.mypaintlib.CombineDarken: (
+    platlib.mypaintlib.CombineDarken: (
         _("Darken"),
         _("The top layer is used where it is darker than " "the backdrop."),
     ),
-    lib.mypaintlib.CombineLighten: (
+    platlib.mypaintlib.CombineLighten: (
         _("Lighten"),
         _("The top layer is used where it is lighter than " "the backdrop."),
     ),
-    lib.mypaintlib.CombineColorDodge: (
+    platlib.mypaintlib.CombineColorDodge: (
         _("Dodge"),
         _(
             "Brightens the backdrop using the top layer. The effect is "
@@ -95,7 +95,7 @@ MODE_STRINGS = {
             "name which is used for improving contrast in shadows."
         ),
     ),
-    lib.mypaintlib.CombineColorBurn: (
+    platlib.mypaintlib.CombineColorBurn: (
         _("Burn"),
         _(
             "Darkens the backdrop using the top layer. The effect looks "
@@ -103,45 +103,45 @@ MODE_STRINGS = {
             "name which is used for reducing over-bright highlights."
         ),
     ),
-    lib.mypaintlib.CombineHardLight: (
+    platlib.mypaintlib.CombineHardLight: (
         _("Hard Light"),
         _("Similar to shining a harsh spotlight onto the backdrop."),
     ),
-    lib.mypaintlib.CombineSoftLight: (
+    platlib.mypaintlib.CombineSoftLight: (
         _("Soft Light"),
         _("Like shining a diffuse spotlight onto the backdrop."),
     ),
-    lib.mypaintlib.CombineDifference: (
+    platlib.mypaintlib.CombineDifference: (
         _("Difference"),
         _("Subtracts the darker color from the lighter of the two."),
     ),
-    lib.mypaintlib.CombineExclusion: (
+    platlib.mypaintlib.CombineExclusion: (
         _("Exclusion"),
         _("Similar to the 'Difference' mode, but lower in contrast."),
     ),
     # Nonseparable blend modes (with src-over compositing)
-    lib.mypaintlib.CombineHue: (
+    platlib.mypaintlib.CombineHue: (
         _("Hue"),
         _(
             "Combines the hue of the top layer with the saturation and "
             "luminosity of the backdrop."
         ),
     ),
-    lib.mypaintlib.CombineSaturation: (
+    platlib.mypaintlib.CombineSaturation: (
         _("Saturation"),
         _(
             "Applies the saturation of the top layer's colors to the "
             "hue and luminosity of the backdrop."
         ),
     ),
-    lib.mypaintlib.CombineColor: (
+    platlib.mypaintlib.CombineColor: (
         _("Color"),
         _(
             "Applies the hue and saturation of the top layer to the "
             "luminosity of the backdrop."
         ),
     ),
-    lib.mypaintlib.CombineLuminosity: (
+    platlib.mypaintlib.CombineLuminosity: (
         _("Luminosity"),
         _(
             "Applies the luminosity of the top layer to the hue and "
@@ -149,32 +149,32 @@ MODE_STRINGS = {
         ),
     ),
     # Compositing operators (using normal blend mode)
-    lib.mypaintlib.CombineLighter: (
+    platlib.mypaintlib.CombineLighter: (
         _("Plus"),
         _("This layer and its backdrop are simply added together."),
     ),
-    lib.mypaintlib.CombineDestinationIn: (
+    platlib.mypaintlib.CombineDestinationIn: (
         _("Destination In"),
         _(
             "Uses the backdrop only where this layer covers it. "
             "Everything else is ignored."
         ),
     ),
-    lib.mypaintlib.CombineDestinationOut: (
+    platlib.mypaintlib.CombineDestinationOut: (
         _("Destination Out"),
         _(
             "Uses the backdrop only where this layer doesn't cover it. "
             "Everything else is ignored."
         ),
     ),
-    lib.mypaintlib.CombineSourceAtop: (
+    platlib.mypaintlib.CombineSourceAtop: (
         _("Source Atop"),
         _(
             "Source which overlaps the destination, replaces the destination. "
             "Destination is placed elsewhere."
         ),
     ),
-    lib.mypaintlib.CombineDestinationAtop: (
+    platlib.mypaintlib.CombineDestinationAtop: (
         _("Destination Atop"),
         _(
             "Destination which overlaps the source replaces the source. "
@@ -188,24 +188,24 @@ for mode in STANDARD_MODES + STACK_MODES:
 
 #: Name to layer combine mode lookup used when loading OpenRaster
 ORA_MODES_BY_OPNAME = {
-    lib.mypaintlib.combine_mode_get_info(mode)["name"]: mode
-    for mode in range(lib.mypaintlib.NumCombineModes)
+    platlib.mypaintlib.combine_mode_get_info(mode)["name"]: mode
+    for mode in range(platlib.mypaintlib.NumCombineModes)
 }
 
 
 #: Layer modes which sometimes lower the alpha of their backdrop
 MODES_DECREASING_BACKDROP_ALPHA = {
     m
-    for m in range(lib.mypaintlib.NumCombineModes)
-    if lib.mypaintlib.combine_mode_get_info(m).get("can_decrease_alpha")
+    for m in range(platlib.mypaintlib.NumCombineModes)
+    if platlib.mypaintlib.combine_mode_get_info(m).get("can_decrease_alpha")
 }
 
 
 #: Layer modes which, even with alpha==0, sometimes alter their backdrops
 MODES_EFFECTIVE_AT_ZERO_ALPHA = {
     m
-    for m in range(lib.mypaintlib.NumCombineModes)
-    if lib.mypaintlib.combine_mode_get_info(m).get("zero_alpha_has_effect")
+    for m in range(platlib.mypaintlib.NumCombineModes)
+    if platlib.mypaintlib.combine_mode_get_info(m).get("zero_alpha_has_effect")
 }
 
 
@@ -213,6 +213,6 @@ MODES_EFFECTIVE_AT_ZERO_ALPHA = {
 #: if their own alpha is zero.
 MODES_CLEARING_BACKDROP_AT_ZERO_ALPHA = {
     m
-    for m in range(lib.mypaintlib.NumCombineModes)
-    if lib.mypaintlib.combine_mode_get_info(m).get("zero_alpha_clears_backdrop")
+    for m in range(platlib.mypaintlib.NumCombineModes)
+    if platlib.mypaintlib.combine_mode_get_info(m).get("zero_alpha_clears_backdrop")
 }

@@ -23,32 +23,35 @@ from datetime import datetime
 from collections import namedtuple
 import json
 import logging
-from lib.fileutils import safename
-from lib.naming import make_unique_name
+from purelib.fileutils import safename
+from purelib.naming import make_unique_name
 
-from lib.gibindings import GObject
-from lib.gibindings import GLib
+from purelib.gibindings import GObject
+from purelib.gibindings import GLib
 
-import lib.meta
-import lib.helpers as helpers
-import lib.fileutils as fileutils
-import lib.tiledsurface as tiledsurface
-import lib.command as command
-import lib.layer as layer
-import lib.brush as brush
-from lib.observable import event
-from lib.observable import ObservableDict
-import lib.pixbuf
-from lib.cache import DEFAULT_CACHE_SIZE
-from lib.errors import FileHandlingError
-from lib.errors import AllocationError
-import lib.idletask
-from lib.gettext import C_
-import lib.xml
-import lib.glib
-import lib.feedback
-import lib.layervis
-from lib.pycompat import unicode
+import platlib.mypaintlib
+
+
+import purelib.meta
+import purelib.helpers as helpers
+import purelib.fileutils as fileutils
+import purelib.tiledsurface as tiledsurface
+import purelib.command as command
+import purelib.layer as layer
+import purelib.brush as brush
+from purelib.observable import event
+from purelib.observable import ObservableDict
+import purelib.pixbuf
+from purelib.cache import DEFAULT_CACHE_SIZE
+from purelib.errors import FileHandlingError
+from purelib.errors import AllocationError
+import purelib.idletask
+from purelib.gettext import C_
+import purelib.xml
+import purelib.glib
+import purelib.feedback
+import purelib.layervis
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -78,17 +81,17 @@ _ERROR_SEE_LOGS_LINE = C_(
 
 # OpenRaster dialect consts
 
-_ORA_MYPAINT_VERSION = "{%s}version" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+_ORA_MYPAINT_VERSION = "{%s}version" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
 
-_ORA_FRAME_ACTIVE_ATTR = "{%s}frame-active" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+_ORA_FRAME_ACTIVE_ATTR = "{%s}frame-active" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
 
 _ORA_UNSAVED_PAINTING_TIME_ATTR = "{%s}unsaved-painting-time" % (
-    lib.xml.OPENRASTER_MYPAINT_NS,
+    purelib.xml.OPENRASTER_MYPAINT_NS,
 )
 
-_ORA_JSON_SETTINGS_ATTR = "{%s}json-settings" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+_ORA_JSON_SETTINGS_ATTR = "{%s}json-settings" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
 
-_ORA_EOTF_ATTR = "{%s}eotf" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+_ORA_EOTF_ATTR = "{%s}eotf" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
 
 
 _ORA_JSON_SETTINGS_ZIP_PATH = "data/mypaint-settings.json"
@@ -165,7 +168,7 @@ class AutosaveInfo(namedtuple("AutosaveInfo", _AUTOSAVE_INFO_FIELDS)):
                 num_layers = max(0, len(image_elem.findall(".//layer")) - 1)
         thumbnail = None
         if os.path.exists(thumbnail_path):
-            thumbnail = lib.pixbuf.load_from_file(thumbnail_path)
+            thumbnail = purelib.pixbuf.load_from_file(thumbnail_path)
         cache_in_use = False
         cache_dir_path = os.path.dirname(path)
         activity_file_path = os.path.join(cache_dir_path, CACHE_ACTIVITY_FILE)
@@ -192,7 +195,7 @@ class AutosaveInfo(namedtuple("AutosaveInfo", _AUTOSAVE_INFO_FIELDS)):
         :rtype: unicode
 
         """
-        fmt_time = lib.helpers.fmt_time_period_abbr
+        fmt_time = purelib.helpers.fmt_time_period_abbr
         unsaved_time_str = fmt_time(self.unsaved_painting_time)
         last_modif_dt = (datetime.now() - self.last_modified).seconds
         # TODO: Look into whether breaking out these strings causes problems
@@ -283,7 +286,7 @@ class Document(object):
     ):
         """Initialize
 
-        :param brushinfo: the lib.brush.BrushInfo instance to use
+        :param brushinfo: the purelib.brush.BrushInfo instance to use
         :param painting_only: only use painting layers
         :param cache_dir: use an existing cache dir
         :param cache_size: size of the layer render cache
@@ -330,7 +333,7 @@ class Document(object):
         self._autosave_countdown_id = None
         self._autosave_dirty = False
         if (not painting_only) and self._owns_cache_dir:
-            self._autosave_processor = lib.idletask.Processor()
+            self._autosave_processor = purelib.idletask.Processor()
             self.command_stack.stack_updated += self._command_stack_updated_cb
             self.effective_bbox_changed += self._effective_bbox_changed_cb
 
@@ -345,7 +348,7 @@ class Document(object):
         self.sync_pending_changes += self._settings_sync_pending_changes_cb
 
         #: Sets of layer-views, identified by name.
-        self._layer_view_manager = lib.layervis.LayerViewManager(self)
+        self._layer_view_manager = purelib.layervis.LayerViewManager(self)
 
         # And begin in a known state
         self.clear()
@@ -365,7 +368,7 @@ class Document(object):
     def layer_stack(self):
         """The root of the layer stack tree
 
-        See also `lib.layer.RootLayerStack`.
+        See also `purelib.layer.RootLayerStack`.
         """
         # TODO: rename or alias this to just "layers" one day.
         return self._layers
@@ -449,7 +452,7 @@ class Document(object):
         """The document-specific settings dict.
 
         :returns: dict-like object that can be monitored for simple changes.
-        :rtype: lib.observable.ObservableDict
+        :rtype: purelib.observable.ObservableDict
 
         The settings dict is conserved when saving and loading
         OpenRaster files. Note however that a round-trip converts
@@ -568,7 +571,7 @@ class Document(object):
             return
         if not self._autosave_backups:
             return
-        interval = lib.helpers.clamp(self.autosave_interval, 5, 300)
+        interval = purelib.helpers.clamp(self.autosave_interval, 5, 300)
         self._autosave_countdown_id = GLib.timeout_add_seconds(
             interval=interval,
             function=self._autosave_countdown_cb,
@@ -622,7 +625,7 @@ class Document(object):
         # Mimetype entry
         manifest = set()
         with open(os.path.join(oradir, "mimetype"), "w") as fp:
-            fp.write(lib.xml.OPENRASTER_MEDIA_TYPE)
+            fp.write(purelib.xml.OPENRASTER_MEDIA_TYPE)
         manifest.add("mimetype")
         # Dimensions
         image_bbox = tuple(self.get_bbox())
@@ -643,7 +646,7 @@ class Document(object):
         image_elem = ET.Element("image")
         image_elem.attrib["w"] = str(w0)
         image_elem.attrib["h"] = str(h0)
-        image_elem.attrib[_ORA_EOTF_ATTR] = str(lib.eotf.eotf())
+        image_elem.attrib[_ORA_EOTF_ATTR] = str(purelib.eotf.eotf())
         frame_active_value = "true" if self.frame_enabled else "false"
         image_elem.attrib[_ORA_FRAME_ACTIVE_ATTR] = frame_active_value
         image_elem.append(root_elem)
@@ -662,7 +665,7 @@ class Document(object):
             image_elem.attrib[_ORA_JSON_SETTINGS_ATTR] = settings_file_rel
             manifest.add(settings_file_rel)
         # Store version of MyPaint the file was saved with
-        image_elem.attrib[_ORA_MYPAINT_VERSION] = lib.meta.MYPAINT_VERSION
+        image_elem.attrib[_ORA_MYPAINT_VERSION] = purelib.meta.MYPAINT_VERSION
         # Thumbnail generation.
         rootstack_sshot = self.layer_stack.save_snapshot()
         rootstack_clone = layer.RootLayerStack(doc=None)
@@ -706,8 +709,8 @@ class Document(object):
         assert not self._painting_only
         thumbnail = rootstack.render_thumbnail(bbox)
         tmpname = filename + ".TMP"
-        lib.pixbuf.save(thumbnail, tmpname)
-        lib.fileutils.replace(tmpname, filename)
+        purelib.pixbuf.save(thumbnail, tmpname)
+        purelib.fileutils.replace(tmpname, filename)
         return False
 
     def _autosave_stackxml_cb(self, image_elem, filename):
@@ -718,12 +721,12 @@ class Document(object):
 
         """
         assert not self._painting_only
-        lib.xml.indent_etree(image_elem)
+        purelib.xml.indent_etree(image_elem)
         tmpname = filename + ".TMP"
         with open(tmpname, "wb") as xml_fp:
             xml = ET.tostring(image_elem, encoding="UTF-8")
             xml_fp.write(xml)
-        lib.fileutils.replace(tmpname, filename)
+        purelib.fileutils.replace(tmpname, filename)
         return False
 
     def _autosave_settings_cb(self, settings, filename):
@@ -739,7 +742,7 @@ class Document(object):
         tmpname = filename + ".TMP"
         with open(tmpname, "wb") as fp:
             fp.write(json_data)
-        lib.fileutils.replace(tmpname, filename)
+        purelib.fileutils.replace(tmpname, filename)
 
     def _autosave_cleanup_cb(self, oradir, manifest):
         """Autosaved backup task: final cleanup task"""
@@ -937,7 +940,7 @@ class Document(object):
         self.layer_view_manager.clear()
         self._layers.symmetry_unset = True
         self._layers.set_symmetry_state(
-            False, (0, 0), lib.mypaintlib.SymmetryVertical, 2, 0
+            False, (0, 0), platlib.mypaintlib.SymmetryVertical, 2, 0
         )
         prev_area = self.get_full_redraw_bbox()
         if self._owns_cache_dir:
@@ -1040,9 +1043,9 @@ class Document(object):
         """Flood-fills a point on the current layer with a color
 
         :param fill_args: fill arguments object
-        :type fill_args: lib.floodfill.FloodFillArguments
+        :type fill_args: purelib.floodfill.FloodFillArguments
         :param view_bbox: Bounding box of the view, restricts fill if present
-        :type view_bbox: lib.helpers.Rect
+        :type view_bbox: purelib.helpers.Rect
         :param sample_merged: Use all visible layers when sampling
         :type sample_merged: bool
         :param src_path: Path to layer used as reference (if not active layer)
@@ -1141,7 +1144,7 @@ class Document(object):
         :param bool flush: if this is False, the flush is optional too
         :param **kwargs: passed through to observers
 
-        See: `lib.observable.event` for details of the signalling
+        See: `purelib.observable.event` for details of the signalling
         mechanism.
 
         """
@@ -1291,7 +1294,7 @@ class Document(object):
 
         By default, a normal painting layer is added.
 
-        See: `lib.command.AddLayer`
+        See: `purelib.command.AddLayer`
         """
         cmd = command.AddLayer(self, path, name=None, layer_class=layer_class, **kwds)
         self.do(cmd)
@@ -1434,8 +1437,8 @@ class Document(object):
 
         :param str filename: The filename to save to.
         :param dict kwargs: Passed on to the chosen save method.
-        :raise lib.error.FileHandlingError: with a good user-facing string
-        :raise lib.error.AllocationError: with a good user-facing string
+        :raise purelib.error.FileHandlingError: with a good user-facing string
+        :raise purelib.error.AllocationError: with a good user-facing string
         :returns: A thumbnail pixbuf, or None if not supported
         :rtype: GdkPixbuf
 
@@ -1588,7 +1591,7 @@ class Document(object):
 
         """
         if progress is None:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         progress.items = len(filenames)
 
         logger.info(
@@ -1646,7 +1649,7 @@ class Document(object):
     def save_png(self, filename, alpha=None, multifile=None, progress=None, **kwargs):
         """Save to one or more PNG files"""
         if progress is None:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
 
         if multifile == "layers":
             if alpha is None:
@@ -1737,7 +1740,7 @@ class Document(object):
 
     def load_from_pixbuf_file(self, filename, progress=None, **kwargs):
         """Load from a file which GdkPixbuf can open"""
-        pixbuf = lib.pixbuf.load_from_file(filename, progress)
+        pixbuf = purelib.pixbuf.load_from_file(filename, progress)
         self.load_from_pixbuf(pixbuf)
 
     load_jpg = load_from_pixbuf_file
@@ -1762,7 +1765,7 @@ class Document(object):
                     original_msg=str(e),
                 )
             )
-        lib.pixbuf.save(pixbuf, filename, "jpeg", quality=str(quality))
+        purelib.pixbuf.save(pixbuf, filename, "jpeg", quality=str(quality))
 
     save_jpeg = save_jpg
 
@@ -1790,7 +1793,7 @@ class Document(object):
         target_version = image_elem.attrib.get(_ORA_MYPAINT_VERSION, None)
         if not target_version:
             return True
-        result = lib.meta.compatibility(target_version)
+        result = purelib.meta.compatibility(target_version)
         if not result:
             return True
         compat_type, prerel = result
@@ -1859,7 +1862,7 @@ class Document(object):
         )
 
         # Enable frame if the image was saved with its frame active.
-        frame_enab = lib.xml.xsd2bool(
+        frame_enab = purelib.xml.xsd2bool(
             image_elem.attrib.get(_ORA_FRAME_ACTIVE_ATTR, "false"),
         )
         self.set_frame_enabled(frame_enab, user_initiated=False)
@@ -1941,7 +1944,7 @@ class Document(object):
         :param unicode oradir: Directory with a .ORA-like structure
         :param unicode cache_dir: Doc cache for storing layer revs etc.
         :param progress: Unsized progress object: updates UI.
-        :type progress: lib.feedback.Progress or None
+        :type progress: purelib.feedback.Progress or None
         :param bool retain_autosave_info: Restore unsaved time etc.
         :param **kwargs: Passed through to layer loader methods.
 
@@ -1979,7 +1982,7 @@ class Document(object):
         # Set the frame size to that saved in the image.
         self.update_frame(x=0, y=0, width=width, height=height, user_initiated=False)
         # Enable frame if the image was saved with its frame active.
-        frame_enab = lib.xml.xsd2bool(
+        frame_enab = purelib.xml.xsd2bool(
             image_elem.attrib.get(_ORA_FRAME_ACTIVE_ATTR, "false"),
         )
         self.set_frame_enabled(frame_enab, user_initiated=False)
@@ -2024,20 +2027,20 @@ def _save_layers_to_new_orazip(
 ):
     """Save a root layer stack to a new OpenRaster zipfile
 
-    :param lib.layer.RootLayerStack root_stack: what to save
+    :param purelib.layer.RootLayerStack root_stack: what to save
     :param unicode filename: where to save
     :param tuple bbox: area to save, None to use the inherent data bbox
     :param int xres: nominal X resolution for the doc
     :param int yres: nominal Y resolution for the doc
     :param frame_active: True if the frame is enabled
     :param progress: Unsized UI feedback object
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param **kwargs: Passed through to root_stack.save_to_openraster()
     :rtype: GdkPixbuf
     :returns: Thumbnail preview image (256x256 max) of what was saved
 
-    >>> from lib.gibindings import GdkPixbuf
-    >>> from lib.layer.test import make_test_stack
+    >>> from purelib.gibindings import GdkPixbuf
+    >>> from purelib.layer.test import make_test_stack
     >>> root, leaves = make_test_stack()
     >>> import tempfile
     >>> tmpdir = tempfile.mkdtemp()
@@ -2055,7 +2058,7 @@ def _save_layers_to_new_orazip(
     """
 
     if not progress:
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
     progress.items = 100
 
     tempdir = tempfile.mkdtemp(suffix="mypaint", prefix="save")
@@ -2069,7 +2072,7 @@ def _save_layers_to_new_orazip(
     )
 
     # The mimetype entry must be first
-    helpers.zipfile_writestr(orazip, "mimetype", lib.xml.OPENRASTER_MEDIA_TYPE)
+    helpers.zipfile_writestr(orazip, "mimetype", purelib.xml.OPENRASTER_MEDIA_TYPE)
 
     # Update the initially-selected flag on all layers
     # Also get the data bounding box as we go
@@ -2087,7 +2090,7 @@ def _save_layers_to_new_orazip(
     x0, y0, w0, h0 = bbox
     image.attrib["w"] = str(w0)
     image.attrib["h"] = str(h0)
-    image.attrib[_ORA_EOTF_ATTR] = str(lib.eotf.eotf())
+    image.attrib[_ORA_EOTF_ATTR] = str(purelib.eotf.eotf())
     root_stack_path = ()
     root_stack_elem = root_stack.save_to_openraster(
         orazip,
@@ -2118,7 +2121,7 @@ def _save_layers_to_new_orazip(
         image.attrib[_ORA_JSON_SETTINGS_ATTR] = zip_path
 
     # MyPaint version
-    image.attrib[_ORA_MYPAINT_VERSION] = lib.meta.MYPAINT_VERSION
+    image.attrib[_ORA_MYPAINT_VERSION] = purelib.meta.MYPAINT_VERSION
 
     # Resolution info
     if xres and yres:
@@ -2126,7 +2129,7 @@ def _save_layers_to_new_orazip(
         image.attrib["yres"] = str(yres)
 
     # OpenRaster version declaration
-    image.attrib["version"] = lib.xml.OPENRASTER_VERSION
+    image.attrib["version"] = purelib.xml.OPENRASTER_VERSION
 
     # Last 10%: previews.
     # Thumbnail preview (256x256)
@@ -2135,7 +2138,7 @@ def _save_layers_to_new_orazip(
         progress=progress.open(1),
     )
     tmpfile = join(tempdir, "tmp.png")
-    lib.pixbuf.save(thumbnail, tmpfile, "png")
+    purelib.pixbuf.save(thumbnail, tmpfile, "png")
     orazip.write(tmpfile, "Thumbnails/thumbnail.png")
     os.remove(tmpfile)
 
@@ -2153,7 +2156,7 @@ def _save_layers_to_new_orazip(
     os.remove(tmpfile)
 
     # Prettification
-    lib.xml.indent_etree(image)
+    purelib.xml.indent_etree(image)
     xml = ET.tostring(image, encoding="UTF-8")
 
     # Finalize
@@ -2174,7 +2177,7 @@ def get_app_cache_root():
     Document-specific cache folders go inside this.
 
     """
-    cache_root = lib.glib.get_user_cache_dir()
+    cache_root = purelib.glib.get_user_cache_dir()
     app_cache_root = os.path.join(cache_root, CACHE_APP_SUBDIR_NAME)
     if not os.path.exists(app_cache_root):
         logger.debug("Creating %r", app_cache_root)

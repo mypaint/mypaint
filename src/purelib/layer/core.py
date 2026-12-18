@@ -18,22 +18,22 @@ import weakref
 from warnings import warn
 import abc
 
-from lib.gettext import C_
-import lib.mypaintlib
-import lib.strokemap
-import lib.helpers as helpers
-import lib.fileutils
-import lib.pixbuf
-from lib.modes import PASS_THROUGH_MODE
-from lib.modes import STANDARD_MODES
-from lib.modes import ORA_MODES_BY_OPNAME
-from lib.modes import MODES_EFFECTIVE_AT_ZERO_ALPHA
-from lib.modes import MODES_DECREASING_BACKDROP_ALPHA
-import lib.modes
-import lib.xml
-import lib.tiledsurface
+from purelib.gettext import C_
+import platlib.mypaintlib
+import purelib.strokemap
+import purelib.helpers as helpers
+import purelib.fileutils
+import purelib.pixbuf
+from purelib.modes import PASS_THROUGH_MODE
+from purelib.modes import STANDARD_MODES
+from purelib.modes import ORA_MODES_BY_OPNAME
+from purelib.modes import MODES_EFFECTIVE_AT_ZERO_ALPHA
+from purelib.modes import MODES_DECREASING_BACKDROP_ALPHA
+import purelib.modes
+import purelib.xml
+import purelib.tiledsurface
 from .rendering import Renderable
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ class LayerBase(Renderable):
 
     ## Class constants
 
-    #: Forms the default name, may be suffixed per lib.naming consts.
+    #: Forms the default name, may be suffixed per purelib.naming consts.
     DEFAULT_NAME = C_(
         "layer default names",
         "Layer",
@@ -85,7 +85,7 @@ class LayerBase(Renderable):
         self._name = name
         self._visible = True
         self._locked = False
-        self._mode = lib.modes.default_mode()
+        self._mode = purelib.modes.default_mode()
         self._group_ref = None
         self._root_ref = None
         self._thumbnail = None
@@ -137,7 +137,7 @@ class LayerBase(Renderable):
         :type elem: xml.etree.ElementTree.Element
         :param cache_dir: Cache root dir for this document
         :param progress: Provides feedback to the user.
-        :type progress: lib.feedback.Progress or None
+        :type progress: purelib.feedback.Progress or None
         :param x: X offset of the top-left point for image data
         :param y: Y offset of the top-left point for image data
         :param **kwargs: Extensibility
@@ -166,14 +166,14 @@ class LayerBase(Renderable):
         attrs = elem.attrib
         self.name = unicode(attrs.get("name", ""))
         compop = str(attrs.get("composite-op", ""))
-        self.mode = ORA_MODES_BY_OPNAME.get(compop, lib.modes.default_mode())
+        self.mode = ORA_MODES_BY_OPNAME.get(compop, purelib.modes.default_mode())
         self.opacity = helpers.clamp(float(attrs.get("opacity", "1.0")), 0.0, 1.0)
         visible = attrs.get("visibility", "visible").lower()
         self.visible = visible != "hidden"
         locked = attrs.get("edit-locked", "false").lower()
-        self.locked = lib.xml.xsd2bool(locked)
+        self.locked = purelib.xml.xsd2bool(locked)
         selected = attrs.get("selected", "false").lower()
-        self.initially_selected = lib.xml.xsd2bool(selected)
+        self.initially_selected = purelib.xml.xsd2bool(selected)
 
     def __deepcopy__(self, memo):
         """Returns an independent copy of the layer, for Duplicate Layer
@@ -454,7 +454,7 @@ class LayerBase(Renderable):
         layer stack if the layer is within a tree structure.
 
         In addition to the modes supported by the base implementation,
-        layer groups permit `lib.modes.PASS_THROUGH_MODE`, an
+        layer groups permit `purelib.modes.PASS_THROUGH_MODE`, an
         additional mode where group contents are rendered as if their
         group were not present. Setting the mode to this value also
         sets the opacity to 100%.
@@ -473,7 +473,7 @@ class LayerBase(Renderable):
     def mode(self, mode):
         mode = int(mode)
         if mode not in self.PERMITTED_MODES:
-            mode = lib.modes.default_mode()
+            mode = purelib.modes.default_mode()
         if mode == self._mode:
             return
         # Forcing the opacity for layer groups here allows a redraw to
@@ -561,7 +561,7 @@ class LayerBase(Renderable):
     def get_bbox(self):
         """Returns the inherent (data) bounding box of the layer
 
-        :rtype: lib.helpers.Rect
+        :rtype: purelib.helpers.Rect
 
         The returned rectangle is generally tile-aligned, but isn't
         required to be. In this base implementation, the returned bbox
@@ -578,7 +578,7 @@ class LayerBase(Renderable):
     def get_full_redraw_bbox(self):
         """Gets the full update notification bounding box of the layer
 
-        :rtype: lib.helpers.Rect
+        :rtype: purelib.helpers.Rect
 
         This is the appropriate bounding box for redraws if a layer-wide
         property like visibility or combining mode changes.
@@ -625,7 +625,7 @@ class LayerBase(Renderable):
 
         :param x: X coordinate to pick from, in model space.
         :param y: Y coordinate to pick from, in model space.
-        :rtype: lib.strokemap.StrokeShape or None
+        :rtype: purelib.strokemap.StrokeShape or None
 
         Returns None for the base class.
         """
@@ -634,7 +634,7 @@ class LayerBase(Renderable):
     def get_last_stroke_info(self):
         """Return the most recently painted stroke
 
-        :rtype lib.strokemap.StrokeShape or None
+        :rtype purelib.strokemap.StrokeShape or None
 
         Returns None for the base class.
         """
@@ -665,7 +665,7 @@ class LayerBase(Renderable):
             return False
         if name == self.DEFAULT_NAME:
             return False
-        match = lib.naming.UNIQUE_NAME_REGEX.match(name)
+        match = purelib.naming.UNIQUE_NAME_REGEX.match(name)
         if match is not None:
             base = unicode(match.group("name"))
             if base == self.DEFAULT_NAME:
@@ -838,7 +838,7 @@ class LayerBase(Renderable):
             attrs["visibility"] = "hidden"
         # NOTE: This *will* be wrong for the PASS_THROUGH_MODE case.
         # NOTE: LayerStack will need to override this attr.
-        mode_info = lib.mypaintlib.combine_mode_get_info(self.mode)
+        mode_info = platlib.mypaintlib.combine_mode_get_info(self.mode)
         if mode_info is not None:
             compop = mode_info.get("name")
             if compop is not None:
@@ -1023,9 +1023,9 @@ class ExternallyEditable:
 def combine_redraws(bboxes):
     """Combine multiple rectangles representing redraw areas into one
 
-    :param iterable bboxes: Sequence of redraw bboxes (lib.helpers.Rect)
+    :param iterable bboxes: Sequence of redraw bboxes (purelib.helpers.Rect)
     :returns: A single redraw bbox.
-    :rtype: lib.helpers.Rect
+    :rtype: purelib.helpers.Rect
 
     This is best used for small, related redraws, since the GUI may have
     better ways of combining rectangles into update regions.  Pairs of

@@ -23,15 +23,15 @@ from warnings import warn
 import weakref
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
-import lib.document
-import lib.layer
-import lib.helpers
-from lib.helpers import clamp
-import lib.observable
+import purelib.document
+import purelib.layer
+import purelib.helpers
+from purelib.helpers import clamp
+import purelib.observable
 from . import stategroup
 import gui.application
 import gui.mode
@@ -46,9 +46,9 @@ import gui.device
 import gui.backgroundwindow
 import gui.tileddrawwidget
 from gui.widgets import with_wait_cursor
-from lib.gettext import gettext as _
-from lib.gettext import C_
-from lib.modes import PASS_THROUGH_MODE
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
+from purelib.modes import PASS_THROUGH_MODE
 
 logger = logging.getLogger(__name__)
 
@@ -157,13 +157,13 @@ class CanvasController(object):
 
     ## High-level event observing interface
 
-    @lib.observable.event
+    @purelib.observable.event
     def input_stroke_ended(self, event):
         """Event: input stroke just ended
 
         An input stroke is a single button-down, move, button-up action. This
         sort of stroke is not the same as a brush engine stroke (see
-        ``lib.document``). It is possible that the visible stroke starts
+        ``purelib.document``). It is possible that the visible stroke starts
         earlier and ends later, depending on how the operating system maps
         pressure to button up/down events.
 
@@ -177,7 +177,7 @@ class CanvasController(object):
         """
         pass
 
-    @lib.observable.event
+    @purelib.observable.event
     def input_stroke_started(self, event):
         """Event: input stroke just started
 
@@ -199,7 +199,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
     A `gui.Document` is something like a Controller in the MVC sense: it
     translates GtkAction activations and keypresses for changing the
     view into View (`gui.tileddrawwidget`) manipulations. It is also
-    responsible for directly manipulating the Model (`lib.document` and
+    responsible for directly manipulating the Model (`purelib.document` and
     some of its internals) in response to actions and keypresses.
 
     Some per-application state can be manipulated through this object
@@ -286,7 +286,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
         :param tdw: primary canvas widget for this controller
         :type tdw: gui.tileddrawwidget.TiledDrawWidget
         :param model: model document to be controlled and reflected
-        :type model: lib.document.Document
+        :type model: purelib.document.Document
 
         Document controllers initialized here are registered
         automatically with the class. See get_instances().
@@ -1045,7 +1045,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
         current = rootstack.current
 
         can_uniq = current is not None
-        can_uniq &= isinstance(current, lib.layer.PaintingLayer)
+        can_uniq &= isinstance(current, purelib.layer.PaintingLayer)
         uniq_acts = [
             "UniqLayerTiles",
             "UniqLayerPixels",
@@ -1054,7 +1054,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
             app.find_action(act).set_sensitive(can_uniq)
 
         can_refactor = current is not None
-        can_refactor &= isinstance(current, lib.layer.LayerStack)
+        can_refactor &= isinstance(current, purelib.layer.LayerStack)
         can_refactor &= current.mode != PASS_THROUGH_MODE
         refactor_acts = [
             "RefactorLayerGroupTiles",
@@ -1113,7 +1113,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
             if si:
                 self.app.restore_brush_from_stroke_info(si)
                 corners = self.tdw.get_corners_model_coords()
-                bbox = lib.helpers.rotated_rectangle_bbox(corners)
+                bbox = purelib.helpers.rotated_rectangle_bbox(corners)
                 self.strokeblink_state.activate(
                     action,
                     strokeshape=si,
@@ -1415,24 +1415,24 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
         """
         layers = self.model.layer_stack
 
-        layer_class = lib.layer.PaintingLayer
+        layer_class = purelib.layer.PaintingLayer
         layer_kwds = {}
         edit_externally = False
         if "Vector" in action.get_name():
-            layer_class = lib.layer.VectorLayer
+            layer_class = purelib.layer.VectorLayer
             edit_externally = True
             # The new layer will be created with an outline of a random
             # color showing the position of the view at the time it was
             # created. Its bbox encloses this outline.
             corners = self.tdw.get_corners_model_coords()
-            x, y, w, h = lib.helpers.rotated_rectangle_bbox(corners)
+            x, y, w, h = purelib.helpers.rotated_rectangle_bbox(corners)
             layer_kwds["outline"] = corners
             layer_kwds["x"] = x
             layer_kwds["y"] = y
             layer_kwds["w"] = w
             layer_kwds["h"] = h
         elif "Group" in action.get_name():
-            layer_class = lib.layer.LayerStack
+            layer_class = purelib.layer.LayerStack
 
         path = layers.current_path
         if not path:
@@ -1727,7 +1727,7 @@ class Document(CanvasController):  # TODO: rename to "DocumentController"
 
     def strokeblink_state_enter(self, strokeshape, bbox, center):
         """`gui.stategroup.State` entry callback for blinking a stroke"""
-        overlay = lib.layer.SurfaceBackedLayer()
+        overlay = purelib.layer.SurfaceBackedLayer()
         overlay.load_from_strokeshape(strokeshape, bbox=bbox, center=center)
         self.tdw.overlay_layer = overlay
         bbox = tuple(overlay.get_bbox())

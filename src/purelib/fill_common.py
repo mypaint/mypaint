@@ -8,11 +8,11 @@
 
 """Functions and constants common to fill and morphological operations"""
 
-import lib.helpers
-import lib.mypaintlib
+import purelib.helpers
+import platlib.mypaintlib
 import numpy
 
-N = lib.mypaintlib.TILE_SIZE
+N = platlib.mypaintlib.TILE_SIZE
 
 # Constant alpha value for fully opaque pixels
 _OPAQUE = 1 << 15
@@ -20,13 +20,13 @@ _OPAQUE = 1 << 15
 # Keeping track of fully opaque tiles allows for potential
 # substantial performance benefits for both morphological
 # operations as well as feathering and compositing
-_FULL_TILE = lib.mypaintlib.ConstTiles.ALPHA_OPAQUE()
+_FULL_TILE = platlib.mypaintlib.ConstTiles.ALPHA_OPAQUE()
 _FULL_TILE.flags.writeable = False
 
 # Keeping track of empty tiles (which are less likely to
 # be produced during the fill) permits skipping the compositing
 # step for these tiles
-_EMPTY_TILE = lib.mypaintlib.ConstTiles.ALPHA_TRANSPARENT()
+_EMPTY_TILE = platlib.mypaintlib.ConstTiles.ALPHA_TRANSPARENT()
 _EMPTY_TILE.flags.writeable = False
 
 
@@ -100,7 +100,7 @@ class TileBoundingBox(object):
         """
         Create a new TileBoundingBox based on a pixel bounding box.
         :param bbox: x, y, w, h bounding box in model pixel units
-        :type bbox: lib.helpers.Rect
+        :type bbox: purelib.helpers.Rect
         """
         bbx, bby, bbw, bbh = bbox
         bb_rx, bb_ry = bbx + bbw - 1, bby + bbh - 1

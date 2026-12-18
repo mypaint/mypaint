@@ -11,9 +11,9 @@
 import logging
 from math import pi
 
-from lib.gibindings import Gtk, Gdk
+from purelib.gibindings import Gtk, Gdk
 
-from lib.helpers import clamp
+from purelib.helpers import clamp
 
 logger = logging.getLogger(__name__)
 

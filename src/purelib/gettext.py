@@ -10,32 +10,32 @@
 
 Recommended usage:
 
-  >>> from lib.gettext import C_
-  >>> from lib.gettext import ngettext
+  >>> from purelib.gettext import C_
+  >>> from purelib.gettext import ngettext
 
 Also supported, but mildly deprecated (consider C_ instead!):
 
-  >>> from lib.gettext import gettext as _
+  >>> from purelib.gettext import gettext as _
 
 Lots of older code uses ``from gettext import gettext as _``.
-Don't do that in new code: pull in this module as ``lib.gettext``.
-Importing this module should still work from within src/lib/ if code
+Don't do that in new code: pull in this module as ``purelib.gettext``.
+Importing this module should still work from within src/purelib/ if code
 still uses a relative import, however.
 
 """
 
 from warnings import warn
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
 # Set the default encoding like PyGTK
-from lib.pycompat import PY3
+from purelib.pycompat import PY3
 import sys
 
 if not PY3:
     reload(sys)  # noqa: F821
     sys.setdefaultencoding("utf-8")
 
-# Older code in lib imports these as "from gettext import gettext as _".
+# Older code in purelib imports these as "from gettext import gettext as _".
 # Pull them in for backwards compat.
 # Might change these to _Glib.dgettext/ngettext instead.
 
@@ -70,7 +70,7 @@ def C_(context, msgid):  # noqa: N802
     except TypeError as e:
         # Expect "Argument 0 does not allow None as a value" sometimes.
         # This is a known problem with Ubuntu Server 12.04 when testing
-        # lib - that version of g_dpgettext2() does not appear to allow
+        # purelib - that version of g_dpgettext2() does not appear to allow
         # NULL for its first arg.
         wtmpl = "C_(): g_dpgettext2() raised %r. Try a newer GLib?"
         warn(

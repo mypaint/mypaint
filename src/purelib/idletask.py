@@ -12,7 +12,7 @@
 
 import collections
 
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
 
 class Processor(object):

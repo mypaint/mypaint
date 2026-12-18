@@ -26,11 +26,11 @@ the document changes accordingly. These transitions are undoable.
 
 import logging
 
-from lib.gettext import C_
-import lib.naming
-from lib.observable import event
-from lib.command import Command
-from lib.pycompat import unicode
+from purelib.gettext import C_
+import purelib.naming
+from purelib.observable import event
+from purelib.command import Command
+from purelib.pycompat import unicode
 
 # Module vars:
 
@@ -142,7 +142,7 @@ class _NamedViewsSet(object):
     def add(self, view):
         if view in self.objs:
             return
-        name = lib.naming.make_unique_name(
+        name = purelib.naming.make_unique_name(
             view.name,
             self.names,
             always_number=NEW_VIEW_IDENT,
@@ -525,7 +525,7 @@ class LayerViewManager(object):
         old_name = view.name
         popped_tag = self._views.names.pop(old_name)
         assert popped_tag is view
-        new_name = lib.naming.make_unique_name(
+        new_name = purelib.naming.make_unique_name(
             name,
             self._views.names,
             always_number=NEW_VIEW_IDENT,

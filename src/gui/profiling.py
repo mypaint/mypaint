@@ -16,10 +16,10 @@ import subprocess
 import shutil
 import logging
 
-from lib.gibindings import GLib
-from lib.gibindings import Gtk
+from purelib.gibindings import GLib
+from purelib.gibindings import Gtk
 
-import lib.fileutils
+import purelib.fileutils
 
 logger = logging.getLogger(__name__)
 
@@ -149,7 +149,7 @@ class Profiler(object):
             "Opening output folder %r with the default directory viewer...",
             self._tempdir,
         )
-        lib.fileutils.startfile(self._tempdir)
+        purelib.fileutils.startfile(self._tempdir)
 
     def __del__(self):
         self.cleanup()

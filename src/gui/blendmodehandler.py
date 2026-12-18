@@ -6,7 +6,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from lib.observable import event
+from purelib.observable import event
 
 
 class BlendMode(object):

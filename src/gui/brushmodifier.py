@@ -7,7 +7,7 @@
 # (at your option) any later version.
 
 from gettext import gettext as _
-from lib.helpers import rgb_to_hsv, hsv_to_rgb
+from purelib.helpers import rgb_to_hsv, hsv_to_rgb
 
 import gui.blendmodehandler
 

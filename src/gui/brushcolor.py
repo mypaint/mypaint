@@ -10,7 +10,7 @@
 """Brush color changer."""
 
 from . import colors
-import lib.color
+import purelib.color
 
 
 class BrushColorManager(colors.ColorManager):
@@ -40,7 +40,7 @@ class BrushColorManager(colors.ColorManager):
         # When the color changes by external means, update the adjusters.
         if not settings.intersection(("color_h", "color_s", "color_v")):
             return
-        brush_color = lib.color.HSVColor(*self.__brush.get_color_hsv())
+        brush_color = purelib.color.HSVColor(*self.__brush.get_color_hsv())
         if brush_color == self.get_color():
             return
         self.__in_callback = True
@@ -53,7 +53,7 @@ class BrushColorManager(colors.ColorManager):
         # for responsiveness.
         brush = self.__brush
         if not brush.is_eraser():
-            col = lib.color.HSVColor(*brush.get_color_hsv())
+            col = purelib.color.HSVColor(*brush.get_color_hsv())
             self.push_history(col)
 
     def __sync_pending_changes_cb(self, model, flush=True, **kwargs):
@@ -67,5 +67,5 @@ class BrushColorManager(colors.ColorManager):
             return
         brush = self.__brush
         if not brush.is_eraser():
-            col = lib.color.HSVColor(*brush.get_color_hsv())
+            col = purelib.color.HSVColor(*brush.get_color_hsv())
             self.push_history(col)

@@ -13,18 +13,18 @@
 import contextlib
 from logging import getLogger
 
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import Gdk
 import cairo
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import helpers
-from lib.eotf import eotf
-import lib.surface
-from lib.surface import TileAccessible, TileBlittable
-from lib.errors import AllocationError
-from lib.gettext import C_
-import lib.feedback
+from purelib.eotf import eotf
+import purelib.surface
+from purelib.surface import TileAccessible, TileBlittable
+from purelib.errors import AllocationError
+from purelib.gettext import C_
+import purelib.feedback
 
 logger = getLogger(__name__)
 
@@ -133,14 +133,14 @@ class Surface(TileAccessible, TileBlittable):
                 self.tile_memory_dict[(self.tx + tx, self.ty + ty)] = buf
 
     def get_bbox(self):
-        return lib.surface.get_tiles_bbox(self.get_tiles())
+        return purelib.surface.get_tiles_bbox(self.get_tiles())
 
     def get_tiles(self):
         return self.tile_memory_dict
 
     @contextlib.contextmanager
     def tile_request(self, tx, ty, readonly):
-        """Access memory by tile (lib.surface.TileAccessible impl.)"""
+        """Access memory by tile (purelib.surface.TileAccessible impl.)"""
         numpy_tile = self._get_tile_numpy(tx, ty, readonly)
         yield numpy_tile
         self._set_tile_numpy(tx, ty, numpy_tile, readonly)
@@ -200,7 +200,7 @@ def render_as_pixbuf(
 ):
     """Renders a surface within a given rectangle as a GdkPixbuf
 
-    :param lib.surface.TileBlittable surface: source surface
+    :param purelib.surface.TileBlittable surface: source surface
     :param int x:
     :patrm int y:
     :param int w:
@@ -208,10 +208,10 @@ def render_as_pixbuf(
     :param bool alpha:
     :param int mipmap_level:
     :param progress: Unsized UI progress feedback obj.
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param **kwargs: Keyword args are passed to ``surface.blit_tile_into()``
     :rtype: GdkPixbuf
-    :raises: lib.errors.AllocationError
+    :raises: purelib.errors.AllocationError
     :raises: MemoryError
 
     """
@@ -220,7 +220,7 @@ def render_as_pixbuf(
     s = Surface(x, y, w, h)
     s_tiles = list(s.get_tiles())
     if not progress:
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
     progress.items = len(s_tiles)
     tn = 0
     for tx, ty in s_tiles:
@@ -228,7 +228,7 @@ def render_as_pixbuf(
             surface.blit_tile_into(
                 dst, alpha, tx, ty, mipmap_level=mipmap_level, **kwargs
             )
-            if tn % lib.surface.TILES_PER_CALLBACK == 0:
+            if tn % purelib.surface.TILES_PER_CALLBACK == 0:
                 progress.completed(tn)
             tn += 1
     progress.close()

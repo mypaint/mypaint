@@ -10,8 +10,8 @@
 
 import re
 
-from lib.gettext import C_
-from lib.pycompat import unicode
+from purelib.gettext import C_
+from purelib.pycompat import unicode
 
 UNIQUE_NAME_TEMPLATE = C_(
     "unique names: serial number needed: template",
@@ -87,6 +87,6 @@ assert UNIQUE_NAME_REGEX.match(
         number=12,
     )
 ), (
-    "Translation error: lib.naming.UNIQUE_NAME_REGEX "
+    "Translation error: purelib.naming.UNIQUE_NAME_REGEX "
     "must match UNIQUE_NAME_TEMPLATE."
 )

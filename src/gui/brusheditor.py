@@ -16,16 +16,16 @@
 import os
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Pango
-from lib.gibindings import GLib
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import Pango
+from purelib.gibindings import GLib
+from purelib.gibindings import GdkPixbuf
 
-from lib.gettext import C_
-from lib import brushsettings
-from lib.pycompat import iteritems, itervalues
+from purelib.gettext import C_
+from purelib import brushsettings
+from purelib.pycompat import iteritems, itervalues
 
-import lib.brush
+import purelib.brush
 from . import dialogs
 from . import brushmanager
 from .builderhacks import add_objects_from_template_string
@@ -96,7 +96,7 @@ class BrushEditorWindow(SubWindow):
             bm = app.brushmanager
             bm.brush_selected += self.brush_selected_cb
         else:
-            self._brush = lib.brush.BrushInfo()
+            self._brush = purelib.brush.BrushInfo()
             self._brush.load_defaults()
         SubWindow.__init__(self, app, key_input=True)
         # Tracking vars for updating the treestore in response to

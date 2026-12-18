@@ -21,14 +21,14 @@ import math
 import logging
 from gettext import gettext as _
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
 from .curve import CurveWidget
 import gui.mode
 import gui.cursor
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 

@@ -22,23 +22,23 @@ import shutil
 import uuid
 import contextlib
 
-from lib.gettext import gettext as _
-from lib.gettext import C_
-from lib.helpers import utf8
+from purelib.gettext import gettext as _
+from purelib.gettext import C_
+from purelib.helpers import utf8
 
-from lib.gibindings import Gtk
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
 
 from . import dialogs
-from lib.brush import BrushInfo
-from lib.observable import event
-import lib.pixbuf
+from purelib.brush import BrushInfo
+from purelib.observable import event
+import purelib.pixbuf
 from . import drawutils
 import gui.mode
-import lib.config
-from lib.pycompat import unicode
-from lib.pycompat import xrange
-from lib.pycompat import PY3
+import purelib.config
+from purelib.pycompat import unicode
+from purelib.pycompat import xrange
+from purelib.pycompat import PY3
 
 if PY3:
     import urllib.parse
@@ -205,7 +205,7 @@ class BrushManager(object):
         >>> from tempfile import mkdtemp
         >>> from shutil import rmtree
         >>> tmpdir = mkdtemp(u".brushes")
-        >>> bm = BrushManager(lib.config.mypaint_brushdir, tmpdir, app=None)
+        >>> bm = BrushManager(purelib.config.mypaint_brushdir, tmpdir, app=None)
         >>> len(bm.groups) > 0
         True
         >>> all([isinstance(k, unicode) for k in bm.groups.keys()])
@@ -271,7 +271,7 @@ class BrushManager(object):
         from tempfile import mkdtemp
         from shutil import rmtree
 
-        dist_brushes = lib.config.mypaint_brushdir
+        dist_brushes = purelib.config.mypaint_brushdir
         tmp_user_brushes = mkdtemp(suffix="_brushes")
         try:
             bm = cls(dist_brushes, tmp_user_brushes, app=None)
@@ -972,7 +972,7 @@ class BrushManager(object):
         """Clones the current and selected brush into a new `BrushInfo`.
 
         Creates a new ManagedBrush based on the selected brush in the brushlist
-        and the currently active lib.brush. The brush settings are copied from
+        and the currently active purelib.brush. The brush settings are copied from
         the active brush, and the preview is copied from the currently selected
         BrushInfo.
 
@@ -1473,7 +1473,7 @@ class ManagedBrush(object):
             self.preview = tmp
         preview_filename = prefix + "_prev.png"
         logger.debug("Saving brush preview to %r", preview_filename)
-        lib.pixbuf.save(self.preview, preview_filename, "png")
+        purelib.pixbuf.save(self.preview, preview_filename, "png")
         # Save brush settings
         brushinfo = self.brushinfo.clone()
         settings_filename = prefix + ".myb"

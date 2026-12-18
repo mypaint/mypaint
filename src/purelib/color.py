@@ -24,10 +24,10 @@ with an adjuster does its type change to match the control's color space.
 import re
 import colorsys
 
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import GdkPixbuf
 
-from lib.pycompat import xrange
-from lib.pycompat import PY3
+from purelib.pycompat import xrange
+from purelib.pycompat import PY3
 
 ## Lightweight color objects
 

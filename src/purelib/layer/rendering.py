@@ -8,7 +8,7 @@
 
 """Abstract definitions of how to render layer trees.
 
-Rendering is performed by RootLayerStack objects: see lib.layer.tree
+Rendering is performed by RootLayerStack objects: see purelib.layer.tree
 and its "render_*()" methods.
 
 """
@@ -120,7 +120,7 @@ class Renderable:
         It's expected that it will visit descendents recursively
         and serve up a small program in rendering order.
 
-        :param lib.layer.rendering.Spec spec: what to render.
+        :param purelib.layer.rendering.Spec spec: what to render.
         :rtype: sequence
         :returns: sequence of ops
 
@@ -128,7 +128,7 @@ class Renderable:
         The tree of renderables being searched/visited
         may choose to return different things
         based on what it contains.
-        See: lib.layer.rendering.Spec.
+        See: purelib.layer.rendering.Spec.
 
         The returned sequence of ops needs to be completely flat.
         Each op is a tuple, [(OPCODE, DATA, MODE, OPACITY), ...]
@@ -136,6 +136,6 @@ class Renderable:
         OPCODE is an Opcode constant.
         The DATA, MODE, and OPACITY members will vary
         according to the specific operation.
-        See lib.layer.rendering.Opcode for details.
+        See purelib.layer.rendering.Opcode for details.
 
         """

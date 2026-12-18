@@ -23,22 +23,22 @@ import gui.windowing
 import gui.tileddrawwidget
 from gui.sliderwidget import InputSlider
 
-import lib.alg
-import lib.mypaintlib
-import lib.tiledsurface
-from lib.mypaintlib import (
+import purelib.alg
+import platlib.mypaintlib
+import purelib.tiledsurface
+from platlib.mypaintlib import (
     SymmetryHorizontal,
     SymmetryVertical,
     SymmetryVertHorz,
     SymmetryRotational,
     SymmetrySnowflake,
 )
-from lib.helpers import Rect
-from lib.gettext import C_
+from purelib.helpers import Rect
+from purelib.gettext import C_
 
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
-from lib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
+from purelib.gibindings import Gtk
 
 # Module settings
 
@@ -284,10 +284,10 @@ class SymmetryEditMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
                 xrefx, xrefy = tdw.display_to_model(dx - offs, dy)
                 yrefx, yrefy = tdw.display_to_model(dx, dy + offs)
                 # Display x offsets -> model x,y offsets
-                xc, yc = lib.alg.nearest_point_on_line(p1, p2, (xrefx, xrefy))
+                xc, yc = purelib.alg.nearest_point_on_line(p1, p2, (xrefx, xrefy))
                 xx, xy = (xc - xrefx) / offs, (yc - xrefy) / offs
                 # Display y offsets -> model x,y offsets
-                xc, yc = lib.alg.nearest_point_on_line(p1, p2, (yrefx, yrefy))
+                xc, yc = purelib.alg.nearest_point_on_line(p1, p2, (yrefx, yrefy))
                 yx, yy = (yrefx - xc) / offs, (yrefy - yc) / offs
                 self._drag_factors = xx, xy, yx, yy
         else:
@@ -461,8 +461,8 @@ class SymmetryEditOptionsWidget(Gtk.Alignment):
         row += 1
         store = Gtk.ListStore(int, str)
         rootstack = self.app.doc.model.layer_stack
-        for _type in lib.tiledsurface.SYMMETRY_TYPES:
-            store.append([_type, lib.tiledsurface.SYMMETRY_STRINGS[_type]])
+        for _type in purelib.tiledsurface.SYMMETRY_TYPES:
+            store.append([_type, purelib.tiledsurface.SYMMETRY_STRINGS[_type]])
         self._symmetry_type_combo = Gtk.ComboBox()
         self._symmetry_type_combo.set_model(store)
         self._symmetry_type_combo.set_active(rootstack.symmetry_type)
@@ -841,7 +841,7 @@ class SymmetryOverlay(gui.overlays.Overlay):
         # placed in the location closest to the center. That way it can also be
         # used to locate the center visually, when the center is out of view.
         bp_x, bp_y = self.tdw.model_to_display(
-            *lib.alg.nearest_point_in_poly(self.view_corners, (cx, cy))
+            *purelib.alg.nearest_point_in_poly(self.view_corners, (cx, cy))
         )
         margin = 2 * self._DISABLE_RADIUS
         # Position to left or right of the center, depending on whether
@@ -1047,7 +1047,7 @@ def get_viewport_intersections(symm_type, x, y, angle, num_lines, corners_m):
 
     def append(a, **kwargs):
         # Reflected on y axis, due to display direction
-        inter = lib.alg.intersection_of_vector_and_poly(
+        inter = purelib.alg.intersection_of_vector_and_poly(
             corners_m, p1, (x + math.cos(a), y - math.sin(a)), **kwargs
         )
         intersections.append(inter)
@@ -1060,5 +1060,5 @@ def get_viewport_intersections(symm_type, x, y, angle, num_lines, corners_m):
         delta = (math.pi * 2) / num_lines
         for i in range(num_lines):
             a = angle + delta * i
-            append(a, line_type=lib.alg.LineType.DIRECTIONAL)
+            append(a, line_type=purelib.alg.LineType.DIRECTIONAL)
     return [(i, p[0], p[1]) for i, p in enumerate(intersections) if p]

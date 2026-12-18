@@ -392,7 +392,7 @@ def _get_versions(gitprefix="gitexport"):
                         "after the tag v{ver} in this git branch. "
                         "A new 'vX.Y.Z-alpha' phase tag needs to be "
                         "created for the next version now, "
-                        "and lib.meta.MYPAINT_VERSION needs to be "
+                        "and purelib.meta.MYPAINT_VERSION needs to be "
                         "updated to match it.".format(
                             ver=base_version,
                         )

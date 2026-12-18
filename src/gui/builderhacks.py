@@ -11,9 +11,9 @@
 """Hacks for loading stuff from GtkBuilder files."""
 
 ## Imports
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
-import lib.xml
+import purelib.xml
 
 ## Public functions
 
@@ -37,7 +37,7 @@ def add_objects_from_template_string(builder, buffer_, object_ids, params):
     method call is successful.
 
     When templatizing the XML fragment, parameter values will be escaped using
-    `lib.xml.escape()`. Therefore `params` is limited to fairly simple
+    `purelib.xml.escape()`. Therefore `params` is limited to fairly simple
     dicts.
 
     """
@@ -49,7 +49,7 @@ def add_objects_from_template_string(builder, buffer_, object_ids, params):
         object_ids2.append(oid2)
     params_esc = {}
     for p, v in params.items():
-        params_esc[p] = lib.xml.escape(v)
+        params_esc[p] = purelib.xml.escape(v)
     buffer_2 = buffer_.format(**params_esc)
     if buffer_2 == buffer_:
         raise ValueError("buffer_ unchanged after .format()ing")

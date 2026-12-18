@@ -20,20 +20,20 @@ import logging
 from gettext import gettext as _
 import numpy as np
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import pixbufsurface
-from lib.eotf import eotf
-import lib.surface
-from lib.surface import TileAccessible
-from lib.surface import TileBlittable
-from lib.surface import TileCompositable
+from purelib.eotf import eotf
+import purelib.surface
+from purelib.surface import TileAccessible
+from purelib.surface import TileBlittable
+from purelib.surface import TileCompositable
 from .errors import FileHandlingError
-import lib.fileutils
-import lib.modes
-import lib.feedback
-import lib.floodfill
-from lib.pycompat import xrange
-from lib.pycompat import PY3, itervalues
+import purelib.fileutils
+import purelib.modes
+import purelib.feedback
+import purelib.floodfill
+from purelib.pycompat import xrange
+from purelib.pycompat import PY3, itervalues
 
 logger = logging.getLogger(__name__)
 
@@ -197,7 +197,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
     def clear(self):
         tiles = self.tiledict.keys()
         self.tiledict = {}
-        self.notify_observers(*lib.surface.get_tiles_bbox(tiles))
+        self.notify_observers(*purelib.surface.get_tiles_bbox(tiles))
         if self.mipmap:
             self.mipmap.clear()
 
@@ -247,7 +247,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
                         rgba[(y + h - ty * N) : N, :, :] = 0  # Clear bottom edge
                 self._mark_mipmap_dirty(tx, ty)
 
-        self.notify_observers(*lib.surface.get_tiles_bbox(trimmed))
+        self.notify_observers(*purelib.surface.get_tiles_bbox(trimmed))
 
     @contextlib.contextmanager
     def tile_request(self, tx, ty, readonly):
@@ -369,7 +369,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
     ):
         """Copy one tile from this object into a destination array
 
-        See lib.surface.TileBlittable for the parameters. This
+        See purelib.surface.TileBlittable for the parameters. This
         implementation adds an extra param:
 
         :param int mipmap_level: layer mipmap level to use
@@ -418,7 +418,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
     ):
         """Composite one tile of this surface over a NumPy array.
 
-        See lib.surface.TileCompositable for the parameters. This
+        See purelib.surface.TileCompositable for the parameters. This
         implementation adds two further ones:
 
         :param float opacity: opacity multiplier
@@ -430,10 +430,10 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         # Sometimes this can be done without issuing a tile request.
         if opacity == 0:
             if dst_has_alpha:
-                if mode in lib.modes.MODES_CLEARING_BACKDROP_AT_ZERO_ALPHA:
+                if mode in purelib.modes.MODES_CLEARING_BACKDROP_AT_ZERO_ALPHA:
                     mypaintlib.tile_clear_rgba16(dst)
                     return
-            if mode not in lib.modes.MODES_EFFECTIVE_AT_ZERO_ALPHA:
+            if mode not in purelib.modes.MODES_EFFECTIVE_AT_ZERO_ALPHA:
                 return
 
         # Tile request needed, but may need to satisfy it from a deeper
@@ -449,10 +449,10 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         with self.tile_request(tx, ty, readonly=True) as src:
             if src is transparent_tile.rgba:
                 if dst_has_alpha:
-                    if mode in lib.modes.MODES_CLEARING_BACKDROP_AT_ZERO_ALPHA:
+                    if mode in purelib.modes.MODES_CLEARING_BACKDROP_AT_ZERO_ALPHA:
                         mypaintlib.tile_clear_rgba16(dst)
                         return
-                if mode not in lib.modes.MODES_EFFECTIVE_AT_ZERO_ALPHA:
+                if mode not in purelib.modes.MODES_EFFECTIVE_AT_ZERO_ALPHA:
                     return
             mypaintlib.tile_combine(mode, src, dst, dst_has_alpha, opacity)
 
@@ -489,7 +489,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         dirty = old.symmetric_difference(new)
         for pos, tile in dirty:
             self._mark_mipmap_dirty(*pos)
-        bbox = lib.surface.get_tiles_bbox(pos for (pos, tile) in dirty)
+        bbox = purelib.surface.get_tiles_bbox(pos for (pos, tile) in dirty)
         if not bbox.empty():
             self.notify_observers(*bbox)
 
@@ -508,7 +508,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
                 s.blit_tile_into(dst, True, tx, ty)
 
         dirty_tiles.update(self.tiledict.keys())
-        bbox = lib.surface.get_tiles_bbox(dirty_tiles)
+        bbox = purelib.surface.get_tiles_bbox(dirty_tiles)
         self.notify_observers(*bbox)
 
     def load_from_numpy(self, arr, x, y):
@@ -543,15 +543,15 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         :param int y: Y-coordinate at which to load the replacement data
         :param bool convert_to_srgb: If True, convert to sRGB
         :param progress: Unsized UI feedback obj.
-        :type progress: lib.feedback.Progress or None
+        :type progress: purelib.feedback.Progress or None
         :param dict **kwargs: Ignored
 
-        Raises a `lib.errors.FileHandlingError` with a descriptive
+        Raises a `purelib.errors.FileHandlingError` with a descriptive
         string when conversion or PNG reading fails.
 
         """
         if not progress:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
 
         # Catch this error up front, since the code below hides it.
         if progress.items is not None:
@@ -643,7 +643,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         logger.debug("PNG loader flags: %r", flags)
 
         dirty_tiles.update(self.tiledict.keys())
-        bbox = lib.surface.get_tiles_bbox(dirty_tiles)
+        bbox = purelib.surface.get_tiles_bbox(dirty_tiles)
         self.notify_observers(*bbox)
 
         # return the bbox of the loaded image
@@ -664,10 +664,10 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
 
         if len(self.tiledict) == 1 and self.looped:
             kwargs["single_tile_pattern"] = True
-        lib.surface.save_as_png(self, filename, *args, **kwargs)
+        purelib.surface.save_as_png(self, filename, *args, **kwargs)
 
     def get_bbox(self):
-        return lib.surface.get_tiles_bbox(self.tiledict)
+        return purelib.surface.get_tiles_bbox(self.tiledict)
 
     def get_tiles(self):
         return self.tiledict
@@ -712,7 +712,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
             removed.add(pos)
             self._mark_mipmap_dirty(tx, ty)
 
-        bbox = lib.surface.get_tiles_bbox(removed)
+        bbox = purelib.surface.get_tiles_bbox(removed)
         self.notify_observers(*bbox)
 
     def get_move(self, x, y, sort=True):
@@ -734,7 +734,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         """Fills connected areas of this surface into another
 
         :param fill_args: fill arguments object
-        :type fill_args: lib.floodfill.FloodFillArguments
+        :type fill_args: purelib.floodfill.FloodFillArguments
         :param dst: Target surface
         :type dst: MyPaintSurface
         """
@@ -742,7 +742,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         return flood_fill(self, fill_args, dst)
 
     @contextlib.contextmanager
-    def cairo_request(self, x, y, w, h, mode=lib.modes.default_mode):
+    def cairo_request(self, x, y, w, h, mode=purelib.modes.default_mode):
         """Get a Cairo context for a given area, then put back changes.
 
         :param int x: Request area's X coordinate.
@@ -769,12 +769,12 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
         [(0, 0), (0, 1), (1, 0), (1, 1)]
 
         If the mode is specified, it must be a layer/surface combine
-        mode listed in `lib.modes.STACK_MODES`. In this case, The
+        mode listed in `purelib.modes.STACK_MODES`. In this case, The
         temporary cairo ImageSurface object is initially completely
         transparent, and anything you draw to it is composited back over
         the surface using the mode you requested.
 
-        If you pass mode=None (or mode=lib.modes.PASS_THROUGH_MODE),
+        If you pass mode=None (or mode=purelib.modes.PASS_THROUGH_MODE),
         Cairo operates directly on the surface. This means that you can
         use Cairo operators and primitives which erase tile data.
 
@@ -796,8 +796,8 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
 
         See also:
 
-        * lib.pixbufsurface.Surface.cairo_request()
-        * lib.layer.data.SimplePaintingMode.cairo_request()
+        * purelib.pixbufsurface.Surface.cairo_request()
+        * purelib.layer.data.SimplePaintingMode.cairo_request()
 
         """
 
@@ -806,9 +806,9 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
             mode = mode()
 
         if mode is not None:
-            if mode == lib.modes.PASS_THROUGH_MODE:
+            if mode == purelib.modes.PASS_THROUGH_MODE:
                 mode = None
-            elif mode not in lib.modes.STANDARD_MODES:
+            elif mode not in purelib.modes.STANDARD_MODES:
                 raise ValueError(
                     "The 'mode' argument must be one of STANDARD_MODES, "
                     "or it must be either PASS_THROUGH_MODE or None."
@@ -821,7 +821,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
             return  # nothing to do
 
         # Working pixbuf-surface
-        s = lib.pixbufsurface.Surface(x, y, w, h)
+        s = purelib.pixbufsurface.Surface(x, y, w, h)
         dirty_tiles = list(s.get_tiles())
 
         # Populate it with an 8-bit downsampling of this surface's data
@@ -848,7 +848,7 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
                     mypaintlib.tile_combine(mode, tmp, dst, True, 1.0)
 
         # Tell everyone about the changes
-        bbox = lib.surface.get_tiles_bbox(dirty_tiles)
+        bbox = purelib.surface.get_tiles_bbox(dirty_tiles)
         self.notify_observers(*bbox)
 
 
@@ -1028,7 +1028,7 @@ class _TiledSurfaceMove(object):
         blanks_remaining = self._process_blanks(n, updated)
         for pos in updated:
             self.surface._mark_mipmap_dirty(*pos)
-        bbox = lib.surface.get_tiles_bbox(updated)
+        bbox = purelib.surface.get_tiles_bbox(updated)
         self.surface.notify_observers(*bbox)
         return blanks_remaining or moves_remaining
 
@@ -1160,7 +1160,7 @@ Surface = MyPaintSurface
 def _new_backend_surface():
     """Fetches a new backend surface object for C test code to use.
 
-    Used by mypaintlib internals during tests: see src/lib/tiledsurface.hpp.
+    Used by mypaintlib internals during tests: see src/platlib/tiledsurface.hpp.
     The resultant pointer, after swizzling with SWIG_ConvertPtr(),
     exposes the libmypaint "MyPaintSurface" interface.
 
@@ -1250,21 +1250,21 @@ def flood_fill(src, fill_args, dst):
     :param src: Source surface-like object
     :type src: Anything supporting readonly tile_request()
     :param fill_args: fill arguments object
-    :type fill_args: lib.floodfill.FloodFillArguments
+    :type fill_args: purelib.floodfill.FloodFillArguments
     :param dst: Target surface
     :type dst: MyPaintSurface
 
-    See also `lib.layer.Layer.flood_fill()`.
+    See also `purelib.layer.Layer.flood_fill()`.
 
     """
-    lib.floodfill._EMPTY_RGBA = transparent_tile.rgba
-    return lib.floodfill.flood_fill(src, fill_args, dst)
+    purelib.floodfill._EMPTY_RGBA = transparent_tile.rgba
+    return purelib.floodfill.flood_fill(src, fill_args, dst)
 
 
 class PNGFileUpdateTask(object):
     """Piecemeal callable: writes to or replaces a PNG file
 
-    See lib.autosave.Autosaveable.
+    See purelib.autosave.Autosaveable.
 
     >>> from tempfile import mkdtemp
     >>> from shutil import rmtree
@@ -1323,7 +1323,7 @@ class PNGFileUpdateTask(object):
         self._tmp_filename = tmp_filename
         self._tmp_fp = tmp_fp
         # What to write
-        self._strips_iter = lib.surface.scanline_strips_iter(
+        self._strips_iter = purelib.surface.scanline_strips_iter(
             clone_surface,
             rect,
             alpha=alpha,
@@ -1349,7 +1349,7 @@ class PNGFileUpdateTask(object):
             self._png_writer = None
             self._strips_iter = None
             self._tmp_fp.close()
-            lib.fileutils.replace(
+            purelib.fileutils.replace(
                 self._tmp_filename,
                 self._final_filename,
             )

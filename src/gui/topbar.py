@@ -11,9 +11,9 @@
 
 import logging
 
-from lib.gibindings import GObject
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
+from purelib.gibindings import GObject
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
 from gettext import gettext as _
 
 logger = logging.getLogger(__name__)

@@ -12,7 +12,7 @@
 import abc
 import uuid
 
-import lib.idletask  # noqa
+import purelib.idletask  # noqa
 
 
 class Autosaveable:
@@ -70,7 +70,7 @@ class Autosaveable:
         be skipped.
 
         :param unicode oradir: Root of OpenRaster-like structure
-        :param lib.idletask.Processor taskproc: Output: queue of tasks
+        :param purelib.idletask.Processor taskproc: Output: queue of tasks
         :param set manifest: Output: files in data/ to retain afterward
         :param tuple bbox: frame bounding box, (x,y,w,h)
         :param **kwargs: To be passed to underlying save routines.
@@ -106,7 +106,7 @@ class Autosaveable:
         Paths added to the manifest are relative to oradir. Tasks are
         expected to create these if they don't exist, and the file names
         should use autosave_uuid.
-        File writes should be atomic (use lib.file.replace).
+        File writes should be atomic (use purelib.file.replace).
 
         (Yes, this is the visitor pattern made all baroque. Roll on
         Python 3 when we'll be able to do something like

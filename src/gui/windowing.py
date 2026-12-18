@@ -12,12 +12,12 @@
 
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GLib
 
-from lib.helpers import clamp, Rect
-from lib.pycompat import xrange
+from purelib.helpers import clamp, Rect
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 

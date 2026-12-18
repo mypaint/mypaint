@@ -10,9 +10,9 @@ import os
 import sys
 import logging
 
-# This imports the global gettext package, not src/lib/gettext
+# This imports the global gettext package, not src/purelib/gettext
 import gettext
-import lib.config as config
+import purelib.config as config
 
 logger = logging.getLogger(__file__)
 
@@ -39,17 +39,17 @@ def init_gettext(localepath):
     """
 
     import locale
-    import lib.i18n
+    import purelib.i18n
 
     # Required in Windows for the "Region and Language" settings
     # to take effect.
-    lib.i18n.set_i18n_envvars()
-    lib.i18n.fixup_i18n_envvars()
+    purelib.i18n.set_i18n_envvars()
+    purelib.i18n.fixup_i18n_envvars()
 
     # Internationalization
     # Source of many a problem down the line, so lotsa debugging here.
     logger.debug("localepath: %r", localepath)
-    logger.debug("getdefaultlocale(): %r", lib.i18n.getdefaultlocale())
+    logger.debug("getdefaultlocale(): %r", purelib.i18n.getdefaultlocale())
 
     # Set the user's preferred locale.
     # https://docs.python.org/2/library/locale.html

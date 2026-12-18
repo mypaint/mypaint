@@ -657,9 +657,9 @@ class ObservableDict(dict):
         :param bool flush: if this is False, the flush is optional too
         :param **kwargs: passed through to observers
 
-        See: `lib.observable.event` for details of the signalling
+        See: `purelib.observable.event` for details of the signalling
         mechanism.
-        See also: lib.document.Document.sync_pending_changes().
+        See also: purelib.document.Document.sync_pending_changes().
 
         """
 

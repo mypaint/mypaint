@@ -11,7 +11,7 @@
 
 import math
 
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 
 def clamp(v, bottom, top):

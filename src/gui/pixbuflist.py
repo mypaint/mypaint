@@ -10,15 +10,15 @@
 from math import ceil
 import logging
 
-from lib.gibindings import Gtk
-from lib.gibindings import Gdk
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import Gdk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import GLib
 
-from lib import helpers
-from lib.observable import event
+from purelib import helpers
+from purelib.observable import event
 from . import uicolor
-from lib.pycompat import xrange
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 

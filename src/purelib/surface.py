@@ -16,12 +16,12 @@ import logging
 
 import numpy as np
 
-from . import mypaintlib
-import lib.helpers
-from lib.errors import FileHandlingError
-from lib.gettext import C_
-import lib.feedback
-from lib.pycompat import xrange
+from platlib import mypaintlib
+import purelib.helpers
+from purelib.errors import FileHandlingError
+from purelib.gettext import C_
+import purelib.feedback
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +41,7 @@ class Bounded(object):
         """Returns the bounding box of the object, in model coords
 
         :returns: the data bounding box
-        :rtype: lib.helpers.Rect
+        :rtype: purelib.helpers.Rect
 
         """
 
@@ -65,7 +65,7 @@ class TileAccessible(Bounded):
         data, or alternatively they must allow the underlying data to be
         manipulated directly via the yielded object.
 
-        See lib.tiledsurface.MyPaintSurface.tile_request() for a fuller
+        See purelib.tiledsurface.MyPaintSurface.tile_request() for a fuller
         explanation of this interface and its expectations.
 
         """
@@ -144,12 +144,12 @@ def get_tiles_bbox(tile_coords):
     >>> get_tiles_bbox(coords[1:-1])
     Rect(-640, -128, 1024, 448)
     """
-    bounds = lib.helpers.coordinate_bounds(tile_coords)
+    bounds = purelib.helpers.coordinate_bounds(tile_coords)
     if bounds is None:
-        return lib.helpers.Rect()
+        return purelib.helpers.Rect()
     else:
         x0, y0, x1, y1 = bounds
-        return lib.helpers.Rect(N * x0, N * y0, N * (x1 - x0 + 1), N * (y1 - y0 + 1))
+        return purelib.helpers.Rect(N * x0, N * y0, N * (x1 - x0 + 1), N * (y1 - y0 + 1))
 
 
 def scanline_strips_iter(
@@ -224,7 +224,7 @@ def save_as_png(surface, filename, *rect, **kwargs):
     :param tuple *rect: Rectangle (x, y, w, h) to save
     :param bool alpha: If true, write a PNG with alpha
     :param progress: Updates a UI every scanline strip.
-    :type progress: lib.feedback.Progress or None
+    :type progress: purelib.feedback.Progress or None
     :param bool single_tile_pattern: True if surface is one tile only.
     :param bool save_srgb_chunks: Set to False to not save sRGB flags.
     :param tuple **kwargs: Passed to blit_tile_into (minus the above)
@@ -238,7 +238,7 @@ def save_as_png(surface, filename, *rect, **kwargs):
     cHRM and gAMA) will not be saved. MyPaint's default behaviour is
     currently to save these chunks.
 
-    Raises `lib.errors.FileHandlingError` with a descriptive string if
+    Raises `purelib.errors.FileHandlingError` with a descriptive string if
     something went wrong.
 
     """
@@ -257,7 +257,7 @@ def save_as_png(surface, filename, *rect, **kwargs):
         rect = (x, y, w, h)
 
     if not progress:
-        progress = lib.feedback.Progress()
+        progress = purelib.feedback.Progress()
     num_strips = int((1 + ((y + h) // N)) - (y // N))
     progress.items = num_strips
 
@@ -293,7 +293,7 @@ def save_as_png(surface, filename, *rect, **kwargs):
                     progress += 1
                 except Exception:
                     logger.exception(
-                        "Failed to update lib.feedback.Progress: " "dropping it"
+                        "Failed to update purelib.feedback.Progress: " "dropping it"
                     )
                     progress = None
             pngsave.close()

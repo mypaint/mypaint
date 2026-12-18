@@ -18,14 +18,14 @@ import re
 from copy import copy
 import logging
 
-from lib.helpers import clamp
-from lib.observable import event
-from lib.color import RGBColor
-from lib.color import YCbCrColor
-from lib.color import UIColor  # noqa
-from lib.pycompat import unicode
-from lib.pycompat import xrange
-from lib.pycompat import PY3
+from purelib.helpers import clamp
+from purelib.observable import event
+from purelib.color import RGBColor
+from purelib.color import YCbCrColor
+from purelib.color import UIColor  # noqa
+from purelib.pycompat import unicode
+from purelib.pycompat import xrange
+from purelib.pycompat import PY3
 from io import open
 
 logger = logging.getLogger(__name__)
@@ -62,7 +62,7 @@ class Palette(object):
 
         :param filehandle: Filehandle to load.
         :param filename: Name of a file to load.
-        :param colors: Iterable sequence of colors (lib.color.UIColor).
+        :param colors: Iterable sequence of colors (purelib.color.UIColor).
 
         The constructor arguments are mutually exclusive.  With no args
         specified, you get an empty palette.
@@ -200,7 +200,7 @@ class Palette(object):
 
         :param filehandle: File-like object (.write suffices)
 
-        >>> from lib.pycompat import PY3
+        >>> from purelib.pycompat import PY3
         >>> if PY3:
         ...     from io import StringIO
         ... else:
@@ -312,7 +312,7 @@ class Palette(object):
         """Moves the match position to the color closest to the argument.
 
         :param col: The color to match.
-        :type col: lib.color.UIColor
+        :type col: purelib.color.UIColor
         :param exact: Only consider exact matches, and not near-exact or
                 approximate matches.
         :type exact: bool

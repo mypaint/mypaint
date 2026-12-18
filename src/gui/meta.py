@@ -11,7 +11,7 @@
 
 """Program meta-information: consts & display.
 
-See also `lib.meta`.
+See also `purelib.meta`.
 
 """
 
@@ -20,14 +20,14 @@ import sys
 import os
 import platform
 
-from lib.gibindings import Gtk
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import GLib
+from purelib.gibindings import Gtk
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import GLib
 import cairo
 
-from lib.gettext import C_
-import lib.meta
-from lib.xml import escape
+from purelib.gettext import C_
+import purelib.meta
+from purelib.xml import escape
 
 ## Program-related string constants
 
@@ -264,9 +264,9 @@ def run_about_dialog(mainwin, app):
     """Runs MyPaint's about window as a transient modal dialog."""
     d = Gtk.AboutDialog()
     d.set_transient_for(mainwin)
-    d.set_program_name(lib.meta.MYPAINT_PROGRAM_NAME)
-    p = lib.meta.MYPAINT_PROGRAM_NAME
-    v_raw = app.version or lib.meta.MYPAINT_VERSION
+    d.set_program_name(purelib.meta.MYPAINT_PROGRAM_NAME)
+    p = purelib.meta.MYPAINT_PROGRAM_NAME
+    v_raw = app.version or purelib.meta.MYPAINT_VERSION
     v = "{mypaint_version}\n\n<small>({libs_versions})</small>".format(
         mypaint_version=escape(v_raw),
         libs_versions=escape(get_libs_version_string()),
@@ -280,7 +280,7 @@ def run_about_dialog(mainwin, app):
             "64bit": "w64",
         }.get(bits_str, bits_str)
         p = "{progname} {w_bits}".format(
-            progname=lib.meta.MYPAINT_PROGRAM_NAME,
+            progname=purelib.meta.MYPAINT_PROGRAM_NAME,
             w_bits=bits_str,
         )
     # Some strings have markup characters escaped in GTK because

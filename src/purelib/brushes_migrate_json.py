@@ -9,14 +9,14 @@
 
 """Bulk convert a directory of brushes to the new (v3) format.
 
-Usage: PYTHONPATH=. python -m src/lib/brushes_migrate_json [BRUSHDIR...]
+Usage: PYTHONPATH=. python -m src/purelib/brushes_migrate_json [BRUSHDIR...]
 
 """
 
 import sys
 import os
 
-from lib import brush
+from purelib import brush
 
 
 def migrate_brushes_to_json(dirpath):

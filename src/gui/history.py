@@ -11,13 +11,13 @@
 
 ## Imports
 
-from lib.gibindings import Gtk
-from lib.gibindings import GLib
-from lib.gibindings import GdkPixbuf
+from purelib.gibindings import Gtk
+from purelib.gibindings import GLib
+from purelib.gibindings import GdkPixbuf
 
-from lib.color import RGBColor
+from purelib.color import RGBColor
 from .colors import ColorAdjuster
-from lib.observable import event
+from purelib.observable import event
 from . import widgets
 
 ## Module constants

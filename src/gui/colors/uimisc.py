@@ -9,7 +9,7 @@
 
 """UI miscellanea."""
 
-from lib.gibindings import Gtk
+from purelib.gibindings import Gtk
 
 ## Layout constants ##
 

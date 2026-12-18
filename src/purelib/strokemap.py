@@ -17,11 +17,11 @@ from warnings import warn
 
 import numpy as np
 
-from . import mypaintlib
+from platlib import mypaintlib
 from . import idletask
-import lib.tiledsurface as tiledsurface
-from lib.surface import TileAccessible  # noqa
-from lib.pycompat import PY3, iteritems
+import purelib.tiledsurface as tiledsurface
+from purelib.surface import TileAccessible  # noqa
+from purelib.pycompat import PY3, iteritems
 
 logger = getLogger(__name__)
 TILE_SIZE = N = mypaintlib.TILE_SIZE
@@ -92,7 +92,7 @@ class StrokeShape(object):
     def init_from_string(self, data, translate_x, translate_y):
         """Initialize from a saved compressed byte string.
 
-        See lib.layer.data.PaintingLayer.load_from_openraster().
+        See purelib.layer.data.PaintingLayer.load_from_openraster().
         Format: "v2" strokemap format.
 
         """
@@ -120,7 +120,7 @@ class StrokeShape(object):
         >>> isinstance(bstr, bytes)
         True
 
-        See lib.layer.data.PaintingLayer.save_to_openraster().
+        See purelib.layer.data.PaintingLayer.save_to_openraster().
         Format: "v2" strokemap format.
 
         """

@@ -14,23 +14,23 @@
 import logging
 from copy import copy
 
-from lib.gettext import C_
-import lib.mypaintlib
-import lib.pixbufsurface
-import lib.helpers as helpers
-import lib.fileutils
-from lib.modes import STANDARD_MODES
-from lib.modes import STACK_MODES
-from lib.modes import PASS_THROUGH_MODE
+from purelib.gettext import C_
+import platlib.mypaintlib
+import purelib.pixbufsurface
+import purelib.helpers as helpers
+import purelib.fileutils
+from purelib.modes import STANDARD_MODES
+from purelib.modes import STACK_MODES
+from purelib.modes import PASS_THROUGH_MODE
 from . import core
 from . import data
-import lib.layer.error
-import lib.surface
-import lib.autosave
-import lib.feedback
-import lib.layer.core
+import purelib.layer.error
+import purelib.surface
+import purelib.autosave
+import purelib.feedback
+import purelib.layer.core
 from .rendering import Opcode
-from lib.pycompat import unicode
+from purelib.pycompat import unicode
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 ## Class defs
 
 
-class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
+class LayerStack(core.LayerBase, purelib.autosave.Autosaveable):
     """Ordered stack of layers, linear but nestable
 
     A stack's sub-layers are stored in the reverse order to that used by
@@ -98,10 +98,10 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
     ):
         """Load this layer from an open .ora file"""
         if elem.tag != "stack":
-            raise lib.layer.error.LoadingFailed("<stack/> expected")
+            raise purelib.layer.error.LoadingFailed("<stack/> expected")
 
         if not progress:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         progress.items = 1 + len(list(elem.findall("./*")))
 
         # Item 1: supercall
@@ -118,7 +118,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
         isolated_flag = unicode(elem.attrib.get("isolation", "auto"))
         # TODO: Check if this applies to CombineSpectralWGM as well
         is_pass_through = (
-            self.mode == lib.mypaintlib.CombineNormal
+            self.mode == platlib.mypaintlib.CombineNormal
             and self.opacity == 1.0
             and (isolated_flag.lower() == "auto")
         )
@@ -142,7 +142,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
             child = _layer_new_from_orazip(
                 orazip, elem, cache_dir, progress, self.root, x=x, y=y, **kwargs
             )
-        except lib.layer.error.LoadingFailed:
+        except purelib.layer.error.LoadingFailed:
             logger.warning("Skipping non-loadable layer")
         else:
             self.append(child)
@@ -152,7 +152,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
     ):
         """Loads layer flags and data from an OpenRaster-style dir"""
         if elem.tag != "stack":
-            raise lib.layer.error.LoadingFailed("<stack/> expected")
+            raise purelib.layer.error.LoadingFailed("<stack/> expected")
         super(LayerStack, self).load_from_openraster_dir(
             oradir, elem, cache_dir, progress, x=x, y=y, **kwargs
         )
@@ -163,7 +163,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
         isolated_flag = unicode(elem.attrib.get("isolation", "auto"))
         # TODO: Check if this applies to CombineSpectralWGM as well
         is_pass_through = (
-            self.mode == lib.mypaintlib.CombineNormal
+            self.mode == platlib.mypaintlib.CombineNormal
             and self.opacity == 1.0
             and (isolated_flag.lower() == "auto")
         )
@@ -189,7 +189,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
             child = _layer_new_from_oradir(
                 oradir, elem, cache_dir, progress, self.root, x=x, y=y, **kwargs
             )
-        except lib.layer.error.LoadingFailed:
+        except purelib.layer.error.LoadingFailed:
             logger.warning("Skipping non-loadable layer")
         else:
             self.append(child)
@@ -453,7 +453,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
             )
         src = root.get_tile_accessible_layer_rendering(self)
         dst = dst_layer._surface
-        return lib.tiledsurface.flood_fill(src, fill_args, dst)
+        return purelib.tiledsurface.flood_fill(src, fill_args, dst)
 
     def get_fillable(self):
         """False! Stacks can't be filled interactively or directly."""
@@ -467,7 +467,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
 
     ## Saving
 
-    @lib.fileutils.via_tempfile
+    @purelib.fileutils.via_tempfile
     def save_as_png(self, filename, *rect, **kwargs):
         """Save to a named PNG file.
 
@@ -489,7 +489,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
         """Saves the stack's data into an open OpenRaster ZipFile"""
 
         if not progress:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         progress.items = 1 + len(self)
 
         # MyPaint uses the same origin internally for all data layers,
@@ -636,9 +636,9 @@ def _layer_new_from_orazip(orazip, elem, cache_dir, progress, root, x=0, y=0, **
             return layer_class.new_from_openraster(
                 orazip, elem, cache_dir, progress, root, x=x, y=y, **kwargs
             )
-        except lib.layer.error.LoadingFailed:
+        except purelib.layer.error.LoadingFailed:
             pass
-    raise lib.layer.error.LoadingFailed(
+    raise purelib.layer.error.LoadingFailed(
         "No delegate class willing to load %r" % (elem,)
     )
 
@@ -650,9 +650,9 @@ def _layer_new_from_oradir(oradir, elem, cache_dir, progress, root, x=0, y=0, **
             return layer_class.new_from_openraster_dir(
                 oradir, elem, cache_dir, progress, root, x=x, y=y, **kwargs
             )
-        except lib.layer.error.LoadingFailed:
+        except purelib.layer.error.LoadingFailed:
             pass
-    raise lib.layer.error.LoadingFailed(
+    raise purelib.layer.error.LoadingFailed(
         "No delegate class willing to load %r" % (elem,)
     )
 

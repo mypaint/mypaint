@@ -13,19 +13,19 @@ import logging
 import numpy as np
 import threading
 
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
-import lib.helpers
-import lib.mypaintlib as myplib
-import lib.surface
-import lib.tiledsurface
-from lib.gettext import C_
-import lib.fill_common as fc
-from lib.fill_common import _OPAQUE, _FULL_TILE, _EMPTY_TILE
-import lib.modes
-import lib.morphology
+import purelib.helpers
+import platlib.mypaintlib as myplib
+import purelib.surface
+import purelib.tiledsurface
+from purelib.gettext import C_
+import purelib.fill_common as fc
+from purelib.fill_common import _OPAQUE, _FULL_TILE, _EMPTY_TILE
+import purelib.modes
+import purelib.morphology
 
-from lib.pycompat import iteritems
+from purelib.pycompat import iteritems
 
 logger = logging.getLogger(__name__)
 
@@ -64,7 +64,7 @@ def enqueue_overflows(queue, tile_coord, seeds, tiles_bbox, *p):
     :param seeds: 4-tuple of seed lists for n, e, s, w, relative to tile_coord
     :type seeds: (list, list, list, list)
     :param tiles_bbox: the bounding box of the fill operation
-    :type tiles_bbox: lib.fill_common.TileBoundingBox
+    :type tiles_bbox: purelib.fill_common.TileBoundingBox
     :param p: tuples of length >= 4, items added to queue items w. same index
 
     NOTE: This function improves readability significantly in exchange for a
@@ -240,7 +240,7 @@ class FloodFillArguments(object):
         :param framed: Whether the frame is enabled or not.
         :type framed: bool
         :param bbox: Bounding box: limits the fill
-        :type bbox: lib.helpers.Rect or equivalent 4-tuple
+        :type bbox: purelib.helpers.Rect or equivalent 4-tuple
         """
         self.target_pos = target_pos
         self.seeds = seeds
@@ -271,7 +271,7 @@ class FloodFillArguments(object):
         the alpha of the destination to change as well.
         """
         return self.lock_alpha and (
-            self.mode in lib.modes.MODES_DECREASING_BACKDROP_ALPHA
+            self.mode in purelib.modes.MODES_DECREASING_BACKDROP_ALPHA
         )
 
 
@@ -284,7 +284,7 @@ def flood_fill(src, fill_args, dst):
     :param fill_args: arguments common to all fill calls
     :type fill_args: FloodFillArguments
     :param dst: target surface
-    :type dst: lib.tiledsurface.MyPaintSurface
+    :type dst: purelib.tiledsurface.MyPaintSurface
     """
     handler = FillHandler()
     fill_function_args = (src, fill_args, dst, handler)
@@ -305,7 +305,7 @@ def _flood_fill(src, args, dst, handler):
     :param args: arguments common to all fill calls
     :type args: FloodFillArguments
     :param dst: target surface
-    :type dst: lib.tiledsurface.MyPaintSurface
+    :type dst: purelib.tiledsurface.MyPaintSurface
     :param handler: controller used to track state and cancel fill
     :type handler: FillHandler
     """
@@ -316,9 +316,9 @@ def _flood_fill(src, args, dst, handler):
     tiles_bbox = fc.TileBoundingBox(args.bbox)
 
     # Basic safety clamping
-    tolerance = lib.helpers.clamp(args.tolerance, 0.0, 1.0)
-    offset = lib.helpers.clamp(args.offset, -TILE_SIZE, TILE_SIZE)
-    feather = lib.helpers.clamp(args.feather, 0, TILE_SIZE)
+    tolerance = purelib.helpers.clamp(args.tolerance, 0.0, 1.0)
+    offset = purelib.helpers.clamp(args.offset, -TILE_SIZE, TILE_SIZE)
+    feather = purelib.helpers.clamp(args.feather, 0, TILE_SIZE)
 
     # Initial parameters
     target_color = get_target_color(src, *starting_coordinates(*args.target_pos))
@@ -335,11 +335,11 @@ def _flood_fill(src, args, dst, handler):
 
     # Dilate/Erode (Grow/Shrink)
     if offset != 0 and handler.run:
-        filled = lib.morphology.morph(handler, offset, filled)
+        filled = purelib.morphology.morph(handler, offset, filled)
 
     # Feather (Gaussian blur)
     if feather != 0 and handler.run:
-        filled = lib.morphology.blur(handler, feather, filled)
+        filled = purelib.morphology.blur(handler, feather, filled)
 
     # When dilating or blurring the fill, only respect the
     # bounding box limits if they are set by an active frame
@@ -489,7 +489,7 @@ def scanline_fill(handler, src, seed_lists, tiles_bbox, filler):
     :param seed_lists: dictionary, pairing tile coords with lists of seeds
     :type seed_lists: dict
     :param tiles_bbox: Bounding box for the fill
-    :type tiles_bbox: lib.fill_common.TileBoundingBox
+    :type tiles_bbox: purelib.fill_common.TileBoundingBox
     :param filler: filler instance performing the per-tile fill operation
     :type filler: myplib.Filler
     :returns: a dictionary of coord->tile mappings for the filled tiles
@@ -622,7 +622,7 @@ def gap_closing_fill(handler, src, seed_lists, tiles_bbox, filler, gap_closing_o
         seed_queue.append((seed_tile_coord, seeds))
 
     options = gap_closing_options
-    max_gap_size = lib.helpers.clamp(options.max_gap_size, 1, TILE_SIZE)
+    max_gap_size = purelib.helpers.clamp(options.max_gap_size, 1, TILE_SIZE)
     gc_filler = myplib.GapClosingFiller(max_gap_size, options.retract_seeps)
     gc_handler = _GCTileHandler(final, max_gap_size, tiles_bbox, filler, src)
     total_px = 0

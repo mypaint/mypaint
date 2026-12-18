@@ -20,29 +20,29 @@ import os.path
 from warnings import warn
 import contextlib
 
-from lib.gibindings import GdkPixbuf
-from lib.gibindings import GLib
+from purelib.gibindings import GdkPixbuf
+from purelib.gibindings import GLib
 import numpy as np
 
-from lib.eotf import eotf
-from lib.gettext import C_
-import lib.mypaintlib
-import lib.tiledsurface as tiledsurface
-from lib.tiledsurface import TileAccessible
-from lib.tiledsurface import TileBlittable
-import lib.helpers as helpers
-from lib.observable import event
-import lib.pixbuf
-import lib.cache
-from lib.modes import PASS_THROUGH_MODE
-from lib.modes import MODES_DECREASING_BACKDROP_ALPHA
+from purelib.eotf import eotf
+from purelib.gettext import C_
+import platlib.mypaintlib
+import purelib.tiledsurface as tiledsurface
+from purelib.tiledsurface import TileAccessible
+from purelib.tiledsurface import TileBlittable
+import purelib.helpers as helpers
+from purelib.observable import event
+import purelib.pixbuf
+import purelib.cache
+from purelib.modes import PASS_THROUGH_MODE
+from purelib.modes import MODES_DECREASING_BACKDROP_ALPHA
 from . import data
 from . import group
 from . import core
 from . import rendering
-import lib.feedback
-import lib.naming
-from lib.pycompat import xrange
+import purelib.feedback
+import purelib.naming
+from purelib.pycompat import xrange
 
 logger = logging.getLogger(__name__)
 
@@ -70,7 +70,7 @@ class PlaceholderLayer(group.LayerStack):
 class RootLayerStack(group.LayerStack):
     """Specialized document root layer stack
 
-    In addition to the basic lib.layer.group.LayerStack implementation,
+    In addition to the basic purelib.layer.group.LayerStack implementation,
     this class's methods and properties provide:
 
      * the document's background, using an internal BackgroundLayer;
@@ -85,7 +85,7 @@ class RootLayerStack(group.LayerStack):
     In other words, root layer stacks handle anything that needs
     document-scale oversight of the tree structure to operate.  An
     instance of this instantiated for the running app as part of the
-    primary `lib.document.Document` object.  The descendent layers of
+    primary `purelib.document.Document` object.  The descendent layers of
     this object are those that are presented as user-addressable layers
     in the Layers panel.
 
@@ -104,22 +104,22 @@ class RootLayerStack(group.LayerStack):
         "layer default names",
         "Root",
     )
-    INITIAL_MODE = lib.mypaintlib.CombineNormal
+    INITIAL_MODE = platlib.mypaintlib.CombineNormal
     PERMITTED_MODES = {INITIAL_MODE}
 
     ## Initialization
 
-    def __init__(self, doc=None, cache_size=lib.cache.DEFAULT_CACHE_SIZE, **kwargs):
+    def __init__(self, doc=None, cache_size=purelib.cache.DEFAULT_CACHE_SIZE, **kwargs):
         """Construct, as part of a model
 
         :param doc: The model document. May be None for testing.
-        :type doc: lib.document.Document
+        :type doc: purelib.document.Document
         :param cache_size: size of the layer render cache
         :type cache_size: int
         """
         super(RootLayerStack, self).__init__(**kwargs)
         self.doc = doc
-        self._render_cache = lib.cache.LRUCache(capacity=cache_size)
+        self._render_cache = purelib.cache.LRUCache(capacity=cache_size)
         # Background
         default_bg = (255, 255, 255)
         self._default_background = default_bg
@@ -130,7 +130,7 @@ class RootLayerStack(group.LayerStack):
         # or the document bounds.
         self._symmetry_unset = True
         self._symmetry_active = False
-        self._symmetry_type = lib.mypaintlib.SymmetryVertical
+        self._symmetry_type = platlib.mypaintlib.SymmetryVertical
         self._symmetry_center = (0, 0)
         self._symmetry_angle = 0
         self._symmetry_lines = 2
@@ -176,12 +176,12 @@ class RootLayerStack(group.LayerStack):
             self._render_cache_clear()
             return
 
-        n = lib.mypaintlib.TILE_SIZE
+        n = platlib.mypaintlib.TILE_SIZE
         tx_min = x // n
         tx_max = (x + w) // n
         ty_min = y // n
         ty_max = (y + h) // n
-        mipmap_level_max = lib.mypaintlib.MAX_MIPMAP_LEVEL
+        mipmap_level_max = platlib.mypaintlib.MAX_MIPMAP_LEVEL
 
         for tx in range(tx_min, tx_max + 1):
             for ty in range(ty_min, ty_max + 1):
@@ -425,10 +425,10 @@ class RootLayerStack(group.LayerStack):
         :param TileAccesible surface: The target surface.
         :param iterable tiles: The tile indices to render into "surface".
         :param int mipmap_level: downscale degree. Ensure tile indices match.
-        :param lib.layer.core.LayerBase overlay: A global overlay layer.
+        :param purelib.layer.core.LayerBase overlay: A global overlay layer.
         :param callable filter: Display filter (8bpc tile array mangler).
-        :param lib.layer.rendering.Spec spec: Explicit rendering spec.
-        :param lib.feedback.Progress progress: Feedback object.
+        :param purelib.layer.rendering.Spec spec: Explicit rendering spec.
+        :param purelib.feedback.Progress progress: Feedback object.
         :param bool background: Render the background? (None means natural).
         :param bool alpha: Deprecated alias for "background" (reverse sense).
         :param **kwargs: Extensibility.
@@ -438,7 +438,7 @@ class RootLayerStack(group.LayerStack):
 
         """
         if progress is None:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         tiles = list(tiles)
         progress.items = len(tiles)
         if len(tiles) == 0:
@@ -500,7 +500,7 @@ class RootLayerStack(group.LayerStack):
                     dst_over_opaque_base = None
                     if dst_has_alpha and opaque_base_tile is not None:
                         dst_over_opaque_base = dst
-                        lib.mypaintlib.tile_copy_rgba16_into_rgba16(
+                        platlib.mypaintlib.tile_copy_rgba16_into_rgba16(
                             opaque_base_tile,
                             dst_over_opaque_base,
                         )
@@ -518,8 +518,8 @@ class RootLayerStack(group.LayerStack):
 
                     if dst_over_opaque_base is not None:
                         dst_has_alpha = False
-                        lib.mypaintlib.tile_combine(
-                            lib.mypaintlib.CombineNormal,
+                        platlib.mypaintlib.tile_combine(
+                            platlib.mypaintlib.CombineNormal,
                             dst,
                             dst_over_opaque_base,
                             False,
@@ -536,9 +536,9 @@ class RootLayerStack(group.LayerStack):
                     # Rendering just happened.
                     # Convert to 8bpc, and maybe store.
                     if dst_has_alpha:
-                        conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                        conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
                     else:
-                        conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                        conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
                     conv(dst, dst_8bpc_orig, eotf())
 
                     if use_cache:
@@ -562,7 +562,7 @@ class RootLayerStack(group.LayerStack):
     def render_layer_preview(self, layer, size=256, bbox=None, **options):
         """Render a standardized thumbnail/preview of a specific layer.
 
-        :param lib.layer.core.LayerBase layer: The layer to preview.
+        :param purelib.layer.core.LayerBase layer: The layer to preview.
         :param int size: Size of the output pixbuf.
         :param tuple bbox: Rectangle to render (x, y, w, h).
         :param **options: Passed to render().
@@ -572,7 +572,7 @@ class RootLayerStack(group.LayerStack):
         x, y, w, h = self._validate_layer_bbox_arg(layer, bbox)
 
         mipmap_level = 0
-        while mipmap_level < lib.tiledsurface.MAX_MIPMAP_LEVEL:
+        while mipmap_level < purelib.tiledsurface.MAX_MIPMAP_LEVEL:
             if max(w, h) <= size:
                 break
             mipmap_level += 1
@@ -585,7 +585,7 @@ class RootLayerStack(group.LayerStack):
 
         spec = self._get_render_spec_for_layer(layer)
 
-        surface = lib.pixbufsurface.Surface(x, y, w, h)
+        surface = purelib.pixbufsurface.Surface(x, y, w, h)
         surface.pixbuf.fill(0x00000000)
         tiles = list(surface.get_tiles())
         self.render(surface, tiles, mipmap_level, spec=spec, **options)
@@ -600,7 +600,7 @@ class RootLayerStack(group.LayerStack):
     def render_layer_as_pixbuf(self, layer, bbox=None, **options):
         """Render a layer as a GdkPixbuf.
 
-        :param lib.layer.core.LayerBase layer: The layer to preview.
+        :param purelib.layer.core.LayerBase layer: The layer to preview.
         :param tuple bbox: Rectangle to render (x, y, w, h).
         :param **options: Passed to render().
         :rtype: GdkPixbuf.Pixbuf
@@ -615,7 +615,7 @@ class RootLayerStack(group.LayerStack):
         x, y, w, h = self._validate_layer_bbox_arg(layer, bbox)
         spec = self._get_render_spec_for_layer(layer)
 
-        surface = lib.pixbufsurface.Surface(x, y, w, h)
+        surface = purelib.pixbufsurface.Surface(x, y, w, h)
         surface.pixbuf.fill(0x00000000)
         tiles = list(surface.get_tiles())
         self.render(surface, tiles, 0, spec=spec, **options)
@@ -633,7 +633,7 @@ class RootLayerStack(group.LayerStack):
         rendering = _TileRenderWrapper(self, spec, use_cache=False)
         if "alpha" not in options:
             options["alpha"] = True
-        lib.surface.save_as_png(rendering, filename, *bbox, **options)
+        purelib.surface.save_as_png(rendering, filename, *bbox, **options)
 
     def get_tile_accessible_layer_rendering(self, layer):
         """Get a TileAccessible temporary rendering of a sublayer.
@@ -652,7 +652,7 @@ class RootLayerStack(group.LayerStack):
         """Get a standardized rendering spec for a single layer.
 
         :param layer: The layer to render, can be the RootLayerStack.
-        :rtype: lib.layer.rendering.Spec
+        :rtype: purelib.layer.rendering.Spec
 
         This method prepares a standardized rendering spec that shows a
         specific sublayer by itself, or the root stack complete with
@@ -711,14 +711,14 @@ class RootLayerStack(group.LayerStack):
 
         if dst_is_8bpc:
             if dst_has_alpha:
-                conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
             else:
-                conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
             conv(dst, dst_8bpc_orig, eotf())
             dst = dst_8bpc_orig
 
     def _validate_layer_bbox_arg(
-        self, layer, bbox, min_size=lib.tiledsurface.TILE_SIZE
+        self, layer, bbox, min_size=purelib.tiledsurface.TILE_SIZE
     ):
         """Check a bbox arg, defaulting it to the data size of a layer."""
         min_size = int(min_size)
@@ -771,7 +771,7 @@ class RootLayerStack(group.LayerStack):
             elif opcode == rendering.Opcode.POP:
                 src = dst
                 dst, dst_has_alpha = stack.pop(-1)
-                lib.mypaintlib.tile_combine(
+                platlib.mypaintlib.tile_combine(
                     mode,
                     src,
                     dst,
@@ -780,7 +780,7 @@ class RootLayerStack(group.LayerStack):
                 )
             else:
                 raise RuntimeError(
-                    "Unknown lib.layer.rendering.Opcode: %r",
+                    "Unknown purelib.layer.rendering.Opcode: %r",
                     opcode,
                 )
         if len(stack) > 0:
@@ -1210,7 +1210,7 @@ class RootLayerStack(group.LayerStack):
         newname = layer._name
         if newname is None or blank.match(newname):
             newname = layer.DEFAULT_NAME
-        return lib.naming.make_unique_name(newname, existing)
+        return purelib.naming.make_unique_name(newname, existing)
 
     ## Layer path manipulation
 
@@ -1556,7 +1556,7 @@ class RootLayerStack(group.LayerStack):
         all children of isolated layers are excluded, but not the
         isolated layers themselves.
 
-            >>> root.deepget([1]).mode = lib.mypaintlib.CombineMultiply
+            >>> root.deepget([1]).mode = platlib.mypaintlib.CombineMultiply
             >>> walk = list(root.walk(bghit=True))
             >>> root.deepget([1]) in {l for p, l in walk}
             True
@@ -1887,7 +1887,7 @@ class RootLayerStack(group.LayerStack):
 
         :param tuple path: Path to normalize
         :returns: New normalized layer
-        :rtype: lib.layer.data.PaintingLayer
+        :rtype: purelib.layer.data.PaintingLayer
 
         The normalize operation does whatever is needed to convert a
         layer of any type into a normal painting layer with full opacity
@@ -1924,14 +1924,14 @@ class RootLayerStack(group.LayerStack):
             return data.PaintingLayer(name=srclayer.name)
 
         if isinstance(srclayer, data.PaintingLayer):
-            if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+            if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
                 return deepcopy(srclayer)
 
         # Backdrops need removing if they combine with this layer's data.
         # Surface-backed layers' tiles can just be used as-is if they're
         # already fairly normal.
         needs_backdrop_removal = True
-        if srclayer.mode == lib.mypaintlib.CombineNormal and srclayer.opacity == 1.0:
+        if srclayer.mode == platlib.mypaintlib.CombineNormal and srclayer.opacity == 1.0:
 
             # Optimizations for the tiled-surface types
             if isinstance(srclayer, data.PaintingLayer):
@@ -1948,10 +1948,10 @@ class RootLayerStack(group.LayerStack):
         # Begin building output, collecting tile indices and strokemaps.
         dstlayer = data.PaintingLayer()
         dstlayer.name = srclayer.name
-        if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+        if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
             dstlayer.mode = srclayer.mode
         else:
-            dstlayer.mode = lib.mypaintlib.CombineNormal
+            dstlayer.mode = platlib.mypaintlib.CombineNormal
         tiles = set()
         for p, layer in self.walk():
             if not path_startswith(p, path):
@@ -1990,11 +1990,11 @@ class RootLayerStack(group.LayerStack):
             bd = np.zeros(tiledims, dtype="uint16")
             with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                 self._process_ops_list(bd_ops, bd, True, tx, ty, 0)
-                lib.mypaintlib.tile_copy_rgba16_into_rgba16(bd, dst)
+                platlib.mypaintlib.tile_copy_rgba16_into_rgba16(bd, dst)
                 self._process_ops_list(src_ops, dst, True, tx, ty, 0)
                 if bd_ops:
                     dst[:, :, 3] = 0  # minimize alpha (discard original)
-                    lib.mypaintlib.tile_flat2rgba(dst, bd)
+                    platlib.mypaintlib.tile_flat2rgba(dst, bd)
 
         return dstlayer
 
@@ -2035,7 +2035,7 @@ class RootLayerStack(group.LayerStack):
 
         :param tuple path: Path to the top layer to Merge Down
         :returns: New merged layer
-        :rtype: lib.layer.data.PaintingLayer
+        :rtype: purelib.layer.data.PaintingLayer
 
         The current layer and the one below it are merged into a new
         layer, if that is possible, and the new layer is returned.
@@ -2078,10 +2078,10 @@ class RootLayerStack(group.LayerStack):
         # Build output strokemap, determine set of data tiles to merge
         dstlayer = data.PaintingLayer()
         srclayer = self.deepget(path)
-        if srclayer.mode == lib.mypaintlib.CombineSpectralWGM:
+        if srclayer.mode == platlib.mypaintlib.CombineSpectralWGM:
             dstlayer.mode = srclayer.mode
         else:
-            dstlayer.mode = lib.mypaintlib.CombineNormal
+            dstlayer.mode = platlib.mypaintlib.CombineNormal
         tiles = set()
         for layer in merge_layers:
             tiles.update(layer.get_tile_coords())
@@ -2104,8 +2104,8 @@ class RootLayerStack(group.LayerStack):
             with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                 for layer in merge_layers:
                     mode = layer.mode
-                    if mode != lib.mypaintlib.CombineSpectralWGM:
-                        mode = lib.mypaintlib.CombineNormal
+                    if mode != platlib.mypaintlib.CombineSpectralWGM:
+                        mode = platlib.mypaintlib.CombineNormal
                     layer._surface.composite_tile(
                         dst,
                         True,
@@ -2121,7 +2121,7 @@ class RootLayerStack(group.LayerStack):
         """Create and return the merge of all currently visible layers
 
         :returns: New merged layer
-        :rtype: lib.layer.data.PaintingLayer
+        :rtype: purelib.layer.data.PaintingLayer
 
         All visible layers are merged into a new PaintingLayer, which is
         returned. Nothing is inserted or removed from the stack.  The
@@ -2161,7 +2161,7 @@ class RootLayerStack(group.LayerStack):
 
         # Start making the output layer.
         dstlayer = data.PaintingLayer()
-        dstlayer.mode = lib.mypaintlib.CombineNormal
+        dstlayer.mode = platlib.mypaintlib.CombineNormal
         dstlayer.strokes = strokes
         name = C_(
             "layer default names: joiner punctuation for merged layers",
@@ -2190,7 +2190,7 @@ class RootLayerStack(group.LayerStack):
                 with dstsurf.tile_request(tx, ty, readonly=False) as dst:
                     with bgsurf.tile_request(tx, ty, readonly=True) as bg:
                         dst[:, :, 3] = 0  # minimize alpha (discard original)
-                        lib.mypaintlib.tile_flat2rgba(dst, bg)
+                        platlib.mypaintlib.tile_flat2rgba(dst, bg)
 
         return dstlayer
 
@@ -2261,7 +2261,7 @@ class RootLayerStack(group.LayerStack):
         # Normalize each child layer that needs it.
         # Refactoring can cope with some opacity variations.
         for i, child in enumerate(targ_group):
-            if child.mode == lib.mypaintlib.CombineNormal:
+            if child.mode == platlib.mypaintlib.CombineNormal:
                 continue
             child_path = tuple(list(targ_path) + [i])
             child = self.layer_new_normalized(child_path)
@@ -2284,7 +2284,7 @@ class RootLayerStack(group.LayerStack):
 
         # Insert a layer to contain all the common pixels or tiles
         common_layer = data.PaintingLayer()
-        common_layer.mode = lib.mypaintlib.CombineNormal
+        common_layer.mode = platlib.mypaintlib.CombineNormal
         common_layer.name = C_(
             "layer default names: refactor: name of the common areas layer",
             "Common",
@@ -2425,7 +2425,7 @@ class RootLayerStack(group.LayerStack):
             )
             assert self._no_background, "Only one background is permitted"
             try:
-                bg_pixbuf = lib.pixbuf.load_from_zipfile(
+                bg_pixbuf = purelib.pixbuf.load_from_zipfile(
                     datazip=orazip,
                     filename=bg_src,
                     progress=progress,
@@ -2474,7 +2474,7 @@ class RootLayerStack(group.LayerStack):
             )
             assert self._no_background, "Only one background is permitted"
             try:
-                bg_pixbuf = lib.pixbuf.load_from_file(
+                bg_pixbuf = purelib.pixbuf.load_from_file(
                     filename=os.path.join(oradir, bg_src),
                     progress=progress,
                 )
@@ -2494,7 +2494,7 @@ class RootLayerStack(group.LayerStack):
     ):
         """Saves the stack's data into an open OpenRaster ZipFile"""
         if not progress:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         progress.items = 10
 
         # First 90%: save the stack contents normally.
@@ -2642,9 +2642,9 @@ class RootLayerStack(group.LayerStack):
         """Event: a layer thumbnail was updated.
 
         :param tuple path: The path to _layer_.
-        :param lib.layer.core.LayerBase layer: The layer that was updated.
+        :param purelib.layer.core.LayerBase layer: The layer that was updated.
 
-        See lib.layer.core.LayerBase.thumbnail
+        See purelib.layer.core.LayerBase.thumbnail
 
         """
         pass
@@ -2680,7 +2680,7 @@ class _TileRenderWrapper(TileAccessible, TileBlittable):
         """Adapt a renderable object to support "tile_request()".
 
         :param RootLayerStack root: root of a tree.
-        :param lib.layer.rendering.Spec spec: How to render it.
+        :param purelib.layer.rendering.Spec spec: How to render it.
         :param bool use_cache: Cache rendered output.
 
         """
@@ -2752,9 +2752,9 @@ class _TileRenderWrapper(TileAccessible, TileBlittable):
         with self.tile_request(tx, ty, readonly=True) as src:
             assert src.dtype == "uint16"
             if dst_has_alpha:
-                conv = lib.mypaintlib.tile_convert_rgba16_to_rgba8
+                conv = platlib.mypaintlib.tile_convert_rgba16_to_rgba8
             else:
-                conv = lib.mypaintlib.tile_convert_rgbu16_to_rgbu8
+                conv = platlib.mypaintlib.tile_convert_rgbu16_to_rgbu8
             conv(src, dst, eotf())
 
     def __getattr__(self, attr):

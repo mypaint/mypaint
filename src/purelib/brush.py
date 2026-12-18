@@ -12,12 +12,12 @@ import copy
 import math
 import json
 
-from lib import mypaintlib
-from lib import helpers
-from lib import brushsettings
-from lib.eotf import eotf
-from lib.pycompat import unicode
-from lib.pycompat import PY3
+from platlib import mypaintlib
+from purelib import helpers
+from purelib import brushsettings
+from purelib.eotf import eotf
+from purelib.pycompat import unicode
+from purelib.pycompat import PY3
 
 if PY3:
     from urllib.parse import unquote

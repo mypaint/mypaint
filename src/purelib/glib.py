@@ -21,10 +21,10 @@ unicode, and may not even be UTF-8). This module works around that.
 import logging
 import sys
 
-from lib.pycompat import PY3
-from lib.pycompat import unicode
+from purelib.pycompat import PY3
+from purelib.pycompat import unicode
 
-from lib.gibindings import GLib
+from purelib.gibindings import GLib
 
 logger = logging.getLogger(__name__)
 
@@ -173,7 +173,7 @@ def init_user_dir_caches():
 
     The first time this module is imported is from a particular point in
     the launch script, after all the i18n setup is done and before
-    lib.mypaintlib is imported. If they're not cached up-front in this
+    platlib.mypaintlib is imported. If they're not cached up-front in this
     manner, get_user_config_dir() & friends may return literal "?"s in
     place of non-ASCII characters (Windows systems with non-ASCII user
     profile dirs are known to trigger this).

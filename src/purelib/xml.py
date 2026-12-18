@@ -12,7 +12,7 @@
 
 ## Imports
 
-from lib.pycompat import PY3
+from purelib.pycompat import PY3
 
 import xml.etree.ElementTree as _ET
 

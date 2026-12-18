@@ -24,24 +24,24 @@ import uuid
 import struct
 import contextlib
 
-from lib.brush import BrushInfo
-from lib.gettext import C_
-from lib.tiledsurface import N
-import lib.tiledsurface as tiledsurface
-import lib.strokemap
-import lib.helpers as helpers
-import lib.fileutils
-import lib.pixbuf
-import lib.modes
-import lib.mypaintlib
+from purelib.brush import BrushInfo
+from purelib.gettext import C_
+from purelib.tiledsurface import N
+import purelib.tiledsurface as tiledsurface
+import purelib.strokemap
+import purelib.helpers as helpers
+import purelib.fileutils
+import purelib.pixbuf
+import purelib.modes
+import platlib.mypaintlib
 from . import core
-import lib.layer.error
-import lib.autosave
-import lib.xml
-import lib.feedback
+import purelib.layer.error
+import purelib.autosave
+import purelib.xml
+import purelib.feedback
 from . import rendering
-from lib.pycompat import PY3
-from lib.pycompat import unicode
+from purelib.pycompat import PY3
+from purelib.pycompat import unicode
 
 if PY3:
     from io import StringIO
@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
 ## Base classes
 
 
-class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
+class SurfaceBackedLayer(core.LayerBase, purelib.autosave.Autosaveable):
     """Minimal Surface-backed layer implementation
 
     This minimal implementation is backed by a surface, which is used
@@ -171,7 +171,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
                 src_ext,
                 suffixes,
             )
-            raise lib.layer.error.LoadingFailed(
+            raise purelib.layer.error.LoadingFailed(
                 "Only %r are supported" % (suffixes,),
             )
         # Delegate the actual loading part
@@ -191,7 +191,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
         extract and then keep the file around afterwards.
 
         """
-        pixbuf = lib.pixbuf.load_from_zipfile(
+        pixbuf = purelib.pixbuf.load_from_zipfile(
             datazip=orazip,
             filename=src,
             progress=progress,
@@ -230,7 +230,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
                 src_ext,
                 suffixes,
             )
-            raise lib.layer.error.LoadingFailed(
+            raise purelib.layer.error.LoadingFailed(
                 "Only %r are supported" % (suffixes,),
             )
         # Delegate the actual loading part
@@ -271,15 +271,15 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
             progress.items = int(s.st_size)
         try:
             with open(filename, "rb") as fp:
-                pixbuf = lib.pixbuf.load_from_stream(fp, progress, image_type)
+                pixbuf = purelib.pixbuf.load_from_stream(fp, progress, image_type)
         except Exception as err:
             if self.FALLBACK_CONTENT is None:
-                raise lib.layer.error.LoadingFailed(
+                raise purelib.layer.error.LoadingFailed(
                     "Failed to load %r: %r" % (filename, str(err)),
                 )
             logger.warning("Failed to load %r: %r", filename, str(err))
             logger.info("Using fallback content instead of %r", filename)
-            pixbuf = lib.pixbuf.load_from_stream(
+            pixbuf = purelib.pixbuf.load_from_stream(
                 StringIO(self.FALLBACK_CONTENT),
             )
         return self.load_surface_from_pixbuf(pixbuf, x, y)
@@ -344,7 +344,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
             if self not in spec.layers:
                 return []
 
-        mode_default = lib.modes.default_mode()
+        mode_default = purelib.modes.default_mode()
         if spec.previewing:
             mode = mode_default
             opacity = 1.0
@@ -396,7 +396,7 @@ class SurfaceBackedLayer(core.LayerBase, lib.autosave.Autosaveable):
 
     ## Saving
 
-    @lib.fileutils.via_tempfile
+    @purelib.fileutils.via_tempfile
     def save_as_png(self, filename, *rect, **kwargs):
         """Save to a named PNG file
 
@@ -806,7 +806,7 @@ class FileBackedLayer(SurfaceBackedLayer, core.ExternallyEditable):
             with open(src_path, "rb") as src_fp:
                 shutil.copyfileobj(src_fp, tmp_fp)
             tmp_fp.close()
-            lib.fileutils.replace(tmp_path, final_path)
+            purelib.fileutils.replace(tmp_path, final_path)
             self.autosave_dirty = False
         # Return details of what gets written.
         manifest.add(final_relpath)
@@ -1043,7 +1043,7 @@ class BackgroundLayer(SurfaceBackedLayer):
     # no distinction is made when such files are subseqently saved.
 
     ORA_BGTILE_LEGACY_ATTR = "background_tile"
-    ORA_BGTILE_ATTR = "{%s}background-tile" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+    ORA_BGTILE_ATTR = "{%s}background-tile" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
 
     def __init__(self, bg, **kwargs):
         if isinstance(bg, tiledsurface.Background):
@@ -1055,7 +1055,7 @@ class BackgroundLayer(SurfaceBackedLayer):
         )
         self.locked = False
         self.visible = True
-        self.mode = lib.mypaintlib.CombineNormal
+        self.mode = platlib.mypaintlib.CombineNormal
         self.opacity = 1.0
 
     def set_surface(self, surface):
@@ -1069,7 +1069,7 @@ class BackgroundLayer(SurfaceBackedLayer):
     ):
 
         if not progress:
-            progress = lib.feedback.Progress()
+            progress = purelib.feedback.Progress()
         progress.items = 2
 
         # Item 1: save as a regular layer for other apps.
@@ -1337,7 +1337,7 @@ class SimplePaintingLayer(SurfaceBackedLayer):
         """Fills a point on the surface with a color
 
         :param fill_args: Parameters common to all fill calls
-        :type fill_args: lib.floodfill.FloodFillArguments
+        :type fill_args: purelib.floodfill.FloodFillArguments
         :param dst_layer: Optional target layer (default is self!)
         :type dst_layer: StrokemappedPaintingLayer
 
@@ -1383,7 +1383,7 @@ class SimplePaintingLayer(SurfaceBackedLayer):
         """Render a part of a stroke to the canvas surface
 
         :param brush: The brush to use for rendering dabs
-        :type brush: lib.brush.Brush
+        :type brush: purelib.brush.Brush
         :param x: Input event's X coord, translated to document coords
         :param y: Input event's Y coord, translated to document coords
         :param pressure: Input event's pressure
@@ -1400,7 +1400,7 @@ class SimplePaintingLayer(SurfaceBackedLayer):
 
         Use this for the incremental painting of segments of a stroke
         corresponding to single input events.  The return value tells
-        the caller whether to finalize the lib.stroke.Stroke which is
+        the caller whether to finalize the purelib.stroke.Stroke which is
         currently recording the user's input, and begin recording a new
         one. You can choose to ignore it if you're just using a
         SimplePaintingLayer and not recording strokes.
@@ -1424,10 +1424,10 @@ class SimplePaintingLayer(SurfaceBackedLayer):
         return split
 
     @contextlib.contextmanager
-    def cairo_request(self, x, y, w, h, mode=lib.modes.default_mode):
+    def cairo_request(self, x, y, w, h, mode=purelib.modes.default_mode):
         """Get a Cairo context for a given area, then put back changes.
 
-        See lib.tiledsurface.MyPaintSurface.cairo_request() for details.
+        See purelib.tiledsurface.MyPaintSurface.cairo_request() for details.
         This is just a wrapper.
 
         """
@@ -1450,7 +1450,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
     color information to be picked from the canvas.
 
     The caller of stroke_to() is expected to also maintain a current
-    lib.stroke.Stroke object which records user input for the current
+    purelib.stroke.Stroke object which records user input for the current
     stroke, but no shape info. When stroke_to() says to break the
     stroke, or when the caller wishes to break a stroke, feed these
     details back to the layer via add_stroke_shape() to update the
@@ -1467,7 +1467,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
     # attribute (and the "v2" strokemap format, if the format changes)
     # throughout v2.x.
 
-    _ORA_STROKEMAP_ATTR = "{%s}strokemap" % (lib.xml.OPENRASTER_MYPAINT_NS,)
+    _ORA_STROKEMAP_ATTR = "{%s}strokemap" % (purelib.xml.OPENRASTER_MYPAINT_NS,)
     _ORA_STROKEMAP_LEGACY_ATTR = "mypaint_strokemap_v2"
 
     ## Initializing & resetting
@@ -1566,7 +1566,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
         """Render a whole captured stroke to the canvas
 
         :param stroke: The stroke to render
-        :type stroke: lib.stroke.Stroke
+        :type stroke: purelib.stroke.Stroke
         """
         stroke.render(self._surface)
         self.autosave_dirty = True
@@ -1575,11 +1575,11 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
         """Adds a rendered stroke's shape to the strokemap
 
         :param stroke: the stroke sequence which has been rendered
-        :type stroke: lib.stroke.Stroke
+        :type stroke: purelib.stroke.Stroke
         :param before: layer snapshot taken before the stroke started
-        :type before: lib.layer.StrokemappedPaintingLayerSnapshot
+        :type before: purelib.layer.StrokemappedPaintingLayerSnapshot
 
-        The StrokeMap is a stack of lib.strokemap.StrokeShape objects which
+        The StrokeMap is a stack of purelib.strokemap.StrokeShape objects which
         encapsulate the shape of a rendered stroke, and the brush settings
         which were used to render it.  The shape of the rendered stroke is
         determined by visually diffing snapshots taken before the stroke
@@ -1587,7 +1587,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
 
         """
         after_sshot = self._surface.save_snapshot()
-        shape = lib.strokemap.StrokeShape.new_from_snapshots(
+        shape = purelib.strokemap.StrokeShape.new_from_snapshots(
             before.surface_sshot,
             after_sshot,
         )
@@ -1640,7 +1640,7 @@ class StrokemappedPaintingLayer(SimplePaintingLayer):
                 brushes.append(b_string)
             elif t == b"s":
                 brush_id, length = struct.unpack(">II", f.read(2 * 4))
-                stroke = lib.strokemap.StrokeShape()
+                stroke = purelib.strokemap.StrokeShape()
                 tmp = f.read(length)
                 stroke.init_from_string(tmp, x, y)
                 stroke.brush_string = brushes[brush_id]
@@ -1840,7 +1840,7 @@ class _StrokemapFileUpdateTask(object):
         else:
             self._tmp.write(b"}")
             self._tmp.close()
-            lib.fileutils.replace(self._tmp.name, self._final_name)
+            purelib.fileutils.replace(self._tmp.name, self._final_name)
             logger.debug("autosave: updated %r", self._final_name)
             return False
 
