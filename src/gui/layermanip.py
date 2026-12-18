@@ -77,7 +77,7 @@ class LayerMoveMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
     ## Initialization
 
     def __init__(self, **kwds):
-        super(LayerMoveMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         self._cmd = None
         self._drag_update_idler_srcid = None
         self.final_modifiers = 0

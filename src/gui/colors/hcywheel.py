@@ -401,7 +401,7 @@ class HCYMaskEditorWheel(HCYHueChromaWheel):
 
     def __init__(self):
         """Instantiate, and connect the editor events."""
-        super(HCYMaskEditorWheel, self).__init__()
+        super().__init__()
 
         self.connect("realize", self._realize_cb)
         self.connect("button-press-event", self.__button_press_cb)
@@ -983,7 +983,7 @@ class HCYMaskTemplateDialog(Gtk.Dialog):
         return templates
 
     def __init__(self, parent, target):
-        super(HCYMaskTemplateDialog, self).__init__(
+        super().__init__(
             title=C_(
                 "HCY Gamut Mask new-from-template dialog: window title",
                 "New Gamut Mask from Template",
@@ -1051,7 +1051,7 @@ class HCYMaskPropertiesDialog(Gtk.Dialog):
     """Dialog for choosing, editing, or enabling/disabling masks."""
 
     def __init__(self, parent, target):
-        super(HCYMaskPropertiesDialog, self).__init__(
+        super().__init__(
             title=C_(
                 "HCY Gamut Mask Editor dialog: window title",
                 "Gamut Mask Editor",

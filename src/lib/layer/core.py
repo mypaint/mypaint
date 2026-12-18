@@ -78,7 +78,7 @@ class LayerBase(Renderable):
         All layer subclasses must permit construction without
         parameters.
         """
-        super(LayerBase, self).__init__()
+        super().__init__()
         # Defaults for the notifiable properties
         self._opacity = 1.0
         self._name = name
@@ -961,7 +961,7 @@ class LayerBaseSnapshot:
     """
 
     def __init__(self, layer):
-        super(LayerBaseSnapshot, self).__init__()
+        super().__init__()
         self.name = layer.name
         self.mode = layer.mode
         self.opacity = layer.opacity

@@ -119,7 +119,7 @@ class _SimpleAdjusterAdapter(Gtk.VBox):
     ADJUSTER_CLASS = None
 
     def __init__(self):
-        super(_SimpleAdjusterAdapter, self).__init__()
+        super().__init__()
         adjuster = self.ADJUSTER_CLASS()
         from gui.application import get_app
 

@@ -200,7 +200,7 @@ class BrushManager:
         >>> rmtree(tmpdir)
 
         """
-        super(BrushManager, self).__init__()
+        super().__init__()
 
         # Default pigment setting when not specified by the brush
         self.pigment_by_default = None
@@ -1185,7 +1185,7 @@ class ManagedBrush:
 
         """
 
-        super(ManagedBrush, self).__init__()
+        super().__init__()
         self.bm = brushmanager
         self._preview = None
         self._brushinfo = BrushInfo(

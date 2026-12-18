@@ -92,7 +92,7 @@ class Progress:
         either unsized or sized Progress objects.
 
         """
-        super(Progress, self).__init__()
+        super().__init__()
         self._items = None
         self._completed = 0
         self._open = {}  # {Progress: weight_in_items}

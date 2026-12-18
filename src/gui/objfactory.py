@@ -100,7 +100,7 @@ class ObjFactory:
         of that type (or its subclasses) only.
 
         """
-        super(ObjFactory, self).__init__()
+        super().__init__()
         self._required_type = gtype
         self._cache = {}
 

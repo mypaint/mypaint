@@ -68,7 +68,7 @@ class ColorPickMode(gui.mode.OneshotDragMode):
         return _("Set the color used for painting")
 
     def __init__(self, ignore_modifiers=False, **kwds):
-        super(ColorPickMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         self._overlay = None
         self._started_from_key_press = ignore_modifiers
         self._start_drag_on_next_motion_event = False

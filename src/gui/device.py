@@ -136,7 +136,7 @@ class Settings:
     DEFAULT_SCROLL = ScrollAction.VALUES[0]
 
     def __init__(self, prefs, usage=DEFAULT_USAGE, scroll=DEFAULT_SCROLL):
-        super(Settings, self).__init__()
+        super().__init__()
         self._usage = self.DEFAULT_USAGE
         self._update_usage_mask()
         self._scroll = self.DEFAULT_SCROLL
@@ -212,7 +212,7 @@ class Monitor:
         :param app: the owning Application instance.
         :type app: gui.application.Application
         """
-        super(Monitor, self).__init__()
+        super().__init__()
         self._app = app
         if app is not None:
             self._prefs = app.preferences
@@ -430,7 +430,7 @@ class SettingsEditor(Gtk.Grid):
         By default, the central app's `device_monitor` is used to permit
         parameterless construction.
         """
-        super(SettingsEditor, self).__init__()
+        super().__init__()
         if monitor is None:
             app = gui.application.get_app()
             monitor = app.device_monitor

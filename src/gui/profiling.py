@@ -73,7 +73,7 @@ class Profiler:
         GPROF2DOT = ["gprof2dot", "-f", "pstats"]
 
     def __init__(self):
-        super(Profiler, self).__init__()
+        super().__init__()
         self.profiler_active = False
         self.profile_num = 0
         self.__temp_dir = None

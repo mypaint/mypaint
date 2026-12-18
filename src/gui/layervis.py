@@ -32,7 +32,7 @@ class LayerViewUI(gui.mvp.BuiltUIPresenter):
     """Presents the document's named layer views in a row of controls."""
 
     def __init__(self, docmodel):
-        super(LayerViewUI, self).__init__()
+        super().__init__()
         self._docmodel = docmodel
         self._lvm = docmodel.layer_view_manager
         self._app = gui.application.get_app()

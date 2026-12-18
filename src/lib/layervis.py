@@ -59,7 +59,7 @@ class _View:
     """
 
     def __init__(self, name, locked=True, **kwargs):
-        super(_View, self).__init__()
+        super().__init__()
         self._name = str(name)
         self._locked = bool(locked)
 
@@ -133,7 +133,7 @@ class _NamedViewsSet:
     """A set of _View objects that enforces unique naming."""
 
     def __init__(self):
-        super(_NamedViewsSet, self).__init__()
+        super().__init__()
         self.objs = set()  # {_View}
         self.names = dict()  # {str: _View}
 
@@ -179,7 +179,7 @@ class LayerViewManager:
     # Construction:
 
     def __init__(self, docmodel):
-        super(LayerViewManager, self).__init__()
+        super().__init__()
         self._docmodel = docmodel
         root = docmodel.layer_stack
         self._stack = docmodel.layer_stack
@@ -553,7 +553,7 @@ class AddLayerView(Command):
     """Adds a new layer visibility set, capturing what's visible now."""
 
     def __init__(self, doc, name=None, **kwds):
-        super(AddLayerView, self).__init__(doc, name=name, **kwds)
+        super().__init__(doc, name=name, **kwds)
         self._lvm = doc.layer_view_manager
         self._prev_active_view = None
         self._new_view_name_orig = name
@@ -584,7 +584,7 @@ class RemoveActiveLayerView(Command):
     """Removes the active layer view."""
 
     def __init__(self, doc, **kwds):
-        super(RemoveActiveLayerView, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._lvm = doc.layer_view_manager
         self._removed_view = None
 
@@ -609,7 +609,7 @@ class RenameActiveLayerView(Command):
     """Renames the active layer view."""
 
     def __init__(self, doc, name, **kwds):
-        super(RenameActiveLayerView, self).__init__(doc, name=name, **kwds)
+        super().__init__(doc, name=name, **kwds)
         self._lvm = doc.layer_view_manager
 
         self._old_name = None
@@ -638,7 +638,7 @@ class ActivateLayerView(Command):
     """Makes a different layer view active."""
 
     def __init__(self, doc, name, **kwds):
-        super(ActivateLayerView, self).__init__(doc, name=name, **kwds)
+        super().__init__(doc, name=name, **kwds)
         self._lvm = doc.layer_view_manager
         assert name in self._lvm.view_names or name is None
         assert name is not self._lvm.current_view_name
@@ -670,7 +670,7 @@ class SetActiveLayerViewLocked(Command):
     """Sets the locked state of the active layer view."""
 
     def __init__(self, doc, locked, **kwds):
-        super(SetActiveLayerViewLocked, self).__init__(doc, locked=locked, **kwds)
+        super().__init__(doc, locked=locked, **kwds)
         self._lvm = doc.layer_view_manager
         self._old_locked = None
         self._new_locked = locked

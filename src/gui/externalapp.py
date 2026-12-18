@@ -78,7 +78,7 @@ if _MYP_ENV_NAME in os.environ:
     class AppImagePopen(_Popen):
         def __init__(self, cmd, *args, **kwargs):
             kwargs["env"] = original_environ()
-            super(AppImagePopen, self).__init__(cmd, *args, **kwargs)
+            super().__init__(cmd, *args, **kwargs)
 
     subprocess.Popen = AppImagePopen
 
@@ -297,7 +297,7 @@ class LayerEditManager:
         :param gui.document.Document doc: Owning controller
 
         """
-        super(LayerEditManager, self).__init__()
+        super().__init__()
         self._doc = doc
         self._active_edits = []
 
