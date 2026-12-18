@@ -12,7 +12,6 @@
 ## Imports
 
 import time
-import sys
 import os
 import contextlib
 import logging
@@ -620,18 +619,9 @@ class MyPaintSurface(TileAccessible, TileBlittable, TileCompositable):
                     logger.exception("Progress.completed() failed")
                     state["progress"] = None
 
-        if sys.platform == "win32":
-            filename_sys = filename.encode("utf-8")
-        else:
-            filename_sys = filename.encode(sys.getfilesystemencoding())
-            # FIXME: should not do that, should use open(unicode_object)
-
-        filename_sys = filename_sys.decode()
-        # FIXME: https://github.com/mypaint/mypaint/issues/906
-
         try:
             flags = mypaintlib.load_png_fast_progressive(
-                filename_sys,
+                filename,
                 get_buffer,
                 convert_to_srgb,
             )
