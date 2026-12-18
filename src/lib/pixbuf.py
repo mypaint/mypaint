@@ -21,6 +21,7 @@ which are exposed on POSIX platforms.
 ## Imports
 
 from lib.gibindings import GdkPixbuf
+from lib.gibindings import GLib
 
 import lib.fileutils
 import lib.feedback
@@ -29,12 +30,19 @@ import logging
 import os
 import zipfile  # noqa
 
+import numpy as np
+
 logger = logging.getLogger(__name__)
 
 
 ## Constants
 
 LOAD_CHUNK_SIZE = 64 * 1024
+
+# Formats that cannot store an alpha channel. Since gdk-pixbuf 2.44 hands
+# saving to glycin, whose encoders refuse RGBA data for these formats
+# instead of silently dropping the alpha channel as the old savers did.
+TYPES_WITHOUT_ALPHA = {"jpeg"}
 
 
 ## Utility functions
@@ -58,7 +66,20 @@ def save(pixbuf, filename, type="png", **kwargs):
     True
     >>> shutil.rmtree(d, ignore_errors=True)
 
+    Formats which cannot store transparency get the pixbuf without its
+    alpha channel:
+
+    >>> d = tempfile.mkdtemp()
+    >>> jpeg = os.path.join(d, "test.jpg")
+    >>> save(p, jpeg, type="jpeg", quality="90")
+    True
+    >>> GdkPixbuf.Pixbuf.new_from_file(jpeg).get_has_alpha()
+    False
+    >>> shutil.rmtree(d, ignore_errors=True)
+
     """
+    if type in TYPES_WITHOUT_ALPHA and pixbuf.get_has_alpha():
+        pixbuf = without_alpha(pixbuf)
     with open(filename, "wb") as fp:
         try:
             save_to_callbackv = pixbuf.save_to_callbackv
@@ -86,6 +107,47 @@ def save(pixbuf, filename, type="png", **kwargs):
             option_values,
         )
         return result
+
+
+def without_alpha(pixbuf):
+    """Copy of an 8-bit RGBA pixbuf with the alpha channel dropped
+
+    :param GdkPixbuf.Pixbuf pixbuf: RGBA pixbuf
+    :rtype: GdkPixbuf.Pixbuf
+    :returns: RGB pixbuf with the same colour values
+
+    The colour channels are kept as they are, which is what GdkPixbuf's
+    own JPEG saver used to do with RGBA input.
+
+    >>> p = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB,True,8,3,2)
+    >>> p.fill(0x11223344)
+    >>> q = without_alpha(p)
+    >>> q.get_has_alpha(), q.get_width(), q.get_height()
+    (False, 3, 2)
+    >>> bytes(q.get_pixels()[:6]) == bytes([0x11, 0x22, 0x33] * 2)
+    True
+
+    """
+    assert pixbuf.get_bits_per_sample() == 8
+    assert pixbuf.get_n_channels() == 4
+    w = pixbuf.get_width()
+    h = pixbuf.get_height()
+    rowstride = pixbuf.get_rowstride()
+    data = pixbuf.read_pixel_bytes().get_data()
+    # The last row is not padded out to the full rowstride
+    rows = np.zeros((h, rowstride), dtype=np.uint8)
+    rows.reshape(-1)[: len(data)] = np.frombuffer(data, dtype=np.uint8)
+    rgb = rows[:, : w * 4].reshape(h, w, 4)[:, :, :3]
+    rgb = np.ascontiguousarray(rgb)
+    return GdkPixbuf.Pixbuf.new_from_bytes(
+        GLib.Bytes.new(rgb.tobytes()),
+        GdkPixbuf.Colorspace.RGB,
+        False,
+        8,
+        w,
+        h,
+        w * 3,
+    )
 
 
 def load_from_file(filename, progress=None, image_type=None):
