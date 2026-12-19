@@ -37,8 +37,8 @@ class GUI:
         os.system("cp -a brushes " + self.tempdir)
 
         app_statedirs = application.StateDirs(
-            app_data="..",
-            app_icons="../desktop",
+            app_data="../data",
+            app_icons="../data/desktop/icons",
             user_data=str(self.tempdir),
             user_config=str(self.tempdir),
         )
