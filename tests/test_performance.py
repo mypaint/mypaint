@@ -10,7 +10,7 @@ import shutil
 import numpy as np
 
 from . import guicontrol
-from .. import paths
+from . import paths
 
 start_measurement = -1
 stop_measurement = -2
@@ -429,7 +429,7 @@ if __name__ == "__main__":
             args = [
                 sys.executable,
                 "-m",
-                "tests.unported.test_performance",
+                "tests.test_performance",
                 "SINGLE_TEST_RUN",
                 t,
                 "NONE",

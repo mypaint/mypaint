@@ -10,7 +10,7 @@ import numpy as np
 
 sys.path.insert(0, "..")
 
-from .. import paths
+from . import paths
 from . import guicontrol
 from lib import mypaintlib, tiledsurface, brush, document, command, helpers
 
