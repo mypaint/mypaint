@@ -132,7 +132,18 @@ def paint_doc(doc):
     for i, (t, x, y, pressure) in enumerate(events):
         dtime = t - t_old
         t_old = t
-        layer.stroke_to(doc.brush, x, y, pressure, 0.0, 0.0, dtime)
+        layer.stroke_to(
+            brush=doc.brush,
+            x=x,
+            y=y,
+            pressure=pressure,
+            xtilt=0.0,
+            ytilt=0.0,
+            dtime=dtime,
+            viewzoom=1.0,
+            viewrotation=0.0,
+            barrel_rotation=0.0,
+        )
 
 
 @leaktest
@@ -187,7 +198,18 @@ def paint_gui(gui):
         dtime = t - t_old
         t_old = t
         x, y = tdw.display_to_model(x, y)
-        gui_doc.modes.top.stroke_to(model, dtime, x, y, pressure, 0.0, 0.0)
+        gui_doc.modes.top.stroke_to(
+            model=model,
+            dtime=dtime,
+            x=x,
+            y=y,
+            pressure=pressure,
+            xtilt=0.0,
+            ytilt=0.0,
+            viewzoom=1.0,
+            viewrotation=0.0,
+            barrel_rotation=0.0,
+        )
 
 
 @leaktest

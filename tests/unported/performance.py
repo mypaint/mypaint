@@ -108,7 +108,18 @@ def paint(gui):
         t_old = t
         x, y = tdw.display_to_model(x, y)
 
-        mode.stroke_to(model, dtime, x, y, pressure, 0.0, 0.0)
+        mode.stroke_to(
+            model=model,
+            dtime=dtime,
+            x=x,
+            y=y,
+            pressure=pressure,
+            xtilt=0.0,
+            ytilt=0.0,
+            viewzoom=1.0,
+            viewrotation=0.0,
+            barrel_rotation=0.0,
+        )
     yield stop_measurement
 
 
@@ -222,7 +233,18 @@ def brushengine_paint_hires():
     for t, x, y, pressure in events:
         dtime = t - t_old
         t_old = t
-        b.stroke_to(s.backend, x * 5, y * 5, pressure, 0.0, 0.0, dtime)
+        b.stroke_to(
+            s.backend,
+            x * 5,
+            y * 5,
+            pressure,
+            0.0,
+            0.0,
+            dtime,
+            1.0,  # view zoom
+            0.0,  # view rotation
+            0.0,  # barrel rotation
+        )
 
         trans_time += dtime
         if trans_time > 0.05:
