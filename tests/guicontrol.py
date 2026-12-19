@@ -28,19 +28,19 @@ class GUI:
 
     def __del__(self):
         if self.tempdir:
-            os.system("rm -rf " + self.tempdir)
+           self.tempdir.cleanup()
 
     def setup(self):
-        self.tempdir = tempfile.mkdtemp()
+        self.tempdir = tempfile.TemporaryDirectory()
         from gui import application
 
-        os.system("cp -a brushes " + self.tempdir)
+        os.system("cp -a brushes " + self.tempdir.name)
 
         app_statedirs = application.StateDirs(
             app_data="../data",
             app_icons="../data/desktop/icons",
-            user_data=str(self.tempdir),
-            user_config=str(self.tempdir),
+            user_data=self.tempdir.name,
+            user_config=self.tempdir.name,
         )
         self.app = application.Application(
             filenames=[],
