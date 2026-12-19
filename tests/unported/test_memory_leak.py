@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+from os.path import join
 from time import time
 import sys
 import os
@@ -7,15 +8,15 @@ import gc
 
 import numpy as np
 
-os.chdir(os.path.dirname(__file__))
 sys.path.insert(0, "..")
 
+from .. import paths
+from . import guicontrol
 from lib import mypaintlib, tiledsurface, brush, document, command, helpers
-import guicontrol
 
 # loadtxt is known to leak memory, thus we run it only once
 # http://projects.scipy.org/numpy/ticket/1356
-painting30sec_events = np.loadtxt("painting30sec.dat")
+painting30sec_events = np.loadtxt(join(paths.TESTS_DIR, "painting30sec.dat"))
 
 LEAK_EXIT_CODE = 33
 
@@ -161,7 +162,7 @@ def save_test():
 def repeated_loading():
     doc = document.Document()
     for i in iterations():
-        doc.load("bigimage.ora")
+        doc.load(join(paths.TESTS_DIR, "bigimage.ora"))
     doc.cleanup()
 
 
@@ -218,10 +219,10 @@ def gui_test():
     # problem that the GUI does not cleanly terminate after the test fork()
     gui = guicontrol.GUI()
     gui.wait_for_idle()
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui_doc = gui.app.doc
     for i in iterations():
-        gui.app.filehandler.open_file("smallimage.ora")
+        gui.app.filehandler.open_file(join(paths.TESTS_DIR, "smallimage.ora"))
         gui.wait_for_idle()
         paint_gui(gui)
         gui.app.filehandler.save_file("test_save.ora")

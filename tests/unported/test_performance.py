@@ -3,12 +3,14 @@ import sys
 import os
 import subprocess
 import cProfile
+from os.path import join
 from time import time, sleep
 import shutil
 
 import numpy as np
 
-import guicontrol
+from . import guicontrol
+from .. import paths
 
 start_measurement = -1
 stop_measurement = -2
@@ -94,7 +96,7 @@ def paint(gui):
 
     gui.wait_for_idle()
 
-    events = np.loadtxt("painting30sec.dat")
+    events = np.loadtxt(join(paths.TESTS_DIR, "painting30sec.dat"))
     yield start_measurement
     t_old = 0.0
     t_last_redraw = 0.0
@@ -134,7 +136,7 @@ def paint_zoomed_out_5x(gui):
 @gui_test
 def layerpaint_nozoom(gui):
     gui.wait_for_idle()
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui_doc = gui.app.doc
     gui_doc.model.select_layer(index=len(gui_doc.model.layer_stack) // 2)
     for res in paint(gui):
@@ -145,7 +147,7 @@ def layerpaint_nozoom(gui):
 def layerpaint_zoomed_out_5x(gui):
     gui.wait_for_idle()
     gui_doc = gui.app.doc
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui_doc.tdw.scroll(800, 1000)
     gui_doc.model.select_layer(index=len(gui_doc.model.layer_stack) // 3)
     gui.zoom_out(5)
@@ -167,7 +169,7 @@ def load_ora():
 
     d = document.Document()
     yield start_measurement
-    d.load("bigimage.ora")
+    d.load(join(paths.TESTS_DIR, "bigimage.ora"))
     yield stop_measurement
 
 
@@ -176,7 +178,7 @@ def save_ora():
     from lib import document
 
     d = document.Document()
-    d.load("bigimage.ora")
+    d.load(join(paths.TESTS_DIR, "bigimage.ora"))
     yield start_measurement
     d.save("test_save.ora")
     yield stop_measurement
@@ -187,7 +189,7 @@ def save_ora_again():
     from lib import document
 
     d = document.Document()
-    d.load("bigimage.ora")
+    d.load(join(paths.TESTS_DIR, "bigimage.ora"))
     d.save("test_save.ora")
     yield start_measurement
     d.save("test_save.ora")
@@ -199,7 +201,7 @@ def save_png():
     from lib import document
 
     d = document.Document()
-    d.load("bigimage.ora")
+    d.load(join(paths.TESTS_DIR, "bigimage.ora"))
     yield start_measurement
     d.save("test_save.png")
     yield stop_measurement
@@ -221,11 +223,11 @@ def brushengine_paint_hires():
     from lib import tiledsurface, brush
 
     s = tiledsurface.Surface()
-    with open("brushes/v2/watercolor.myb") as fp:
+    with open(paths.TESTS_DIR, "brushes/v2/watercolor.myb") as fp:
         bi = brush.BrushInfo(fp.read())
     b = brush.Brush(bi)
 
-    events = np.loadtxt("painting30sec.dat")
+    events = np.loadtxt(join(paths.TESTS_DIR, "painting30sec.dat"))
     t_old = events[0][0]
     yield start_measurement
     s.begin_atomic()
@@ -262,7 +264,7 @@ def scroll_nozoom(gui):
     gui.wait_for_idle()
     dw = gui.app.drawWindow
     dw.fullscreen_cb()
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui.wait_for_idle()
     yield start_measurement
     gui.scroll()
@@ -312,7 +314,7 @@ def scroll_zoomed_out_5x(gui):
     gui.wait_for_idle()
     dw = gui.app.drawWindow
     dw.fullscreen_cb()
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui.zoom_out(5)
     gui.wait_for_idle()
     yield start_measurement
@@ -325,7 +327,7 @@ def memory_zoomed_out_5x(gui):
     gui.wait_for_idle()
     dw = gui.app.drawWindow
     dw.fullscreen_cb()
-    gui.app.filehandler.open_file("bigimage.ora")
+    gui.app.filehandler.open_file(join(paths.TESTS_DIR, "bigimage.ora"))
     gui.zoom_out(5)
     gui.wait_for_idle()
     gui.scroll()
@@ -350,7 +352,6 @@ def memory_after_startup(gui):
 
 if __name__ == "__main__":
 
-    os.chdir(os.path.dirname(__file__))
     sys.path.insert(0, "..")
     sys.path.insert(0, ".")
 
@@ -427,7 +428,8 @@ if __name__ == "__main__":
             # spawn a new process for each test, to ensure proper cleanup
             args = [
                 sys.executable,
-                "./test_performance.py",
+                "-m",
+                "tests.unported.test_performance",
                 "SINGLE_TEST_RUN",
                 t,
                 "NONE",
