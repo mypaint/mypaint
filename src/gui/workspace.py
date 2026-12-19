@@ -299,7 +299,7 @@ class Workspace(Gtk.VBox, Gtk.Buildable):
 
         # Set up monitoring of the toplevel's size changes.
         toplevel = self.get_toplevel()
-        toplevel.connect("configure-event", self._toplevel_configure_cb)
+        toplevel.connect("size-allocate", self._toplevel_size_allocate_cb)
 
         # Do the initial layout
         layout = self._initial_layout
@@ -601,12 +601,12 @@ class Workspace(Gtk.VBox, Gtk.Buildable):
 
     ## Position saving (toplevel window)
 
-    def _toplevel_configure_cb(self, toplevel, event):
-        """Record the toplevel window's position ("configure-event" callback)"""
+    def _toplevel_size_allocate_cb(self, toplevel, allocation):
+        """Record the toplevel window's size and position ("size-allocate" callback)
         # Avoid saving fullscreen positions. The timeout is a bit of hack, but
         # it's necessary because the state change event and the configure event
         # when fullscreening don't have a sensible order.
-        w, h = event.width, event.height
+        w, h = toplevel.get_size()
         srcid = self._save_toplevel_pos_timeout
         if srcid:
             GLib.source_remove(srcid)
