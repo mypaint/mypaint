@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 # Class definitions:
 
 
-class LayerViewUI(gui.mvp.BuiltUIPresenter, object):
+class LayerViewUI(gui.mvp.BuiltUIPresenter):
     """Presents the document's named layer views in a row of controls."""
 
     def __init__(self, docmodel):

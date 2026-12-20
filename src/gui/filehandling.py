@@ -33,10 +33,8 @@ from lib import mypaintlib
 from lib.gettext import ngettext
 from lib.gettext import C_
 import lib.glib
-from lib.glib import filename_to_unicode
 import lib.xml
 import lib.feedback
-from lib.pycompat import unicode, PY3
 
 logger = logging.getLogger(__name__)
 
@@ -205,17 +203,17 @@ class _IOProgressUI:
 
         :param f: A list of filenames, or a single filename.
         :returns: A files_summary value for the constructor.
-        :rtype: unicode|str
+        :rtype: str
 
         """
-        if isinstance(f, tuple) or isinstance(f, list):
+        if isinstance(f, (tuple, list)):
             nfiles = len(f)
             # TRANSLATORS: formatting for {files_summary} for multiple files.
             # TRANSLATORS: corresponding msgid for single files: "“{basename}”"
             return ngettext("{n} file", "{n} files", nfiles).format(
                 n=nfiles,
             )
-        elif isinstance(f, bytes) or isinstance(f, unicode):
+        elif isinstance(f, (bytes, str)):
             if isinstance(f, bytes):
                 f = f.decode("utf-8")
             return C_(
@@ -234,15 +232,14 @@ class _IOProgressUI:
 
         :param app: The top-level MyPaint application object.
         :param str op_type: What kind of operation is about to happen.
-        :param unicode files-summary: User-visible descripion of files.
+        :param str files-summary: User-visible descripion of files.
         :param bool use_statusbar: Show statusbar messages for feedback.
         :param bool use_dialogs: Whether to use dialogs for feedback.
 
         """
         self._app = app
-        self.clock_func = time.perf_counter if PY3 else time.clock
 
-        files_summary = unicode(files_summary)
+        files_summary = str(files_summary)
         op_type = str(op_type)
         if op_type not in self._OP_DURATION_TEMPLATES:
             raise ValueError("Unknown operation type %r" % (op_type,))
@@ -313,7 +310,7 @@ class _IOProgressUI:
             statusbar.remove_all(cid)
             statusbar.push(cid, self._duration_msg)
 
-        self._start_time = self.clock_func()
+        self._start_time = time.perf_counter()
         self._last_pulse = None
         result = None
         try:
@@ -325,7 +322,7 @@ class _IOProgressUI:
             logger.exception(
                 "IO failed (user-facing explanations: %s / %s)",
                 self._fail_msg,
-                unicode(e),
+                str(e),
             )
             if self._use_statusbar:
                 statusbar.remove_all(cid)
@@ -334,7 +331,7 @@ class _IOProgressUI:
                 self._app.message_dialog(
                     title=self._fail_dialog_title,
                     text=self._fail_msg,
-                    secondary_text=unicode(e),
+                    secondary_text=str(e),
                     message_type=Gtk.MessageType.ERROR,
                 )
             self.success = False
@@ -357,7 +354,7 @@ class _IOProgressUI:
 
     def _progress_changed_cb(self, progress):
         if self._progress_bar is None:
-            now = self.clock_func()
+            now = time.perf_counter()
             if (now - self._start_time) > 0.25:
                 dialog = Gtk.Dialog(
                     title=self._duration_msg,
@@ -396,7 +393,7 @@ class _IOProgressUI:
             return
         fraction = progress.fraction()
         if fraction is None:
-            now = self.clock_func()
+            now = time.perf_counter()
             if (now - self._last_pulse) > 0.1:
                 self._progress_bar.pulse()
                 self._last_pulse = now
@@ -408,7 +405,7 @@ class _IOProgressUI:
             Gtk.main_iteration()
 
 
-class FileHandler(object):
+class FileHandler:
     """File handling object, part of the central app object.
 
     A single app-wide instance of this object is accessible from the
@@ -688,7 +685,6 @@ class FileHandler(object):
         dialog = self.save_dialog
         filename = dialog.get_filename()
         if filename:
-            filename = filename_to_unicode(filename)
             filename, ext = os.path.splitext(filename)
             if ext:
                 saveformat = self.saveformat_combo.get_active()
@@ -699,8 +695,8 @@ class FileHandler(object):
     def confirm_destructive_action(self, title=None, confirm=None, offer_save=True):
         """Asks the user to confirm an action that might lose work.
 
-        :param unicode title: Short question to ask the user.
-        :param unicode confirm: Imperative verb for the "do it" button.
+        :param str title: Short question to ask the user.
+        :param str confirm: Imperative verb for the "do it" button.
         :param bool offer_save: Set False to turn off the save checkbox.
         :rtype: bool
         :returns: True if the user allows the destructive action
@@ -965,7 +961,7 @@ class FileHandler(object):
                 self.app.scratchpad_filename
             )
         except (FileHandlingError, AllocationError, MemoryError) as e:
-            self.app.message_dialog(unicode(e), message_type=Gtk.MessageType.ERROR)
+            self.app.message_dialog(str(e), message_type=Gtk.MessageType.ERROR)
         else:
             self.app.scratchpad_filename = os.path.abspath(filename)
             self.app.preferences["scratchpad.last_opened_scratchpad"] = (
@@ -1002,7 +998,7 @@ class FileHandler(object):
             recent_data = Gtk.RecentData()
             recent_data.app_name = "mypaint"
             app_exec = sys.argv_unicode[0]
-            assert isinstance(app_exec, unicode)
+            assert isinstance(app_exec, str)
             recent_data.app_exec = app_exec
             mime_default = "application/octet-stream"
             fmt, mime_type = self.ext2saveformat.get(ext, (None, mime_default))
@@ -1067,7 +1063,6 @@ class FileHandler(object):
     def update_preview_cb(self, file_chooser, preview):
         filename = file_chooser.get_preview_filename()
         if filename:
-            filename = filename_to_unicode(filename)
             pixbuf = helpers.freedesktop_thumbnail(filename)
             if pixbuf:
                 # if pixbuf is smaller than 256px in width, copy it onto
@@ -1131,7 +1126,6 @@ class FileHandler(object):
             if dialog.run() == Gtk.ResponseType.OK:
                 dialog.hide()
                 filename = dialog.get_filename()
-                filename = filename_to_unicode(filename)
                 self.open_file(filename, compat_handler=selector.compat_function)
         finally:
             dialog.destroy()
@@ -1175,7 +1169,6 @@ class FileHandler(object):
             if dialog.run() == Gtk.ResponseType.OK:
                 dialog.hide()
                 filename = dialog.get_filename()
-                filename = filename_to_unicode(filename)
                 self.app.scratchpad_filename = filename
                 self.open_scratchpad(filename)
         finally:
@@ -1223,7 +1216,6 @@ class FileHandler(object):
             dialog.destroy()
 
         if filenames:
-            filenames = [filename_to_unicode(f) for f in filenames]
             self.import_layers(filenames)
 
     def save_cb(self, action):
@@ -1290,7 +1282,6 @@ class FileHandler(object):
                 filename = dialog.get_filename()
                 if filename is None:
                     continue
-                filename = filename_to_unicode(filename)
                 name, ext = os.path.splitext(filename)
                 saveformat = self.saveformat_combo.get_active()
 
@@ -1420,7 +1411,7 @@ class FileHandler(object):
         prefix = self.app.preferences["saving.scrap_prefix"]
         # This should really use two separate settings, not one.
         # https://github.com/mypaint/mypaint/issues/375
-        prefix = fileutils.expanduser_unicode(prefix)
+        prefix = fileutils.expanduser_str(prefix)
         prefix = os.path.abspath(prefix)
         if os.path.isdir(prefix):
             if not prefix.endswith(os.path.sep):
