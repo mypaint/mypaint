@@ -148,7 +148,7 @@ class InkingMode(
     ## Initialization & lifecycle methods
 
     def __init__(self, **kwargs):
-        super(InkingMode, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self.phase = _Phase.CAPTURE
         self.zone = _EditZone.EMPTY_CANVAS
         self.current_node_index = None  #: Node active in the options ui
@@ -955,7 +955,7 @@ class Overlay(gui.overlays.Overlay):
     """Overlay for an InkingMode's adjustable points"""
 
     def __init__(self, inkmode, tdw):
-        super(Overlay, self).__init__()
+        super().__init__()
         self._inkmode = weakref.proxy(inkmode)
         self._tdw = weakref.proxy(tdw)
         self._button_pixbuf_cache = {}
@@ -1258,7 +1258,7 @@ class OptionsUI(gui.mvp.BuiltUIPresenter):
     """Presents UI for directly editing point values etc."""
 
     def __init__(self):
-        super(OptionsUI, self).__init__()
+        super().__init__()
         self._target = (None, None)
 
     def init_view(self):

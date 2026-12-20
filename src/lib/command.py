@@ -32,7 +32,7 @@ class CommandStack:
     """Undo/redo stack"""
 
     def __init__(self, max_stack_size, **kwargs):
-        super(CommandStack, self).__init__()
+        super().__init__()
         assert isinstance(max_stack_size, int) and max_stack_size > 0
         self.max_stack_size = max_stack_size
         self.undo_stack = deque()
@@ -183,7 +183,7 @@ class Command:
         :param lib.document.Document doc: the model to be changed
         :param **kwargs: Initial description of the work to be done
         """
-        super(Command, self).__init__()
+        super().__init__()
         object.__init__(self)
         #: The document model to alter (proxy, to permit clean gc)
         self.doc = weakref.proxy(doc)
@@ -279,7 +279,7 @@ class Brushwork(Command):
         the points in time where redo() or undo() might be called on it.
 
         """
-        super(Brushwork, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         if not (layer_path or layer):
             raise ValueError("Either layer_path or layer must be set")
         elif layer_path and layer:
@@ -575,7 +575,7 @@ class FloodFill(Command):
         :param make_new_layer: Whether a new layer should be created
         :param status_cb: GUI status/cancellation callback
         """
-        super(FloodFill, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.fill_args = fill_args
         self.fill_args.framed = doc.get_frame_enabled()
         self.sample_merged = sample_merged
@@ -649,7 +649,7 @@ class TrimLayer(Command):
     display_name = _("Trim Layer")
 
     def __init__(self, doc, **kwds):
-        super(TrimLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.before = None
 
     def redo(self):
@@ -669,7 +669,7 @@ class UniqLayer(Command):
     display_name = _("Uniquify Layer Pixels")
 
     def __init__(self, doc, pixels=False, **kwds):
-        super(UniqLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._before = None
         self._pixels = pixels
 
@@ -692,7 +692,7 @@ class RefactorGroup(Command):
     display_name = _("Refactor Group")
 
     def __init__(self, doc, pixels=False, **kwds):
-        super(RefactorGroup, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._before = None
         self._pixels = pixels
 
@@ -715,7 +715,7 @@ class ClearLayer(Command):
     display_name = _("Clear Layer")
 
     def __init__(self, doc, **kwds):
-        super(ClearLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._before = None
 
     def redo(self):
@@ -739,7 +739,7 @@ class LoadLayer(Command):
     display_name = _("Paste Layer")
 
     def __init__(self, doc, surface, to_new_layer=False, **kwds):
-        super(LoadLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.doc = doc
         self.surface = surface
         self.add_layer_cmd = None
@@ -774,7 +774,7 @@ class NewLayerMergedFromVisible(Command):
     display_name = _("New Layer from Visible")
 
     def __init__(self, doc, **kwds):
-        super(NewLayerMergedFromVisible, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._old_current_path = doc.layer_stack.current_path
         self._result_insert_path = None
         self._result_layer = None
@@ -816,7 +816,7 @@ class MergeVisibleLayers(Command):
     display_name = _("Merge Visible Layers")
 
     def __init__(self, doc, **kwds):
-        super(MergeVisibleLayers, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._nothing_initially_visible = False
         self._old_current_path = doc.layer_stack.current_path
         self._result_layer = None
@@ -890,7 +890,7 @@ class MergeLayerDown(Command):
     display_name = _("Merge Down")
 
     def __init__(self, doc, **kwds):
-        super(MergeLayerDown, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         rootstack = doc.layer_stack
         self._upper_path = tuple(rootstack.current_path)
         self._lower_path = rootstack.get_merge_down_target(self._upper_path)
@@ -939,7 +939,7 @@ class NormalizeLayerMode(Command):
     display_name = _("Normalize Layer Mode")
 
     def __init__(self, doc, layer=None, path=None, index=None, **kwds):
-        super(NormalizeLayerMode, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         self._path = layers.canonpath(
             layer=layer, path=path, index=index, usecurrent=True
@@ -988,7 +988,7 @@ class AddLayer(Command):
         is_import=False,
         **kwds
     ):
-        super(AddLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._insert_path = insert_path
         self._prev_currentlayer_path = None
         self._layer = layer or layer_class(name=name, **kwds)
@@ -1026,7 +1026,7 @@ class RemoveLayer(Command):
     display_name = _("Remove Layer")
 
     def __init__(self, doc, **kwds):
-        super(RemoveLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         assert layers.current_path
         self._unwanted_path = layers.current_path
@@ -1074,7 +1074,7 @@ class SelectLayer(Command):
     automatic_undo = True
 
     def __init__(self, doc, index=None, path=None, layer=None, **kwds):
-        super(SelectLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         self.path = layers.canonpath(index=index, path=path, layer=layer)
         self.prev_path = layers.canonpath(path=layers.get_current_path())
@@ -1114,7 +1114,7 @@ class MoveLayer(Command):
         :param float x0: Reference point X coordinate
         :param float y0: Reference point Y coordinate
         """
-        super(MoveLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._layer_path = layer_path
         layer = self.doc.layer_stack.deepget(layer_path)
         y0 = int(y0)
@@ -1203,7 +1203,7 @@ class DuplicateLayer(Command):
     display_name = _("Duplicate Layer")
 
     def __init__(self, doc, **kwds):
-        super(DuplicateLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._path = self.doc.layer_stack.current_path
 
     def redo(self):
@@ -1278,7 +1278,7 @@ class RestackLayer(Command):
         path at the point the command is created. The target's parent
         path must exist too.
         """
-        super(RestackLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         src_path = tuple(src_path)
         targ_path = tuple(targ_path)
         rootstack = self.doc.layer_stack
@@ -1385,7 +1385,7 @@ class RenameLayer(Command):
     display_name = _("Rename Layer")
 
     def __init__(self, doc, name, layer=None, path=None, index=None, **kwds):
-        super(RenameLayer, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         assert layers.current_path
         self._path = layers.canonpath(
@@ -1414,7 +1414,7 @@ class SetLayerVisibility(Command):
     """Sets the visibility status of a layer"""
 
     def __init__(self, doc, visible, layer=None, path=None, index=None, **kwds):
-        super(SetLayerVisibility, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         self._path = layers.canonpath(
             layer=layer, path=path, index=index, usecurrent=True
@@ -1449,7 +1449,7 @@ class SetLayerLocked(Command):
     """Sets the locking status of a layer"""
 
     def __init__(self, doc, locked, layer=None, path=None, index=None, **kwds):
-        super(SetLayerLocked, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.new_locked = locked
         layers = self.doc.layer_stack
         self._path = layers.canonpath(
@@ -1489,7 +1489,7 @@ class SetLayerOpacity(Command):
     """Sets the opacity of a layer"""
 
     def __init__(self, doc, opacity, layer=None, path=None, index=None, **kwds):
-        super(SetLayerOpacity, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = doc.layer_stack
         self._path = layers.canonpath(
             layer=layer, path=path, index=index, usecurrent=True
@@ -1527,7 +1527,7 @@ class SetLayerMode(Command):
     """Sets the combining mode for a layer"""
 
     def __init__(self, doc, mode, layer=None, path=None, index=None, **kwds):
-        super(SetLayerMode, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         layers = self.doc.layer_stack
         self._path = layers.canonpath(
             layer=layer, path=path, index=index, usecurrent=True
@@ -1569,7 +1569,7 @@ class SetFrameEnabled(Command):
             return _("Disable Frame")
 
     def __init__(self, doc, enable, **kwds):
-        super(SetFrameEnabled, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.before = None
         self.after = enable
 
@@ -1587,7 +1587,7 @@ class UpdateFrame(Command):
     display_name = _("Update Frame")
 
     def __init__(self, doc, frame, **kwds):
-        super(UpdateFrame, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self.new_frame = frame
         self.old_frame = None
         self.old_enabled = doc.get_frame_enabled()
@@ -1616,7 +1616,7 @@ class ExternalLayerEdit(Command):
     display_name = _("Edit Layer Externally")
 
     def __init__(self, doc, layer, tmpfile, **kwds):
-        super(ExternalLayerEdit, self).__init__(doc, **kwds)
+        super().__init__(doc, **kwds)
         self._tmpfile = tmpfile
         self._layer_path = self.doc.layer_stack.canonpath(layer=layer)
         self._before = None

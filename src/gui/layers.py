@@ -62,7 +62,7 @@ class RootStackTreeModelWrapper(GObject.GObject, Gtk.TreeModel):
 
         :param Document docmodel: model to present
         """
-        super(RootStackTreeModelWrapper, self).__init__()
+        super().__init__()
         self._docmodel = docmodel
         root = docmodel.layer_stack
         self._root = root
@@ -339,7 +339,7 @@ class RootStackTreeView(Gtk.TreeView):
     DRAG_HOVER_EXPAND_TIME = 1.25  # seconds
 
     def __init__(self, docmodel):
-        super(RootStackTreeView, self).__init__()
+        super().__init__()
         self._docmodel = docmodel
 
         treemodel = RootStackTreeModelWrapper(docmodel)

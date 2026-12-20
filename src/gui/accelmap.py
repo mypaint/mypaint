@@ -68,7 +68,7 @@ class AccelMapEditor(Gtk.Grid):
     ## Setup
 
     def __init__(self):
-        super(AccelMapEditor, self).__init__()
+        super().__init__()
         self.ui_manager = None
         self.connect("show", self._show_cb)
 

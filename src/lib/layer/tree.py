@@ -115,7 +115,7 @@ class RootLayerStack(group.LayerStack):
         :param cache_size: size of the layer render cache
         :type cache_size: int
         """
-        super(RootLayerStack, self).__init__(**kwargs)
+        super().__init__(**kwargs)
         self.doc = doc
         self._render_cache = lib.cache.LRUCache(capacity=cache_size)
         # Background
@@ -2652,7 +2652,7 @@ class RootLayerStackSnapshot(group.LayerStackSnapshot):
     """Snapshot of a root layer stack's state"""
 
     def __init__(self, layer):
-        super(RootLayerStackSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.bg_sshot = layer.background_layer.save_snapshot()
         self.bg_visible = layer.background_visible
         self.current_path = layer.current_path
@@ -2682,7 +2682,7 @@ class _TileRenderWrapper(TileAccessible, TileBlittable):
         :param bool use_cache: Cache rendered output.
 
         """
-        super(_TileRenderWrapper, self).__init__()
+        super().__init__()
         self._root = root
         self._spec = spec
         self._ops = root.get_render_ops(spec)

@@ -69,7 +69,7 @@ class BrushIndicatorPresenter:
 
     def __init__(self):
         """Basic initialization"""
-        super(BrushIndicatorPresenter, self).__init__()
+        super().__init__()
         self._brush_preview = None
         self._brush_name = self._DEFAULT_BRUSH_DISPLAY_NAME
         self._brush_desc = None

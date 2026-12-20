@@ -36,7 +36,7 @@ class PreferencesWindow(windowing.Dialog):
         app = gui.application.get_app()
         assert app is not None
 
-        super(PreferencesWindow, self).__init__(
+        super().__init__(
             app=app,
             title=_("Preferences"),
             transient_for=app.drawWindow,

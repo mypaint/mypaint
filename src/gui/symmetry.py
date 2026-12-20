@@ -116,7 +116,7 @@ class SymmetryEditMode(gui.mode.ScrollableModeMixin, gui.mode.DragMode):
 
     def __init__(self, **kwds):
         """Initialize."""
-        super(SymmetryEditMode, self).__init__(**kwds)
+        super().__init__(**kwds)
         from gui.application import get_app
 
         app = get_app()
@@ -373,7 +373,7 @@ class SymmetryEditOptionsWidget(Gtk.Alignment):
     )
 
     def __init__(self):
-        super(SymmetryEditOptionsWidget, self).__init__(
+        super().__init__(
             xalign=0.5,
             yalign=0.5,
             xscale=1.0,

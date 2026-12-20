@@ -25,7 +25,7 @@ class StateGroup:
     """
 
     def __init__(self):
-        super(StateGroup, self).__init__()
+        super().__init__()
         self.states = []
         self.keys_pressed = {}
 
@@ -86,7 +86,7 @@ class State:
     ## Methods
 
     def __init__(self, stategroup, popup):
-        super(State, self).__init__()
+        super().__init__()
         self.sg = stategroup
         self.active = False
         self.popup = popup

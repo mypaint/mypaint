@@ -56,7 +56,7 @@ class Surface(TileAccessible, TileBlittable):
     """
 
     def __init__(self, x, y, w, h, data=None):
-        super(Surface, self).__init__()
+        super().__init__()
         assert w > 0 and h > 0
 
         # We create and use a pixbuf enlarged to the tile boundaries

@@ -90,7 +90,7 @@ class LayerStack(core.LayerBase, lib.autosave.Autosaveable):
 
         """
         self._layers = []  # must be done before supercall
-        super(LayerStack, self).__init__(**kwargs)
+        super().__init__(**kwargs)
 
     def load_from_openraster(
         self, orazip, elem, cache_dir, progress, x=0, y=0, **kwargs
@@ -577,7 +577,7 @@ class LayerStackSnapshot(core.LayerBaseSnapshot):
     """Snapshot of a layer stack's state"""
 
     def __init__(self, layer):
-        super(LayerStackSnapshot, self).__init__(layer)
+        super().__init__(layer)
         self.layer_snaps = [l.save_snapshot() for l in layer]
         self.layer_classes = [l.__class__ for l in layer]
 
@@ -594,7 +594,7 @@ class LayerStackMove:
     """Move object wrapper for layer stacks"""
 
     def __init__(self, layers, x, y):
-        super(LayerStackMove, self).__init__()
+        super().__init__()
         self._moves = []
         for layer in layers:
             self._moves.append(layer.get_move(x, y))

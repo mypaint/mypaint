@@ -77,7 +77,7 @@ class FreehandMode(
 
     def __init__(self, ignore_modifiers=True, **args):
         # Ignore the additional arg that flip actions feed us
-        super(FreehandMode, self).__init__(**args)
+        super().__init__(**args)
         self._cursor_hidden_tdws = set()
         self._cursor_hidden = None
 

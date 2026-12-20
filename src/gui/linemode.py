@@ -283,7 +283,7 @@ class LineModeBase(
 
     def __init__(self, **kwds):
         """Initialize"""
-        super(LineModeBase, self).__init__(**kwds)
+        super().__init__(**kwds)
         self.app = None
         self.last_line_data = None
         self.idle_srcid = None

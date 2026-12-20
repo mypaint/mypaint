@@ -177,7 +177,7 @@ class BrushInfo:
         "canonical setting name -> (BrushSettingInfo -> value)" mappings,
         each used to change the default values of a settings.
         """
-        super(BrushInfo, self).__init__()
+        super().__init__()
         self.settings = {}
         self.undefined_settings = set()
         self.cache_str = None
@@ -615,7 +615,7 @@ class Brush(mypaintlib.PythonBrush):
     HSV_SET = set(HSV_CNAMES)
 
     def __init__(self, brushinfo):
-        super(Brush, self).__init__()
+        super().__init__()
         self.brushinfo = brushinfo
         brushinfo.observers.append(self._update_from_brushinfo)
         self._update_from_brushinfo(ALL_SETTINGS)

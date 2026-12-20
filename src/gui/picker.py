@@ -61,7 +61,7 @@ class PickingGrabPresenter(metaclass=abc.ABCMeta):
 
     def __init__(self):
         """Basic initialization."""
-        super(PickingGrabPresenter, self).__init__()
+        super().__init__()
         self._app = None
         self._statusbar_info_cache = None
         self._grab_button_num = None
@@ -521,7 +521,7 @@ class ButtonPresenter:
 
     def __init__(self):
         """Initialize."""
-        super(ButtonPresenter, self).__init__()
+        super().__init__()
         self._evbox = None
         self._button = None
         self._grab = None
