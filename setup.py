@@ -332,7 +332,7 @@ class BuildConfig(Command):
             "en_GB",
         ]
         completion = BuildConfig.translation_completion_func()
-        template_path = os.path.join("po", "mypaint.pot")
+        template_path = os.path.join("data/po", "mypaint.pot")
         total = float(completion(template_path, template=True))
         # Read/update cache
         with self._get_locale_data_cache() as cache:
@@ -343,7 +343,7 @@ class BuildConfig(Command):
                 if loc in always_include:
                     cache[loc] = (total, 0)
                     continue
-                po_path = os.path.join("po", loc + ".po")
+                po_path = os.path.join("data/po", loc + ".po")
                 po_modified_time = os.stat(po_path).st_mtime
                 if loc not in cache or cache[loc][1] < po_modified_time:
                     print("Updating cache:", loc)
