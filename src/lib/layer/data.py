@@ -972,9 +972,6 @@ class _ManagedFile:
         assert os.path.isfile(new_unique_path)
         return new_unique_path
 
-    def __bytes__(self):
-        raise NotImplementedError("Use unicode strings for file names.")
-
     def __str__(self):
         file_path = os.path.join(self._dir, self._basename)
         assert isinstance(file_path, unicode)
