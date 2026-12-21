@@ -115,6 +115,12 @@ Vocabulary
         <accelerator key="o" modifiers="GDK_CONTROL_MASK|GDK_MOD1_MASK"/>
       </child>
       <child>
+        <object class="GtkAction" id="GenerateLayer">
+          <property name="label" translatable="yes" context="Menu→Layer">Generate Layer…</property>
+          <signal name="activate" handler="generate_layer_cb"/>
+        </object>
+      </child>
+      <child>
         <object class="GtkAction" id="Save">
           <property name="icon-name">mypaint-document-save-symbolic</property>
           <property name="label" translatable="yes" context="Menu→File (labels), Accel Editor (labels)">Save</property>

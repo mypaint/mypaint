@@ -194,6 +194,7 @@
       <menuitem action='BackgroundWindow'/>
       <separator/>
       <menuitem action='ImportLayers'/>
+      <menuitem action='GenerateLayer'/>
       <!-- Switching layers -->
       <separator/>
       <menu action="LayerGoMenu">

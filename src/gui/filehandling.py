@@ -20,6 +20,7 @@ import logging
 from collections import OrderedDict
 import time
 
+from lib.gibindings import Gio, GLib
 from lib.gibindings import Gtk
 from lib.gibindings import Pango
 
@@ -484,6 +485,11 @@ class FileHandler(object):
         ra = app.find_action("OpenRecent")
         ra.add_filter(rf)
 
+        self._generator_document = object()
+        generate = app.builder.get_object("GenerateLayer")
+        configured = bool(os.environ.get("MYPAINT_IMAGE_GENERATOR"))
+        generate.set_visible(configured)
+        generate.set_sensitive(configured)
         ag = app.builder.get_object("FileActions")
         for action in ag.list_actions():
             self.app.kbm.takeover_action(action)
@@ -629,6 +635,7 @@ class FileHandler(object):
         return self._filename
 
     def set_filename(self, value):
+        self._generator_document = object()
         self._filename = value
         for f in self.current_file_observers:
             f(self.filename)
@@ -1180,6 +1187,59 @@ class FileHandler(object):
                 self.open_scratchpad(filename)
         finally:
             dialog.destroy()
+
+    def generate_layer_cb(self, action, *args):
+        """Run an explicitly configured local script without sharing canvas data."""
+        from pathlib import Path
+
+        if not action.get_sensitive():
+            return
+        script = Path(os.environ.get("MYPAINT_IMAGE_GENERATOR", ""))
+        action.set_sensitive(False)
+        document = self._generator_document
+
+        def failed():
+            self.app.message_dialog(
+                C_("file handling", "Could not load the generated image."),
+                message_type=Gtk.MessageType.ERROR,
+            )
+
+        def finished(child, result):
+            action.set_sensitive(True)
+            try:
+                ok, stdout, _stderr = child.communicate_utf8_finish(result)
+                if not ok or not child.get_successful():
+                    failed()
+                    return
+                if not stdout.strip():
+                    return
+                path = Path(stdout.strip())
+                if (not path.is_absolute() or path.parent != script.parent
+                        or path.is_symlink() or not path.is_file()
+                        or path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp")):
+                    failed()
+                    return
+            except (GLib.Error, ValueError, UnicodeError, OSError):
+                failed()
+                return
+            if document is not self._generator_document:
+                self.app.message_dialog(
+                    C_("file handling", "Document changed. Import the saved file manually.")
+                )
+                return
+            self.import_layers([str(path)])
+
+        try:
+            if not script.is_absolute() or not script.is_file():
+                raise ValueError()
+            flags = Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE
+            launcher = Gio.SubprocessLauncher.new(flags)
+            launcher.set_cwd(str(script.parent))
+            child = launcher.spawnv(["python3", "-I", "-X", "utf8", str(script)])
+            child.communicate_utf8_async(None, None, finished)
+        except (GLib.Error, ValueError, OSError):
+            action.set_sensitive(True)
+            failed()
 
     def import_layers_cb(self, action):
         """Action callback: import layers from multiple files."""
