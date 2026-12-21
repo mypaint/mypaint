@@ -1060,12 +1060,6 @@ class ToolStackWindow(Gtk.Window):
             if workspace:
                 workspace._floating.add(self)
             win = widget.get_window()
-            decor = (
-                Gdk.WMDecoration.TITLE
-                | Gdk.WMDecoration.BORDER
-                | Gdk.WMDecoration.RESIZEH
-            )
-            win.set_decorations(decor)
             wmfuncs = Gdk.WMFunction.RESIZE | Gdk.WMFunction.MOVE
             win.set_functions(wmfuncs)
         # Hack to force an initial x,y position to be what was saved, used
@@ -1106,10 +1100,14 @@ class ToolStackWindow(Gtk.Window):
     def _configure_cb(self, widget, event):
         """Track the window size and position when it changes"""
         frame = self.get_window().get_frame_extents()
-        x = max(0, frame.x)
-        y = max(0, frame.y)
-        # The content size, and upper-left frame position; will be saved
-        self._layout_position = dict(x=x, y=y, w=event.width, h=event.height)
+        x, y = self.get_position()
+        w, h = self.get_size()
+        self._layout_position = dict(
+            x=max(0, x),
+            y=max(0, y),
+            w=w,
+            h=h,
+        )
         # Frame extents, used internally for rollover accuracy; not saved
         self._frame_size = frame.width, frame.height
 

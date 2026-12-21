@@ -606,33 +606,28 @@ class Workspace(Gtk.VBox, Gtk.Buildable):
         # Avoid saving fullscreen positions. The timeout is a bit of hack, but
         # it's necessary because the state change event and the configure event
         # when fullscreening don't have a sensible order.
-        w, h = event.width, event.height
         srcid = self._save_toplevel_pos_timeout
         if srcid:
             GLib.source_remove(srcid)
         srcid = GLib.timeout_add(
             250,
             self._save_toplevel_pos_timeout_cb,
-            w,
-            h,
         )
         self._save_toplevel_pos_timeout = srcid
 
-    def _save_toplevel_pos_timeout_cb(self, w, h):
+    def _save_toplevel_pos_timeout_cb(self):
         """Toplevel window position recording (post-"configure-event" oneshot)
 
-        Saves the (x,y) from the frame and the (w,h) from the configure event:
-        the combination can be used as an initial size and position next time.
+        Saves the toplevel window's position and size, which are used as the
+        initial position and size on the next launch.
 
         """
         self._save_toplevel_pos_timeout = None
         if self._is_fullscreen or self._is_maximized:
             return False
         toplevel = self.get_toplevel()
-        gdk_win = toplevel.get_window()
-        extents = gdk_win.get_frame_extents()
-        x = max(0, extents.x)
-        y = max(0, extents.y)
+        x, y = toplevel.get_position()
+        w, h = toplevel.get_size()
         pos = dict(x=x, y=y, w=w, h=h)
         self._toplevel_pos = pos
         return False
