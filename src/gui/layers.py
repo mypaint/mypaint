@@ -344,6 +344,10 @@ class RootStackTreeView(Gtk.TreeView):
         self._docmodel = docmodel
 
         treemodel = RootStackTreeModelWrapper(docmodel)
+        # Keep a Python reference: the model's layer stack observers are
+        # weakly referenced, and set_model() alone does not keep the
+        # Python object alive with newer PyGObject.
+        self._treemodel = treemodel
         self.set_model(treemodel)
 
         target1 = Gtk.TargetEntry.new(
